@@ -25,7 +25,7 @@ const personRows = computed(() => {
 })
 const amt4 = (v) => Number(v).toLocaleString('zh-CN', { minimumFractionDigits: 2, maximumFractionDigits: 4 })
 const summaryRows = computed(() => [
-  { name: '一、专项收入', amount: s.income, note: '红框 5 项，含修正 +38,200.00', cls: 'num-pos' },
+  { name: '一、专项收入', amount: s.income, note: '红框 4 项，含修正 +38,200.00（已剔除华尊环保 28,200.00）', cls: 'num-pos' },
   { name: '减：本组人力支出', amount: -s.hrCost, note: '10–11 月月表口径；12 月无记录', cls: 'num-neg' },
   { name: '减：本组 AI 支出', amount: -s.aiCost, note: '10/11 月实付 + 12 月预提 1,341.92', cls: 'num-neg' },
   { name: '减：人力采购（红框 8 笔）', amount: -s.purchaseCost, note: '按购买金额（含 5% 上浮）计', cls: 'num-neg' },
@@ -75,22 +75,23 @@ function exportCsv() {
     </div>
 
     <div class="kpi-grid">
-      <KpiCard label="专项收入（含修正）" :value="s.income" foot="5 项 · 修正 +38,200.00"
+      <KpiCard label="专项收入（含修正）" :value="s.income" foot="4 项 · 修正 +38,200.00"
         icon="▣" color="#10b981" bg="#e6f9f2" />
       <KpiCard label="本组人力 + AI" :value="s.hrCost + s.aiCost" foot="人力 115,200 ＋ AI 2,416.26"
         icon="◉" color="#2563eb" bg="#eaf2ff" />
       <KpiCard label="人力采购（红框）" :value="s.purchaseCost" foot="8 笔 · 按购买金额计"
         icon="⇄" color="#8b5cf6" bg="#f2ecff" />
-      <KpiCard label="专项账本结余" :value="s.balance" foot="盈利 · 精确值 8,805.9275"
-        icon="✓" color="#0d9488" bg="#e6f7f5" />
+      <KpiCard label="专项账本结余" :value="s.balance"
+        :foot="(s.balance >= 0 ? '盈利' : '亏损') + ' · 精确值 ' + amt4(s.balance)"
+        :icon="s.balance >= 0 ? '✓' : '!'" :color="s.balance >= 0 ? '#0d9488' : '#dc2626'"
+        :bg="s.balance >= 0 ? '#e6f7f5' : '#fef2f2'" />
     </div>
 
     <div class="notice info">
       <div>
         <span class="notice-icon">ⓘ</span>
-        口径：收入仅取红框 5 项，淄泵 +28,200、长一 +10,000；不含顶立农业/汇新/锦程隆达/乐鹏伟 4 项及对应五五分成。
-        支出为本组季度人力＋AI＋红框 8 笔人力采购，不含其余 9 笔外援人力。
-        本账<b>未计入华尊环保分成 14,100.00</b>，如补计则结余为 <b>{{ money(s.balanceWithShare) }} 元</b>。
+        口径：收入仅取红框 4 项（已剔除华尊环保 28,200.00），淄泵 +28,200、长一 +10,000；不含顶立农业/汇新/锦程隆达/乐鹏伟 4 项及对应五五分成。
+        支出为本组季度人力＋AI＋红框 8 笔人力采购，不含其余 9 笔外援人力与华尊环保分成 14,100.00。
       </div>
     </div>
 
