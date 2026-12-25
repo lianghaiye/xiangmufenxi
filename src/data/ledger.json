@@ -4,7 +4,7 @@
     "quarter": "2026Q4",
     "title": "泵小智 Q4 专项账本",
     "incomeRule": "仅计红框 4 项收入（已剔除华尊环保 28,200）；有修正金额记修正金额，无修正记原记收入；淄泵 +28,200、长一 +10,000",
-    "expenseRule": "本组季度人力支出 + AI 支出 + 红框 8 笔人力采购",
+    "expenseRule": "本组季度人力支出 + AI 支出 + 13 笔人力采购（含10月5笔衡阳外援）",
     "source": "项目成本汇总表2026（飞书多维表格快照 2026-12-25）"
   },
   "incomes": [
@@ -161,6 +161,56 @@
       "note": "外包；淄博-中小数转(泵小智)、衡阳-中小数转、长一泵业-泵小智"
     },
     {
+      "month": "10",
+      "person": "赵佳明",
+      "sellerGroup": "F4.5",
+      "days": 13.0,
+      "buyUnitPrice": 630.0,
+      "amount": 8190.0,
+      "base": 7800.0,
+      "note": "外包；衡阳-中小数转"
+    },
+    {
+      "month": "10",
+      "person": "陈瑞金",
+      "sellerGroup": "F4.5",
+      "days": 3.625,
+      "buyUnitPrice": 945.0,
+      "amount": 3425.625,
+      "base": 3262.5,
+      "note": "外包；衡阳-中小数转"
+    },
+    {
+      "month": "10",
+      "person": "李伟明",
+      "sellerGroup": "F4.5",
+      "days": 10.0,
+      "buyUnitPrice": 525.0,
+      "amount": 5250.0,
+      "base": 5000.0,
+      "note": "外包；衡阳-中小数转"
+    },
+    {
+      "month": "10",
+      "person": "潘思宇",
+      "sellerGroup": "F4.5",
+      "days": 7.0,
+      "buyUnitPrice": 945.0,
+      "amount": 6615.0,
+      "base": 6300.0,
+      "note": "外包；衡阳-中小数转"
+    },
+    {
+      "month": "10",
+      "person": "王敏",
+      "sellerGroup": "F4.5",
+      "days": 6.0,
+      "buyUnitPrice": 630.0,
+      "amount": 3780.0,
+      "base": 3600.0,
+      "note": "外包；衡阳-中小数转"
+    },
+    {
       "month": "11",
       "person": "万顺",
       "sellerGroup": "小虎队",
@@ -225,11 +275,11 @@
     "income": 94600.0,
     "hrCost": 115200.0,
     "aiCost": 2416.26,
-    "purchaseCost": 11477.8125,
-    "expense": 129094.0725,
-    "balance": -34494.0725,
+    "purchaseCost": 38738.4375,
+    "expense": 156354.6975,
+    "balance": -61754.6975,
     "hrDetailCost": 119264.19,
     "hrDiff": 4064.19,
-    "balanceHrDetail": -38558.2625
+    "balanceHrDetail": -65818.8875
   }
 }

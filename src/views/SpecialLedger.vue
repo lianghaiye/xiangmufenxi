@@ -28,7 +28,7 @@ const summaryRows = computed(() => [
   { name: '一、专项收入', amount: s.income, note: '红框 4 项，有修正记修正、无修正记原记（已剔除华尊环保 28,200.00）', cls: 'num-pos' },
   { name: '减：本组人力支出', amount: -s.hrCost, note: '10–11 月月表口径；12 月无记录', cls: 'num-neg' },
   { name: '减：本组 AI 支出', amount: -s.aiCost, note: '10/11 月实付 + 12 月预提 1,341.92', cls: 'num-neg' },
-  { name: '减：人力采购（红框 8 笔）', amount: -s.purchaseCost, note: '按购买金额（含 5% 上浮）计', cls: 'num-neg' },
+  { name: '减：人力采购（13 笔）', amount: -s.purchaseCost, note: '按购买金额（含 5% 上浮）计；含 10 月补录 5 笔', cls: 'num-neg' },
   { name: '二、专项支出合计', amount: -s.expense, note: `精确值 ${amt4(s.expense)}`, cls: '' },
   { name: '三、账本结余', amount: s.balance, note: `精确值 ${amt4(s.balance)}；正数为盈利`, cls: s.balance >= 0 ? 'num-green' : 'num-neg' }
 ])
@@ -53,7 +53,7 @@ function exportCsv() {
   rows.push(['日期', '金额', '说明'])
   for (const r of d.aiItems) rows.push([r.date, r.amount, r.note])
   rows.push([])
-  rows.push(['【人力采购（红框 8 笔）】'])
+  rows.push(['【人力采购（13 笔）】'])
   rows.push(['月份', '人员', '售出组', '人天', '购买单价', '底数收入', '购买金额', '备注'])
   for (const r of d.purchases) rows.push([r.month, r.person, r.sellerGroup, r.days, r.buyUnitPrice, r.base, r.amount, r.note])
   rows.push(['合计', '', '', '', '', '', s.purchaseCost, ''])
@@ -69,7 +69,7 @@ function exportCsv() {
     <div class="page-head">
       <div>
         <div class="page-title">专项账本 · 泵小智 2026 Q4</div>
-        <div class="page-sub">仅计红框项目收入（含修正）＋ 本组人力与 AI ＋ 红框人力采购，独立于季度结算账</div>
+        <div class="page-sub">仅计红框项目收入（修正优先）＋ 本组人力与 AI ＋ 13 笔人力采购，独立于季度结算账</div>
       </div>
       <el-button type="primary" plain size="small" @click="exportCsv">↓ 导出专项账 CSV</el-button>
     </div>
@@ -79,7 +79,7 @@ function exportCsv() {
         icon="▣" color="#10b981" bg="#e6f9f2" />
       <KpiCard label="本组人力 + AI" :value="s.hrCost + s.aiCost" foot="人力 115,200 ＋ AI 2,416.26"
         icon="◉" color="#2563eb" bg="#eaf2ff" />
-      <KpiCard label="人力采购（红框）" :value="s.purchaseCost" foot="8 笔 · 按购买金额计"
+      <KpiCard label="人力采购" :value="s.purchaseCost" foot="13 笔 · 按购买金额计"
         icon="⇄" color="#8b5cf6" bg="#f2ecff" />
       <KpiCard label="专项账本结余" :value="s.balance"
         :foot="(s.balance >= 0 ? '盈利' : '亏损') + ' · 精确值 ' + amt4(s.balance)"
@@ -91,7 +91,7 @@ function exportCsv() {
       <div>
         <span class="notice-icon">ⓘ</span>
         口径：收入仅取红框 4 项（已剔除华尊环保 28,200.00），<b>计入金额＝有修正金额记修正金额，无修正记原记收入</b>（淄泵 28,200、长一 10,000，不叠加原记）；不含顶立农业/汇新/锦程隆达/乐鹏伟 4 项及对应五五分成。
-        支出为本组季度人力＋AI＋红框 8 笔人力采购，不含其余 9 笔外援人力与华尊环保分成 14,100.00。
+        支出为本组季度人力＋AI＋13 笔人力采购（红框 8 笔＋10 月衡阳外援补录 5 笔），不含其余 4 笔外援人力与华尊环保分成 14,100.00。
       </div>
     </div>
 
@@ -164,7 +164,7 @@ function exportCsv() {
 
     <div class="card">
       <div class="card-header">
-        <div class="card-title">五、人力采购明细（红框标识） <span class="tag-soft tag-purple">{{ d.purchases.length }} 笔</span></div>
+        <div class="card-title">五、人力采购明细 <span class="tag-soft tag-purple">{{ d.purchases.length }} 笔</span></div>
         <span class="card-extra">购买金额合计 {{ amt4(s.purchaseCost) }} 元 · 对应底数 {{ amt4(d.purchases.reduce((a, b) => a + b.base, 0)) }} 元</span>
       </div>
       <el-table :data="d.purchases" style="width:100%">
@@ -183,7 +183,7 @@ function exportCsv() {
         </template>
       </el-table>
       <div style="margin-top:10px;font-size:11.5px;color:#64748b">
-        购买金额 = 底数收入 × 105%；此处 8 笔为红框勾选部分，未包含其余 9 笔外援人力（{{ amt4(49999.6875 - s.purchaseCost) }} 元）。
+        购买金额 = 底数收入 × 105%；此处 13 笔＝红框勾选 8 笔＋10 月衡阳外援补录 5 笔，未包含其余 4 笔外援人力（{{ amt4(49999.6875 - s.purchaseCost) }} 元）。
       </div>
     </div>
 
