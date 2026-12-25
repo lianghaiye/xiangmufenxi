@@ -1,5 +1,5 @@
 <script setup>
-import { computed, reactive, watch } from 'vue'
+import { computed, reactive, ref, watch } from 'vue'
 import KpiCard from '../components/KpiCard.vue'
 import { ledger } from '../utils/store.js'
 import { money, downloadCsv } from '../utils/format.js'
@@ -19,6 +19,33 @@ const adjustments = reactive(loadAdjust())
 watch(adjustments, (v) => {
   try { localStorage.setItem(STORAGE_KEY, JSON.stringify(v)) } catch {}
 }, { deep: true })
+
+const NOTES_KEY = 'yunzhi_ledger_notes_v1'
+function loadNotes() {
+  try {
+    const raw = localStorage.getItem(NOTES_KEY)
+    return raw ? JSON.parse(raw) : []
+  } catch { return [] }
+}
+const notes = reactive(loadNotes())
+const noteText = ref('')
+watch(notes, (v) => {
+  try { localStorage.setItem(NOTES_KEY, JSON.stringify(v)) } catch {}
+}, { deep: true })
+function addNote() {
+  const text = noteText.value.trim()
+  if (!text) return
+  notes.unshift({
+    id: Date.now() + '-' + Math.random().toString(36).slice(2, 7),
+    time: new Date().toLocaleString('zh-CN', { hour12: false }),
+    text
+  })
+  noteText.value = ''
+}
+function removeNote(id) {
+  const i = notes.findIndex(n => n.id === id)
+  if (i >= 0) notes.splice(i, 1)
+}
 
 const amt4 = (v) => Number(v).toLocaleString('zh-CN', { minimumFractionDigits: 2, maximumFractionDigits: 4 })
 const round4 = (v) => Number((Number(v) || 0).toFixed(4))
@@ -131,6 +158,10 @@ function exportCsv() {
   rows.push(['【账本汇总】'])
   rows.push(['项目', '金额', '说明'])
   for (const r of summaryRows.value) rows.push([r.name, r.amount, r.note])
+  rows.push([])
+  rows.push(['【我的备注】'])
+  rows.push(['序号', '记录时间', '备注内容'])
+  notes.forEach((n, i) => rows.push([i + 1, n.time, n.text]))
   downloadCsv('泵小智_2026Q4_专项账本.csv', ['列1', '列2', '列3', '列4', '列5', '列6', '列7', '列8', '列9', '列10', '列11', '列12'], rows)
 }
 </script>
@@ -138,7 +169,7 @@ function exportCsv() {
   <div>
     <div class="page-head">
       <div>
-        <div class="page-title">专项账本 · 泵小智 2026 Q4</div>
+        <div class="page-title">专项账本 · 泵小智 2026 Q4 <span v-if="notes.length" class="tag-soft tag-blue">{{ notes.length }} 条备注</span></div>
         <div class="page-sub">仅计红框项目收入（修正优先）＋ 本组人力与 AI ＋ 支出明细全部 17 笔跨组支援支出（可调整计入人天）</div>
       </div>
       <el-button type="primary" plain size="small" @click="exportCsv">↓ 导出专项账 CSV</el-button>
@@ -173,6 +204,7 @@ function exportCsv() {
         <span class="card-extra">按「有修正记修正、无修正记原记」合计 {{ money(s.income) }} 元</span>
       </div>
       <el-table :data="d.incomes" style="width:100%">
+        <el-table-column type="index" label="序号" width="60" align="center" />
         <el-table-column prop="date" label="日期" width="110" />
         <el-table-column label="类型" width="110">
           <template #default="{ row }"><span class="tag-soft" :class="row.type === '项目收入' ? 'tag-green' : 'tag-purple'">{{ row.type }}</span></template>
@@ -194,6 +226,7 @@ function exportCsv() {
           <span class="card-extra">单位 / 元</span>
         </div>
         <el-table :data="monthRows" style="width:100%">
+          <el-table-column type="index" label="序号" width="60" align="center" />
           <el-table-column prop="month" label="月份" width="90" />
           <el-table-column label="人力支出" align="right"><template #default="{ row }"><span class="num">{{ money(row.hr) }}</span></template></el-table-column>
           <el-table-column label="AI 支出" align="right"><template #default="{ row }"><span class="num">{{ money(row.ai) }}</span></template></el-table-column>
@@ -209,6 +242,7 @@ function exportCsv() {
           <span class="card-extra">月表 {{ money(s.hrCost) }} · 明细 {{ money(s.hrDetailCost) }}</span>
         </div>
         <el-table :data="personRows" style="width:100%">
+          <el-table-column type="index" label="序号" width="60" align="center" />
           <el-table-column prop="person" label="成员" width="100" />
           <el-table-column label="10 月" align="right"><template #default="{ row }"><span class="num">{{ money(row.m10) }}</span></template></el-table-column>
           <el-table-column label="11 月" align="right"><template #default="{ row }"><span class="num">{{ money(row.m11) }}</span></template></el-table-column>
@@ -227,6 +261,7 @@ function exportCsv() {
         <span class="card-extra">合计 {{ money(s.aiCost) }} 元</span>
       </div>
       <el-table :data="d.aiItems" style="width:100%">
+        <el-table-column type="index" label="序号" width="60" align="center" />
         <el-table-column prop="date" label="日期" width="110" />
         <el-table-column label="月份" width="80"><template #default="{ row }">{{ row.month }} 月</template></el-table-column>
         <el-table-column label="金额" width="110" align="right"><template #default="{ row }"><span class="num-neg">{{ money(row.amount) }}</span></template></el-table-column>
@@ -253,6 +288,7 @@ function exportCsv() {
         </div>
       </div>
       <el-table :data="purchaseRows" style="width:100%" row-key="key">
+        <el-table-column type="index" label="序号" width="60" align="center" />
         <el-table-column label="月份" width="72"><template #default="{ row }">{{ row.month }} 月</template></el-table-column>
         <el-table-column prop="person" label="人员" width="82" />
         <el-table-column prop="sellerGroup" label="售出组" width="105" />
@@ -305,12 +341,37 @@ function exportCsv() {
         <span class="card-extra">单位 / 元</span>
       </div>
       <el-table :data="summaryRows" style="width:100%">
+        <el-table-column type="index" label="序号" width="60" align="center" />
         <el-table-column prop="name" label="项目" min-width="260" />
         <el-table-column label="金额（元）" width="150" align="right">
           <template #default="{ row }"><span :class="row.cls || 'num'">{{ money(row.amount) }}</span></template>
         </el-table-column>
         <el-table-column prop="note" label="说明" min-width="340" />
       </el-table>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">七、我的备注 <span class="tag-soft tag-blue">{{ notes.length }} 条</span></div>
+        <span class="card-extra">记录核算口径、争议说明等，保存在本浏览器，可随时删除</span>
+      </div>
+      <div class="note-editor">
+        <el-input v-model="noteText" type="textarea" :rows="2" resize="none"
+          placeholder="输入备注内容，如：赵佳明 10 月 5 天属 XX 项目、不计入本组…（Ctrl+Enter 添加）"
+          @keyup.ctrl.enter="addNote" />
+        <el-button type="primary" size="small" @click="addNote">＋ 添加备注</el-button>
+      </div>
+      <el-table v-if="notes.length" :data="notes" style="width:100%">
+        <el-table-column type="index" label="序号" width="60" align="center" />
+        <el-table-column prop="time" label="记录时间" width="175" />
+        <el-table-column label="备注内容" min-width="420">
+          <template #default="{ row }"><span class="note-text">{{ row.text }}</span></template>
+        </el-table-column>
+        <el-table-column label="操作" width="85">
+          <template #default="{ row }"><span class="link-btn" @click="removeNote(row.id)">删除</span></template>
+        </el-table-column>
+      </el-table>
+      <div v-else class="note-empty">暂无备注，在上方输入内容后点击「添加备注」。</div>
     </div>
 
     <div class="foot-note"><span>🔗 来源：{{ d.meta.source }}</span><span>{{ d.meta.incomeRule }} ｜ {{ d.meta.expenseRule }}</span></div>

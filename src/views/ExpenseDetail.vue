@@ -59,6 +59,7 @@ function reset() { keyword.value = ''; monthFilter.value = '全部月份'; catFi
         <span class="card-extra">筛选合计 {{ money(sum(filtered, 'amount')) }} 元</span>
       </div>
       <el-table :data="filtered" style="width:100%">
+        <el-table-column type="index" label="序号" width="60" align="center" />
         <el-table-column prop="date" label="日期" width="110" />
         <el-table-column label="支出类别" width="125">
           <template #default="{ row }"><span class="tag-soft" :class="catTag(row.category)">{{ row.category }}</span></template>
@@ -81,6 +82,7 @@ function reset() { keyword.value = ''; monthFilter.value = '全部月份'; catFi
         <span class="card-extra">{{ aiSplits.length }} 笔 · {{ money(sum(aiSplits, 'amount')) }} 元</span>
       </div>
       <el-table :data="aiSplits" style="width:100%">
+        <el-table-column type="index" label="序号" width="60" align="center" />
         <el-table-column prop="month" label="记录月份" width="110" />
         <el-table-column prop="project" label="项目" min-width="240" />
         <el-table-column label="月表说明" min-width="320"><template #default="{ row }"><span class="cell-desc" :title="row.note">{{ row.note }}</span></template></el-table-column>
@@ -98,6 +100,7 @@ function reset() { keyword.value = ''; monthFilter.value = '全部月份'; catFi
         <span class="card-extra">合计 {{ crossPurchases.length }} 笔 · {{ money(sum(crossPurchases, 'amount')) }} 元</span>
       </div>
       <el-table :data="crossPurchases" style="width:100%">
+        <el-table-column type="index" label="序号" width="60" align="center" />
         <el-table-column prop="month" label="月份" width="105" />
         <el-table-column prop="person" label="人员" width="100" />
         <el-table-column prop="sellerGroup" label="售出组" width="110" />

@@ -132,6 +132,7 @@ function numClass(v) { return v < 0 ? 'num-neg' : 'num' }
         <span class="card-extra">点金额查看来源 · 缺失月份只计已入账数据</span>
       </div>
       <el-table :data="rows" stripe style="width:100%">
+        <el-table-column type="index" label="序号" width="60" align="center" />
         <el-table-column prop="month" label="月份" width="90" :formatter="(r) => r.month + ' 月'" />
         <el-table-column label="结算收入" min-width="110">
           <template #default="{ row }">

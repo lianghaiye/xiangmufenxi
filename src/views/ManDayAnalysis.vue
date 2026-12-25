@@ -113,6 +113,7 @@ function statusTag(st) {
         <span class="card-extra">投入单位 / 人天 · 全周期</span>
       </div>
       <el-table :data="filtered" style="width:100%" max-height="520">
+        <el-table-column type="index" label="序号" width="60" align="center" fixed="left" />
         <el-table-column prop="name" label="项目名称" min-width="200" fixed="left">
           <template #default="{ row }"><span class="link-btn">{{ row.name }}</span></template>
         </el-table-column>

@@ -59,6 +59,7 @@ function clearFilters() { keyword.value = ''; monthFilter.value = '全部月份'
         <span class="card-extra">结算总收入 {{ money(s.totalIncome) }} 元 · 经营利润 {{ money(s.profit) }} 元</span>
       </div>
       <el-table :data="checkRows" style="width:100%">
+        <el-table-column type="index" label="序号" width="60" align="center" />
         <el-table-column prop="field" label="结算字段" width="140" />
         <el-table-column label="结算金额" min-width="110"><template #default="{ row }"><span class="num">{{ money(row.amount) }}</span></template></el-table-column>
         <el-table-column prop="formula" label="公式来源" min-width="200" />
@@ -94,6 +95,7 @@ function clearFilters() { keyword.value = ''; monthFilter.value = '全部月份'
         <span class="card-extra">来源合计 {{ money(sum(filtered, 'amount')) }} 元 · 对应结算 {{ money(s.totalIncome) }} 元</span>
       </div>
       <el-table :data="filtered" style="width:100%">
+        <el-table-column type="index" label="序号" width="60" align="center" />
         <el-table-column prop="date" label="日期" width="110" />
         <el-table-column label="对应结算字段" width="150">
           <template #default="{ row }"><span class="tag-soft" :class="row.field === '项目收入' ? 'tag-green' : 'tag-purple'">{{ row.field }}</span></template>
@@ -110,6 +112,7 @@ function clearFilters() { keyword.value = ''; monthFilter.value = '全部月份'
         <div class="card-title">对外支援计价 <span class="card-extra">购买金额不计入本组收入</span></div>
       </div>
       <el-table :data="provenance" style="width:100%">
+        <el-table-column type="index" label="序号" width="60" align="center" />
         <el-table-column label="月份" width="90"><template #default="{ row }">{{ row.month }} 月</template></el-table-column>
         <el-table-column prop="person" label="人员" width="100" />
         <el-table-column prop="buyer" label="购买方" min-width="140" />

@@ -64,6 +64,7 @@ function statusTag(st) {
         </div>
       </div>
       <el-table :data="paged" style="width:100%">
+        <el-table-column type="index" label="序号" width="60" align="center" :index="(i) => (page - 1) * pageSize + i + 1" fixed="left" />
         <el-table-column prop="name" label="项目名称" min-width="200" fixed="left">
           <template #default="{ row }"><span class="link-btn">{{ row.name }}</span></template>
         </el-table-column>

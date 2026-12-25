@@ -188,6 +188,11 @@ body {
   display: flex; justify-content: flex-end; padding: 8px 12px;
   font-weight: 700; font-size: 12px; background: #f8fbff; color: #334155;
 }
+.note-editor { display: flex; align-items: flex-end; gap: 10px; margin-bottom: 12px; }
+.note-editor .el-textarea { flex: 1; }
+.note-editor .el-button { height: 32px; margin-bottom: 2px; }
+.note-text { white-space: pre-wrap; color: #334155; }
+.note-empty { font-size: 12px; color: #94a3b8; padding: 14px 4px; text-align: center; }
 .filter-bar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
 .filter-bar .el-input { width: 260px; }
 .filter-bar .el-select { width: 145px; }

@@ -28,6 +28,7 @@ function tagClass(status) { return status === '已对平' ? 'tag-green' : 'tag-o
         <div class="card-title">人员季度汇总 <span class="card-extra">人天为人员明细，全部按月度费用说明</span></div>
       </div>
       <el-table :data="summary" style="width:100%">
+        <el-table-column type="index" label="序号" width="60" align="center" />
         <el-table-column prop="person" label="人员" width="110" />
         <el-table-column label="10 月人天" width="105" align="right"><template #default="{ row }">{{ days(row.m10Days, 4) }}</template></el-table-column>
         <el-table-column label="10 月支出" width="115" align="right"><template #default="{ row }">{{ row.m10Cost ? money(row.m10Cost) : '—' }}</template></el-table-column>
@@ -65,6 +66,7 @@ function tagClass(status) { return status === '已对平' ? 'tag-green' : 'tag-o
         <span class="card-extra">差额 = 人员支出合计 − 月表人力支出</span>
       </div>
       <el-table :data="monthChecks" style="width:100%">
+        <el-table-column type="index" label="序号" width="60" align="center" />
         <el-table-column label="月份" width="100"><template #default="{ row }">{{ row.month }} 月</template></el-table-column>
         <el-table-column prop="people" label="人员数" width="90" align="center" />
         <el-table-column label="月表人力支出" min-width="140"><template #default="{ row }"><span class="num">{{ money(row.ledger) }}</span></template></el-table-column>
@@ -86,6 +88,7 @@ function tagClass(status) { return status === '已对平' ? 'tag-green' : 'tag-o
         </el-select>
       </div>
       <el-table :data="filteredDetails" style="width:100%">
+        <el-table-column type="index" label="序号" width="60" align="center" />
         <el-table-column prop="month" label="月份" width="110" />
         <el-table-column prop="person" label="人员" width="110" />
         <el-table-column label="天数" width="105" align="right"><template #default="{ row }">{{ Number(row.days).toFixed(4) }}</template></el-table-column>

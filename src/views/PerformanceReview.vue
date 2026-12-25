@@ -40,6 +40,7 @@ const poolRows = computed(() => [
         <span class="card-extra">本组 · {{ state.quarter }}</span>
       </div>
       <el-table :data="[q4, q3].filter(Boolean)" style="width:100%">
+        <el-table-column type="index" label="序号" width="60" align="center" />
         <el-table-column prop="quarter" label="季度" width="100">
           <template #default="{ row }"><span class="tag-soft tag-blue">{{ row.quarter }}</span></template>
         </el-table-column>
@@ -59,6 +60,7 @@ const poolRows = computed(() => [
         <div class="card-title">季度支出对比 <span class="card-extra">单位 / 元</span></div>
       </div>
       <el-table :data="[q4, q3].filter(Boolean)" style="width:100%">
+        <el-table-column type="index" label="序号" width="60" align="center" />
         <el-table-column prop="quarter" label="季度" width="100">
           <template #default="{ row }"><span class="tag-soft tag-blue">{{ row.quarter }}</span></template>
         </el-table-column>
@@ -76,6 +78,7 @@ const poolRows = computed(() => [
     <div class="card">
       <div class="card-header"><div class="card-title">公共组费用与均摊比例</div></div>
       <el-table :data="poolRows" style="width:100%">
+        <el-table-column type="index" label="序号" width="60" align="center" />
         <el-table-column prop="label" label="指标" width="170" />
         <el-table-column label="数值" width="140"><template #default="{ row }"><span class="num">{{ typeof row.value === 'number' ? (row.label.includes('比例') || row.label === '红线' ? pct(row.value, 2) : money(row.value)) : row.value }}</span></template></el-table-column>
         <el-table-column prop="note" label="说明" min-width="320" />

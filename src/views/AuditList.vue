@@ -24,6 +24,7 @@ function actionPage(action) {
         <span class="card-extra">按当前规则检测，核对记录不改动原始台账</span>
       </div>
       <el-table :data="issues" style="width:100%">
+        <el-table-column type="index" label="序号" width="60" align="center" />
         <el-table-column prop="type" label="核对项" width="190" />
         <el-table-column prop="detail" label="缺陷" min-width="480" />
         <el-table-column label="操作" width="100">
@@ -38,6 +39,7 @@ function actionPage(action) {
         <span class="card-extra">仅保存在本机当前浏览状态，可随季度报表导出</span>
       </div>
       <el-table :data="progress" style="width:100%">
+        <el-table-column type="index" label="序号" width="60" align="center" />
         <el-table-column label="状态" width="120"><template #default="{ row }"><span class="tag-soft" :class="row.tag">{{ row.status }}</span></template></el-table-column>
         <el-table-column prop="count" label="记录数" width="120" />
         <el-table-column label="金额（元）" width="160"><template #default="{ row }"><span class="num">{{ money(row.amount) }}</span></template></el-table-column>
@@ -48,6 +50,7 @@ function actionPage(action) {
     <div class="card">
       <div class="card-header"><div class="card-title">核对意见</div></div>
       <el-table :data="[]" style="width:100%">
+        <el-table-column type="index" label="序号" width="60" align="center" />
         <el-table-column prop="date" label="日期" width="120" />
         <el-table-column prop="category" label="类别" width="120" />
         <el-table-column prop="amount" label="金额（元）" width="130" />
