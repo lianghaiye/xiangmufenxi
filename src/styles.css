@@ -174,7 +174,20 @@ body {
 .el-table .total-row { font-weight: 700; background: #f8fbff !important; }
 .el-table .total-row td.el-table__cell { border-top: 2px solid #cfe0ff; }
 .empty-val { color: #94a3b8; }
+.strike-val { color: #94a3b8; text-decoration: line-through; }
 .cell-desc { color: #64748b; max-width: 420px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.adjust-bar {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  background: #f5f3ff; border: 1px solid #e5ddff; border-radius: 8px;
+  padding: 8px 12px; margin-bottom: 10px; font-size: 11.5px; color: #5b4a9e;
+}
+.adjust-actions { display: flex; align-items: center; gap: 8px; }
+.days-input { width: 92px; }
+.days-input .el-input__inner { text-align: right; font-variant-numeric: tabular-nums; padding-right: 6px; }
+.table-foot-total {
+  display: flex; justify-content: flex-end; padding: 8px 12px;
+  font-weight: 700; font-size: 12px; background: #f8fbff; color: #334155;
+}
 .filter-bar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
 .filter-bar .el-input { width: 260px; }
 .filter-bar .el-select { width: 145px; }

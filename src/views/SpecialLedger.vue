@@ -1,11 +1,59 @@
 <script setup>
-import { computed } from 'vue'
+import { computed, reactive, watch } from 'vue'
 import KpiCard from '../components/KpiCard.vue'
 import { ledger } from '../utils/store.js'
 import { money, downloadCsv } from '../utils/format.js'
 
 const d = ledger
 const s = d.summary
+const STORAGE_KEY = 'yunzhi_ledger_cross_adjust_v1'
+const rowKey = (r) => `${r.month}|${r.person}|${r.amount}`
+
+function loadAdjust() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY)
+    return raw ? JSON.parse(raw) : {}
+  } catch { return {} }
+}
+const adjustments = reactive(loadAdjust())
+watch(adjustments, (v) => {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(v)) } catch {}
+}, { deep: true })
+
+const amt4 = (v) => Number(v).toLocaleString('zh-CN', { minimumFractionDigits: 2, maximumFractionDigits: 4 })
+const round4 = (v) => Number((Number(v) || 0).toFixed(4))
+
+const purchaseRows = computed(() => d.purchases.map(r => {
+  const key = rowKey(r)
+  const adj = adjustments[key]
+  const raw = Number(adj?.days)
+  const days = Number.isFinite(raw) ? Math.min(Math.max(raw, 0), r.days) : r.days
+  const amount = round4(days * r.buyUnitPrice)
+  return {
+    ...r,
+    key,
+    origDays: r.days,
+    origAmount: r.amount,
+    origBase: r.base,
+    days,
+    amount,
+    base: round4(amount / 1.05),
+    removedDays: round4(r.days - days),
+    removedAmount: round4(r.amount - amount),
+    reason: adj?.reason || '',
+    changed: days !== r.days
+  }
+}))
+
+const origPurchaseCost = computed(() => round4(d.purchases.reduce((a, b) => a + Number(b.amount), 0)))
+const purchaseCost = computed(() => round4(purchaseRows.value.reduce((a, b) => a + b.amount, 0)))
+const removedAmount = computed(() => round4(origPurchaseCost.value - purchaseCost.value))
+const removedDays = computed(() => round4(purchaseRows.value.reduce((a, b) => a + b.removedDays, 0)))
+const adjustedCount = computed(() => purchaseRows.value.filter(r => r.changed).length)
+const expense = computed(() => round4(s.hrCost + s.aiCost + purchaseCost.value))
+const balance = computed(() => round4(s.income - expense.value))
+const balanceHrDetail = computed(() => round4(s.income - (s.hrDetailCost + s.aiCost + purchaseCost.value)))
+
 const monthRows = computed(() => ['10', '11', '12'].map(m => {
   const hr = d.hrMonthly.find(x => x.month === m)
   const ai = d.aiItems.filter(x => x.month === m)
@@ -23,15 +71,37 @@ const personRows = computed(() => {
   }
   return Object.values(map)
 })
-const amt4 = (v) => Number(v).toLocaleString('zh-CN', { minimumFractionDigits: 2, maximumFractionDigits: 4 })
+
 const summaryRows = computed(() => [
   { name: '一、专项收入', amount: s.income, note: '红框 4 项，有修正记修正、无修正记原记（已剔除华尊环保 28,200.00）', cls: 'num-pos' },
   { name: '减：本组人力支出', amount: -s.hrCost, note: '10–11 月月表口径；12 月无记录', cls: 'num-neg' },
   { name: '减：本组 AI 支出', amount: -s.aiCost, note: '10/11 月实付 + 12 月预提 1,341.92', cls: 'num-neg' },
-  { name: '减：跨组支援支出（17 笔）', amount: -s.purchaseCost, note: '与「支出明细」逐笔一致；购买金额含 5% 上浮', cls: 'num-neg' },
-  { name: '二、专项支出合计', amount: -s.expense, note: `精确值 ${amt4(s.expense)}`, cls: '' },
-  { name: '三、账本结余', amount: s.balance, note: `精确值 ${amt4(s.balance)}；正数为盈利`, cls: s.balance >= 0 ? 'num-green' : 'num-neg' }
+  { name: `减：跨组支援支出（按计入人天，${d.purchases.length} 笔）`, amount: -purchaseCost.value,
+    note: adjustedCount.value
+      ? `原 ${amt4(origPurchaseCost.value)} − 剔除 ${amt4(removedAmount.value)}（${adjustedCount.value} 笔 / ${removedDays.value} 人天）＝ 计入 ${amt4(purchaseCost.value)}`
+      : '与「支出明细」逐笔一致；购买金额含 5% 上浮', cls: 'num-neg' },
+  { name: '二、专项支出合计', amount: -expense.value, note: `精确值 ${amt4(expense.value)}`, cls: '' },
+  { name: '三、账本结余', amount: balance.value, note: `精确值 ${amt4(balance.value)}；正数为盈利`, cls: balance.value >= 0 ? 'num-green' : 'num-neg' }
 ])
+
+function setDays(row, val) {
+  const v = Number(val)
+  const days = Number.isFinite(v) ? Math.min(Math.max(v, 0), row.origDays) : row.origDays
+  adjustments[row.key] = { days: round4(days), reason: adjustments[row.key]?.reason || '' }
+}
+function setReason(row, val) {
+  adjustments[row.key] = { days: row.days, reason: String(val || '') }
+}
+function excludeRow(row) {
+  adjustments[row.key] = { days: 0, reason: adjustments[row.key]?.reason || '不计入本组' }
+}
+function restoreRow(row) {
+  delete adjustments[row.key]
+}
+function resetAll() {
+  for (const k of Object.keys(adjustments)) delete adjustments[k]
+}
+
 function exportCsv() {
   const rows = []
   rows.push(['专项账本', '泵小智', '2026Q4'])
@@ -53,15 +123,15 @@ function exportCsv() {
   rows.push(['日期', '金额', '说明'])
   for (const r of d.aiItems) rows.push([r.date, r.amount, r.note])
   rows.push([])
-  rows.push(['【跨组支援支出（17 笔）】'])
-  rows.push(['月份', '人员', '售出组', '人天', '购买单价', '底数收入', '购买金额', '备注'])
-  for (const r of d.purchases) rows.push([r.month, r.person, r.sellerGroup, r.days, r.buyUnitPrice, r.base, r.amount, r.note])
-  rows.push(['合计', '', '', '', '', '', s.purchaseCost, ''])
+  rows.push([`【跨组支援支出（${d.purchases.length} 笔，按计入人天）】`])
+  rows.push(['月份', '人员', '售出组', '原人天', '计入人天', '购买单价', '底数收入', '原购买金额', '计入金额', '剔除金额', '调整原因', '备注'])
+  for (const r of purchaseRows.value) rows.push([r.month, r.person, r.sellerGroup, r.origDays, r.days, r.buyUnitPrice, r.base, r.origAmount, r.amount, r.removedAmount, r.reason, r.note])
+  rows.push(['合计', '', '', '', '', '', '', origPurchaseCost.value, purchaseCost.value, removedAmount.value, `已调整 ${adjustedCount.value} 笔`, ''])
   rows.push([])
   rows.push(['【账本汇总】'])
   rows.push(['项目', '金额', '说明'])
   for (const r of summaryRows.value) rows.push([r.name, r.amount, r.note])
-  downloadCsv('泵小智_2026Q4_专项账本.csv', ['列1', '列2', '列3', '列4', '列5', '列6', '列7', '列8'], rows)
+  downloadCsv('泵小智_2026Q4_专项账本.csv', ['列1', '列2', '列3', '列4', '列5', '列6', '列7', '列8', '列9', '列10', '列11', '列12'], rows)
 }
 </script>
 <template>
@@ -69,7 +139,7 @@ function exportCsv() {
     <div class="page-head">
       <div>
         <div class="page-title">专项账本 · 泵小智 2026 Q4</div>
-        <div class="page-sub">仅计红框项目收入（修正优先）＋ 本组人力与 AI ＋ 支出明细全部 17 笔跨组支援支出，独立于季度结算账</div>
+        <div class="page-sub">仅计红框项目收入（修正优先）＋ 本组人力与 AI ＋ 支出明细全部 17 笔跨组支援支出（可调整计入人天）</div>
       </div>
       <el-button type="primary" plain size="small" @click="exportCsv">↓ 导出专项账 CSV</el-button>
     </div>
@@ -79,12 +149,13 @@ function exportCsv() {
         icon="▣" color="#10b981" bg="#e6f9f2" />
       <KpiCard label="本组人力 + AI" :value="s.hrCost + s.aiCost" foot="人力 115,200 ＋ AI 2,416.26"
         icon="◉" color="#2563eb" bg="#eaf2ff" />
-      <KpiCard label="跨组支援支出" :value="s.purchaseCost" foot="17 笔 · 与支出明细一致"
+      <KpiCard label="跨组支援支出（计入）" :value="purchaseCost"
+        :foot="adjustedCount ? `17 笔 · 已调 ${adjustedCount} 笔 / 剔除 ${amt4(removedAmount)}` : '17 笔 · 与支出明细一致'"
         icon="⇄" color="#8b5cf6" bg="#f2ecff" />
-      <KpiCard label="专项账本结余" :value="s.balance"
-        :foot="(s.balance >= 0 ? '盈利' : '亏损') + ' · 精确值 ' + amt4(s.balance)"
-        :icon="s.balance >= 0 ? '✓' : '!'" :color="s.balance >= 0 ? '#0d9488' : '#dc2626'"
-        :bg="s.balance >= 0 ? '#e6f7f5' : '#fef2f2'" />
+      <KpiCard label="专项账本结余" :value="balance"
+        :foot="(balance >= 0 ? '盈利' : '亏损') + ' · 精确值 ' + amt4(balance)"
+        :icon="balance >= 0 ? '✓' : '!'" :color="balance >= 0 ? '#0d9488' : '#dc2626'"
+        :bg="balance >= 0 ? '#e6f7f5' : '#fef2f2'" />
     </div>
 
     <div class="notice info">
@@ -92,6 +163,7 @@ function exportCsv() {
         <span class="notice-icon">ⓘ</span>
         口径：收入仅取红框 4 项（已剔除华尊环保 28,200.00），<b>计入金额＝有修正金额记修正金额，无修正记原记收入</b>（淄泵 28,200、长一 10,000，不叠加原记）；不含顶立农业/汇新/锦程隆达/乐鹏伟 4 项及对应五五分成。
         支出为本组季度人力＋AI＋<b>「支出明细」全部 17 笔跨组支援支出</b>（精确合计 49,999.6875 元，支出明细页按两位小数显示 49,999.70 元）；不含其它支出 42,300.00（五五分成，含华尊环保 14,100.00）。
+        <b>计入人天调整：</b>在第五块「跨组支援支出明细」中可直接调整「计入人天」，系统按「计入人天 × 购买单价」自动重算计入金额、支出合计与结余，调整结果保存在本浏览器，可随时恢复。
       </div>
     </div>
 
@@ -144,7 +216,7 @@ function exportCsv() {
           <el-table-column label="合计" align="right"><template #default="{ row }"><span class="num">{{ money(row.total) }}</span></template></el-table-column>
         </el-table>
         <div style="margin-top:10px;font-size:11.5px;color:#ea580c">
-          ⚠ 11 月人员明细比月表多 {{ money(s.hrDiff) }} 元；若按明细口径，结余为 {{ money(s.balanceHrDetail) }} 元。
+          ⚠ 11 月人员明细比月表多 {{ money(s.hrDiff) }} 元；若按明细口径，结余为 {{ money(balanceHrDetail) }} 元。
         </div>
       </div>
     </div>
@@ -164,26 +236,66 @@ function exportCsv() {
 
     <div class="card">
       <div class="card-header">
-        <div class="card-title">五、跨组支援支出明细 <span class="tag-soft tag-purple">{{ d.purchases.length }} 笔</span></div>
-        <span class="card-extra">购买金额合计 {{ amt4(s.purchaseCost) }} 元 · 对应底数 {{ amt4(d.purchases.reduce((a, b) => a + b.base, 0)) }} 元</span>
+        <div class="card-title">五、跨组支援支出明细 · 计入人天调整 <span class="tag-soft tag-purple">{{ d.purchases.length }} 笔</span></div>
+        <div class="card-extra">
+          原购买金额 {{ amt4(origPurchaseCost) }} 元
+          <template v-if="adjustedCount"> → <b>计入 {{ amt4(purchaseCost) }} 元</b> · 剔除 {{ amt4(removedAmount) }} 元</template>
+        </div>
       </div>
-      <el-table :data="d.purchases" style="width:100%">
-        <el-table-column label="月份" width="80"><template #default="{ row }">{{ row.month }} 月</template></el-table-column>
-        <el-table-column prop="person" label="人员" width="90" />
-        <el-table-column prop="sellerGroup" label="售出组" width="110" />
-        <el-table-column label="人天" width="85" align="right"><template #default="{ row }">{{ row.days.toFixed(4).replace(/0+$/,'').replace(/\.$/,'') }}</template></el-table-column>
-        <el-table-column label="购买单价" width="105" align="right"><template #default="{ row }">{{ money(row.buyUnitPrice) }}</template></el-table-column>
-        <el-table-column label="底数收入" width="105" align="right"><template #default="{ row }"><span class="num">{{ amt4(row.base) }}</span></template></el-table-column>
-        <el-table-column label="购买金额" width="115" align="right"><template #default="{ row }"><span class="num-neg">{{ amt4(row.amount) }}</span></template></el-table-column>
-        <el-table-column label="备注" min-width="240"><template #default="{ row }"><span class="cell-desc">{{ row.note }}</span></template></el-table-column>
+      <div class="adjust-bar">
+        <div>
+          <span class="notice-icon">✎</span>
+          直接修改「计入人天」即可剔除不计入本组的人力（0 ≤ 计入人天 ≤ 原人天），计入金额 ＝ 计入人天 × 购买单价，账本汇总实时重算。
+        </div>
+        <div class="adjust-actions">
+          <span v-if="adjustedCount" class="tag-soft tag-orange">已调整 {{ adjustedCount }} 笔 · {{ removedDays }} 人天 · {{ amt4(removedAmount) }} 元</span>
+          <el-button v-if="adjustedCount" size="small" text type="primary" @click="resetAll">↺ 恢复全部原人天</el-button>
+        </div>
+      </div>
+      <el-table :data="purchaseRows" style="width:100%" row-key="key">
+        <el-table-column label="月份" width="72"><template #default="{ row }">{{ row.month }} 月</template></el-table-column>
+        <el-table-column prop="person" label="人员" width="82" />
+        <el-table-column prop="sellerGroup" label="售出组" width="105" />
+        <el-table-column label="原人天" width="80" align="right">
+          <template #default="{ row }"><span :class="row.changed ? 'empty-val' : 'num'">{{ row.origDays }}</span></template>
+        </el-table-column>
+        <el-table-column label="计入人天" width="118" align="right">
+          <template #default="{ row }">
+            <el-input-number :model-value="row.days" :min="0" :max="row.origDays" :step="0.125" :precision="4"
+              :controls="false" size="small" class="days-input" @change="v => setDays(row, v)" />
+          </template>
+        </el-table-column>
+        <el-table-column label="购买单价" width="95" align="right"><template #default="{ row }">{{ money(row.buyUnitPrice) }}</template></el-table-column>
+        <el-table-column label="底数收入" width="95" align="right"><template #default="{ row }"><span class="num">{{ amt4(row.base) }}</span></template></el-table-column>
+        <el-table-column label="原购买金额" width="110" align="right">
+          <template #default="{ row }"><span :class="row.changed ? 'strike-val' : 'num-neg'">{{ amt4(row.origAmount) }}</span></template>
+        </el-table-column>
+        <el-table-column label="计入金额" width="110" align="right">
+          <template #default="{ row }"><span class="num-neg">{{ amt4(row.amount) }}</span></template>
+        </el-table-column>
+        <el-table-column label="调整原因" width="140">
+          <template #default="{ row }">
+            <el-input :model-value="row.reason" size="small" placeholder="如：不计入本组" clearable
+              @change="v => setReason(row, v)" />
+          </template>
+        </el-table-column>
+        <el-table-column label="备注" min-width="220"><template #default="{ row }"><span class="cell-desc">{{ row.note }}</span></template></el-table-column>
+        <el-table-column label="操作" width="105" fixed="right">
+          <template #default="{ row }">
+            <span v-if="!row.changed" class="link-btn" @click="excludeRow(row)">全额剔除</span>
+            <span v-else class="link-btn" @click="restoreRow(row)">恢复</span>
+          </template>
+        </el-table-column>
         <template #append>
-          <div style="display:flex;justify-content:flex-end;padding:7px 12px;font-weight:700;background:#f8fbff">
-            合计：<span style="margin-left:8px">{{ amt4(s.purchaseCost) }} 元</span>
+          <div class="table-foot-total">
+            原购买金额合计 {{ amt4(origPurchaseCost) }} 元
+            <template v-if="adjustedCount"> ｜ 剔除 {{ amt4(removedAmount) }} 元 ｜ <b>计入合计 {{ amt4(purchaseCost) }} 元</b></template>
+            <template v-else> ｜ <b>计入合计 {{ amt4(purchaseCost) }} 元</b></template>
           </div>
         </template>
       </el-table>
       <div style="margin-top:10px;font-size:11.5px;color:#64748b">
-        购买金额 = 底数收入 × 105%；此处 17 笔与「支出明细」页「跨组支援采购」逐笔一致，精确合计 {{ amt4(s.purchaseCost) }} 元（支出明细页按两位小数汇总为 49,999.70 元，差额 0.0125 为四舍五入）。
+        购买金额 = 底数收入 × 105%；此处 17 笔与「支出明细」页「跨组支援采购」逐笔一致，精确合计 {{ amt4(origPurchaseCost) }} 元（支出明细页按两位小数汇总为 49,999.70 元，差额 0.0125 为四舍五入）。
       </div>
     </div>
 
@@ -193,11 +305,11 @@ function exportCsv() {
         <span class="card-extra">单位 / 元</span>
       </div>
       <el-table :data="summaryRows" style="width:100%">
-        <el-table-column prop="name" label="项目" min-width="220" />
+        <el-table-column prop="name" label="项目" min-width="260" />
         <el-table-column label="金额（元）" width="150" align="right">
           <template #default="{ row }"><span :class="row.cls || 'num'">{{ money(row.amount) }}</span></template>
         </el-table-column>
-        <el-table-column prop="note" label="说明" min-width="320" />
+        <el-table-column prop="note" label="说明" min-width="340" />
       </el-table>
     </div>
 
