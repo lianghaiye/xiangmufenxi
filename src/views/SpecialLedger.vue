@@ -25,7 +25,7 @@ const personRows = computed(() => {
 })
 const amt4 = (v) => Number(v).toLocaleString('zh-CN', { minimumFractionDigits: 2, maximumFractionDigits: 4 })
 const summaryRows = computed(() => [
-  { name: '一、专项收入', amount: s.income, note: '红框 4 项，含修正 +38,200.00（已剔除华尊环保 28,200.00）', cls: 'num-pos' },
+  { name: '一、专项收入', amount: s.income, note: '红框 4 项，有修正记修正、无修正记原记（已剔除华尊环保 28,200.00）', cls: 'num-pos' },
   { name: '减：本组人力支出', amount: -s.hrCost, note: '10–11 月月表口径；12 月无记录', cls: 'num-neg' },
   { name: '减：本组 AI 支出', amount: -s.aiCost, note: '10/11 月实付 + 12 月预提 1,341.92', cls: 'num-neg' },
   { name: '减：人力采购（红框 8 笔）', amount: -s.purchaseCost, note: '按购买金额（含 5% 上浮）计', cls: 'num-neg' },
@@ -75,7 +75,7 @@ function exportCsv() {
     </div>
 
     <div class="kpi-grid">
-      <KpiCard label="专项收入（含修正）" :value="s.income" foot="4 项 · 修正 +38,200.00"
+      <KpiCard label="专项收入（修正优先）" :value="s.income" foot="4 项 · 有修正记修正，无修正记原记"
         icon="▣" color="#10b981" bg="#e6f9f2" />
       <KpiCard label="本组人力 + AI" :value="s.hrCost + s.aiCost" foot="人力 115,200 ＋ AI 2,416.26"
         icon="◉" color="#2563eb" bg="#eaf2ff" />
@@ -90,7 +90,7 @@ function exportCsv() {
     <div class="notice info">
       <div>
         <span class="notice-icon">ⓘ</span>
-        口径：收入仅取红框 4 项（已剔除华尊环保 28,200.00），淄泵 +28,200、长一 +10,000；不含顶立农业/汇新/锦程隆达/乐鹏伟 4 项及对应五五分成。
+        口径：收入仅取红框 4 项（已剔除华尊环保 28,200.00），<b>计入金额＝有修正金额记修正金额，无修正记原记收入</b>（淄泵 28,200、长一 10,000，不叠加原记）；不含顶立农业/汇新/锦程隆达/乐鹏伟 4 项及对应五五分成。
         支出为本组季度人力＋AI＋红框 8 笔人力采购，不含其余 9 笔外援人力与华尊环保分成 14,100.00。
       </div>
     </div>
@@ -98,7 +98,7 @@ function exportCsv() {
     <div class="card">
       <div class="card-header">
         <div class="card-title">一、专项收入明细 <span class="tag-soft tag-green">{{ d.incomes.length }} 项</span></div>
-        <span class="card-extra">原记 {{ money(d.incomes.reduce((a, b) => a + b.base, 0)) }} ＋ 修正 {{ money(d.incomes.reduce((a, b) => a + b.adjust, 0)) }} ＝ {{ money(s.income) }} 元</span>
+        <span class="card-extra">按「有修正记修正、无修正记原记」合计 {{ money(s.income) }} 元</span>
       </div>
       <el-table :data="d.incomes" style="width:100%">
         <el-table-column prop="date" label="日期" width="110" />
