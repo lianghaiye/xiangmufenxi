@@ -4,7 +4,7 @@
     "quarter": "2026Q4",
     "title": "泵小智 Q4 专项账本",
     "incomeRule": "仅计红框 4 项收入（已剔除华尊环保 28,200）；有修正金额记修正金额，无修正记原记收入；淄泵 +28,200、长一 +10,000",
-    "expenseRule": "本组季度人力支出 + AI 支出 + 13 笔人力采购（含10月5笔衡阳外援）",
+    "expenseRule": "本组季度人力支出 + AI 支出 + 支出明细全部 17 笔跨组支援支出（49,999.6875，含 5% 上浮）",
     "source": "项目成本汇总表2026（飞书多维表格快照 2026-12-25）"
   },
   "incomes": [
@@ -212,6 +212,36 @@
     },
     {
       "month": "11",
+      "person": "周洲",
+      "sellerGroup": "技术部公共组",
+      "days": 0.375,
+      "buyUnitPrice": 1155.0,
+      "amount": 433.125,
+      "base": 412.5,
+      "note": "外包；淄博-中小数转(泵小智)、衡阳-中小数转"
+    },
+    {
+      "month": "11",
+      "person": "赵佳明",
+      "sellerGroup": "F4.5",
+      "days": 5.0,
+      "buyUnitPrice": 630.0,
+      "amount": 3150.0,
+      "base": 3000.0,
+      "note": "外包；衡阳-中小数转"
+    },
+    {
+      "month": "11",
+      "person": "陈瑞金",
+      "sellerGroup": "F4.5",
+      "days": 1.25,
+      "buyUnitPrice": 945.0,
+      "amount": 1181.25,
+      "base": 1125.0,
+      "note": "外包；衡阳-中小数转"
+    },
+    {
+      "month": "11",
       "person": "万顺",
       "sellerGroup": "小虎队",
       "days": 10.5,
@@ -232,16 +262,6 @@
     },
     {
       "month": "11",
-      "person": "周洲",
-      "sellerGroup": "技术部公共组",
-      "days": 0.375,
-      "buyUnitPrice": 1155.0,
-      "amount": 433.125,
-      "base": 412.5,
-      "note": "外包；淄博-中小数转(泵小智)、衡阳-中小数转"
-    },
-    {
-      "month": "11",
       "person": "李伟明",
       "sellerGroup": "F4.5",
       "days": 5.75,
@@ -252,13 +272,13 @@
     },
     {
       "month": "11",
-      "person": "李洁",
-      "sellerGroup": "tfboys",
-      "days": 2.125,
-      "buyUnitPrice": 840.0,
-      "amount": 1785.0,
-      "base": 1700.0,
-      "note": "外包；淄博-中小数转(泵小智)、衡阳-中小数转"
+      "person": "王敏",
+      "sellerGroup": "F4.5",
+      "days": 5.0,
+      "buyUnitPrice": 630.0,
+      "amount": 3150.0,
+      "base": 3000.0,
+      "note": "外包；衡阳-中小数转"
     },
     {
       "month": "11",
@@ -269,17 +289,37 @@
       "amount": 682.5,
       "base": 650.0,
       "note": "外包；衡阳-中小数转"
+    },
+    {
+      "month": "11",
+      "person": "潘思宇",
+      "sellerGroup": "F4.5",
+      "days": 4.0,
+      "buyUnitPrice": 945.0,
+      "amount": 3780.0,
+      "base": 3600.0,
+      "note": "外包；衡阳-中小数转"
+    },
+    {
+      "month": "11",
+      "person": "李洁",
+      "sellerGroup": "tfboys",
+      "days": 2.125,
+      "buyUnitPrice": 840.0,
+      "amount": 1785.0,
+      "base": 1700.0,
+      "note": "外包；淄博-中小数转(泵小智)、衡阳-中小数转"
     }
   ],
   "summary": {
     "income": 94600.0,
     "hrCost": 115200.0,
     "aiCost": 2416.26,
-    "purchaseCost": 38738.4375,
-    "expense": 156354.6975,
-    "balance": -61754.6975,
+    "purchaseCost": 49999.6875,
+    "expense": 167615.9475,
+    "balance": -73015.9475,
     "hrDetailCost": 119264.19,
     "hrDiff": 4064.19,
-    "balanceHrDetail": -65818.8875
+    "balanceHrDetail": -77080.1375
   }
 }
