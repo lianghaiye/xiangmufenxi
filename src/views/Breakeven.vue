@@ -1,9 +1,9 @@
 <script setup>
 import { computed } from 'vue'
 import KpiCard from '../components/KpiCard.vue'
-import { state, ledger } from '../utils/store.js'
+import { state } from '../utils/store.js'
 import { money, downloadCsv } from '../utils/format.js'
-import { scenario, scenarioIncomes, scenarioIncomeTotals, resetScenario } from '../utils/scenario.js'
+import { scenario, scenarioIncomeTotals, adjustedPurchaseCost, resetScenario } from '../utils/scenario.js'
 
 const fmt = (v, d = 2) => Number(v || 0).toLocaleString('zh-CN', { minimumFractionDigits: d, maximumFractionDigits: d })
 const r2 = (v) => Math.round((Number(v) || 0) * 100) / 100
@@ -81,7 +81,7 @@ function loadFromLedger() {
   const extCount = scenarioIncomeTotals.value.extCount
   scenario.planOwn = scenarioIncomeTotals.value.ownCount
   scenario.planExt = extCount
-  scenario.planPurchase = ledger.summary.purchaseCost
+  scenario.planPurchase = adjustedPurchaseCost()
 }
 
 function exportCsv() {
@@ -130,7 +130,7 @@ function exportCsv() {
       <KpiCard label="外组系统项目净收入" :value="extNet"
         :foot="`分成 ${scenario.shareRate}% 给对方${scenario.warrantyRate ? ` ＋ 质保金 ${scenario.warrantyRate}%` : ''}`"
         icon="◇" color="#ea580c" bg="#fff3e0" />
-      <KpiCard label="保本条件（A自有 / B外组）" :value="`${Number(perOwn.toFixed(2))}A + B ≥ ${minUnits}`"
+      <KpiCard label="保本条件（A自有 / B外组）" :value="`${Number(perOwn.toFixed(2))}A + B ≥ ${minUnits}`" unit=""
         :foot="`均衡 2/3 自有：${balancedCount} 家/月，在途 ${inTransit.min}–${inTransit.max} 家`"
         icon="⚖" color="#7c3aed" bg="#f2ecff" />
     </div>

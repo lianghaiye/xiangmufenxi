@@ -86,3 +86,15 @@ export const scenarioIncomeTotals = computed(() => {
     ownCount: rows.filter(r => r.sysId !== 'ext').length
   }
 })
+
+/** 读取专项账本「计入人天调整」后的外援支出，保证两页联动 */
+export function adjustedPurchaseCost() {
+  let adj = {}
+  try { adj = JSON.parse(localStorage.getItem('yunzhi_ledger_cross_adjust_v1') || '{}') } catch {}
+  return r2(ledger.purchases.reduce((sum, r) => {
+    const key = `${r.month}|${r.person}|${r.amount}`
+    const raw = Number(adj[key]?.days)
+    const days = Number.isFinite(raw) ? Math.min(Math.max(raw, 0), r.days) : r.days
+    return sum + days * r.buyUnitPrice
+  }, 0))
+}
