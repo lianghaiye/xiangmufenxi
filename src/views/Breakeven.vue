@@ -158,7 +158,7 @@ function exportCsv() {
           <span class="param-hint">五五分成填 50；我方55填 45</span>
         </label>
         <label>质保金预留 %
-          <el-input-number v-model="scenario.warrantyRate" :min="0" :max="30" :step="5" size="small" />
+          <el-input-number v-model="scenario.warrantyRate" :min="0" :max="100" :step="1" :precision="1" size="small" />
           <span class="param-hint">制度第十二条，默认 0</span>
         </label>
         <label>外援上浮倍数

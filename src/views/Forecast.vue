@@ -112,12 +112,9 @@ function exportCsv() {
           <el-radio-button :value="30">30%（制度第十条）</el-radio-button>
         </el-radio-group>
         <el-input-number v-model="forecast.simRate" :min="0" :max="100" :step="0.1" :precision="1" size="small" class="pct-input" />
-        <span>质保金预留</span>
-        <el-radio-group v-model="forecast.warrantyRate" size="small">
-          <el-radio-button :value="10">10%（制度第十二条）</el-radio-button>
-          <el-radio-button :value="0">0%（暂不预留）</el-radio-button>
-        </el-radio-group>
-        <el-input-number v-model="forecast.warrantyRate" :min="0" :max="30" :step="5" :precision="1" size="small" class="pct-input" />
+        <span>质保金预留比例</span>
+        <el-input-number v-model="forecast.warrantyRate" :min="0" :max="100" :step="1" :precision="1" size="small" class="pct-input" />
+        <span>%</span>
         <span class="tag-soft tag-gray">外组分成 {{ scenario.shareRate }}%（联动专项账本）</span>
         <span>未定系统计入</span>
         <el-radio-group v-model="forecast.undecidedAs" size="small">
@@ -296,7 +293,7 @@ function exportCsv() {
         <span class="notice-icon">ⓘ</span>
         <b>制度依据：</b>第十条中小数转研发收益按模拟收益基数计（表内实际 28.2%，制度正文 30%）；第十条第四款区域中小数转交接，交接月起新验收企业按跨组产品分成切分，未另定分成参考原产品组 40%、接手维护组 60%（与第十六条默认产品分成 40% 一致）；
         第十一条政府验收月份作为收益确认月，反虚报与冲回；计收阶段规则：中小数转预验收通过 50%、政府工信验收 50%，小项目结项一次计入 100%。
-        <b>质保金依据：</b>第十二条自审定生效月起对新确认交付项目预留对应结算份额 10%，运维期满且无未了结重大遗留后按实际承接运维时长占比转回；本页默认按 10% 扣除做保守预测，制度仍待审定，可将上方质保金改为 0% 对比。
+        <b>质保金依据：</b>第十二条自审定生效月起对新确认交付项目预留对应结算份额 10%，运维期满且无未了结重大遗留后按实际承接运维时长占比转回；本页默认按 10% 扣除做保守预测，制度仍待审定，上方比例可自由设定 0–100%，设为 0% 可对比不预留情形。
         <b>风险提示：</b>合同额、系统来源、验收月份均为预测假设，实际确认以销售合同、政府验收月份与账本登记为准；专项账本与保本测算按现行口径质保金默认 0%（分成比例三页联动，质保金本页独立可调）。
       </div>
     </div>

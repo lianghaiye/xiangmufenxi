@@ -214,7 +214,7 @@ function exportCsv() {
       </div>
       <div class="adjust-actions">
         <span class="tag-soft tag-orange">外组 {{ incTotals.extCount }} 项 / 分成 {{ money(incTotals.share) }}</span>
-        <span class="tag-soft tag-gray">质保金 <el-input-number v-model="scenario.warrantyRate" :min="0" :max="30" :step="5" size="small" class="pct-input" />%</span>
+        <span class="tag-soft tag-gray">质保金 <el-input-number v-model="scenario.warrantyRate" :min="0" :max="100" :step="1" :precision="1" size="small" class="pct-input" />%</span>
         <el-button size="small" text type="primary" @click="d.incomes.forEach(r => setSystemOf(r.project, 'own1'))">全部自有</el-button>
         <el-button size="small" text type="primary" @click="d.incomes.forEach(r => setSystemOf(r.project, 'ext'))">全部外组</el-button>
         <el-button size="small" text @click="resetScenario">↺ 恢复表内实际分成</el-button>
