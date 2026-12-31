@@ -36,35 +36,35 @@
    "leader": "陈瑞金",
    "pm": "潘思宇",
    "dayCost": 3500.0,
-   "dayCostRaw": 2735.632184
+   "dayCostRaw": 0.0
   },
   {
    "name": "tfboys",
    "leader": "苏逸寒",
    "pm": "易理华",
    "dayCost": 3100.0,
-   "dayCostRaw": 2344.827586
+   "dayCostRaw": 0.0
   },
   {
    "name": "小虎队",
    "leader": "何旺",
    "pm": "王涛",
    "dayCost": 3000.0,
-   "dayCostRaw": 2321.83908
+   "dayCostRaw": 0.0
   },
   {
    "name": "泵小智",
    "leader": "邓利佳",
    "pm": "梁海曳",
    "dayCost": 3000.0,
-   "dayCostRaw": 2344.827586
+   "dayCostRaw": 0.0
   },
   {
    "name": "技术部公共组",
    "leader": "",
    "pm": "",
    "dayCost": 2400.0,
-   "dayCostRaw": 1839.08046
+   "dayCostRaw": 0.0
   }
  ],
  "settlements": [
@@ -73,63 +73,63 @@
    "group": "F4.5",
    "projectIncome": 263200.0,
    "outsourcingIncome": 130166.5,
-   "crossIncome": 130166.5,
+   "crossIncome": 0.0,
    "otherIncome": 0.0,
-   "totalIncome": 523533.0,
+   "totalIncome": 393366.5,
    "hrCost": 224893.75,
    "aiCost": 673.51,
    "crossCost": 9771.5625,
    "otherCost": 0.0,
    "totalCost": 235338.8225,
-   "profit": 288194.1775,
+   "profit": 158027.6775,
    "poolRatio": 10.89667372,
    "overRedline": "否",
    "poolGross": 96920.8,
    "note": "2026Q3；外包←月度收入；跨组支援收/支←人力收入售出/购买；项目/其它←小组项目收入；红线25%现14.07%",
-   "dedupIncome": 393366.5,
-   "dedupProfit": 158027.68
+   "dedupIncome": 263200.0,
+   "dedupProfit": 27861.18
   },
   {
    "quarter": "2026Q3",
    "group": "tfboys",
    "projectIncome": 65367.2,
    "outsourcingIncome": 71653.51,
-   "crossIncome": 71653.51,
+   "crossIncome": 0.0,
    "otherIncome": 0.0,
-   "totalIncome": 208674.22,
+   "totalIncome": 137020.71,
    "hrCost": 193806.25,
    "aiCost": 202.05,
    "crossCost": 8590.3125,
    "otherCost": 0.0,
    "totalCost": 202598.6125,
-   "profit": 6075.6075,
+   "profit": -65577.9025,
    "poolRatio": 10.89667372,
    "overRedline": "否",
    "poolGross": 96920.8,
    "note": "2026Q3；外包←月度收入；跨组支援收/支←人力收入售出/购买；项目/其它←小组项目收入；红线25%现14.07%",
-   "dedupIncome": 137020.71,
-   "dedupProfit": -65577.9
+   "dedupIncome": 65367.2,
+   "dedupProfit": -137231.41
   },
   {
    "quarter": "2026Q3",
    "group": "小虎队",
    "projectIncome": 0.0,
    "outsourcingIncome": 6915.0,
-   "crossIncome": 6915.0,
+   "crossIncome": 0.0,
    "otherIncome": 0.0,
-   "totalIncome": 13830.0,
+   "totalIncome": 6915.0,
    "hrCost": 173452.5,
    "aiCost": 673.51,
    "crossCost": 28449.6135,
    "otherCost": 0.0,
    "totalCost": 202575.6235,
-   "profit": -188745.6235,
+   "profit": -195660.6235,
    "poolRatio": 10.89667372,
    "overRedline": "否",
    "poolGross": 96920.8,
    "note": "2026Q3；外包←月度收入；跨组支援收/支←人力收入售出/购买；项目/其它←小组项目收入；红线25%现14.07%",
-   "dedupIncome": 6915.0,
-   "dedupProfit": -195660.62
+   "dedupIncome": 0.0,
+   "dedupProfit": -202575.62
   },
   {
    "quarter": "2026Q3",
@@ -157,126 +157,126 @@
    "group": "技术部公共组",
    "projectIncome": 0.0,
    "outsourcingIncome": 31418.75,
-   "crossIncome": 31418.75,
+   "crossIncome": 0.0,
    "otherIncome": 0.0,
-   "totalIncome": 62837.5,
+   "totalIncome": 31418.75,
    "hrCost": 96718.75,
    "aiCost": 202.05,
    "crossCost": 59159.5095,
    "otherCost": 0.0,
    "totalCost": 156080.3095,
-   "profit": -93242.8095,
+   "profit": -124661.5595,
    "poolRatio": 10.89667372,
    "overRedline": "否",
    "poolGross": 96920.8,
    "note": "2026Q3；外包←月度收入；跨组支援收/支←人力收入售出/购买；项目/其它←小组项目收入；红线25%现14.07%",
-   "dedupIncome": 31418.75,
-   "dedupProfit": -124661.56
+   "dedupIncome": 0.0,
+   "dedupProfit": -156080.31
   },
   {
    "quarter": "2026Q4",
    "group": "F4.5",
-   "projectIncome": 202851.4,
-   "outsourcingIncome": 49725.0,
-   "crossIncome": 49725.0,
-   "otherIncome": 42300.0,
-   "totalIncome": 344601.4,
-   "hrCost": 129356.25,
+   "projectIncome": 203169.99,
+   "outsourcingIncome": 7380.0,
+   "crossIncome": 0.0,
+   "otherIncome": 39480.0,
+   "totalIncome": 250029.99,
+   "hrCost": 210650.0,
    "aiCost": 3357.77,
-   "crossCost": 4173.75,
+   "crossCost": 19654.6875,
    "otherCost": 0.0,
-   "totalCost": 136887.77,
-   "profit": 207713.63,
-   "poolRatio": 13.27286629,
+   "totalCost": 233662.4575,
+   "profit": 16367.5325,
+   "poolRatio": 12.39747363,
    "overRedline": "否",
-   "poolGross": 69757.33,
+   "poolGross": 102407.33,
    "note": "2026Q4；外包←月度收入；跨组支援收/支←人力收入售出/购买；项目/其它←小组项目收入；红线25%现21.07%",
-   "dedupIncome": 294876.4,
-   "dedupProfit": 157988.63
+   "dedupIncome": 242649.99,
+   "dedupProfit": 8987.53
   },
   {
    "quarter": "2026Q4",
    "group": "tfboys",
-   "projectIncome": 199340.2,
-   "outsourcingIncome": 22331.25,
-   "crossIncome": 22331.25,
+   "projectIncome": 160577.36,
+   "outsourcingIncome": 30917.8125,
+   "crossIncome": 0.0,
    "otherIncome": 4000.0,
-   "totalIncome": 248002.7,
-   "hrCost": 114838.42,
+   "totalIncome": 195495.1725,
+   "hrCost": 171188.42,
    "aiCost": 1678.87,
-   "crossCost": 1089.375,
+   "crossCost": 1719.375,
    "otherCost": 0.0,
-   "totalCost": 117606.665,
-   "profit": 130396.035,
-   "poolRatio": 13.27286629,
+   "totalCost": 174586.665,
+   "profit": 20908.5075,
+   "poolRatio": 12.39747363,
    "overRedline": "否",
-   "poolGross": 69757.33,
+   "poolGross": 102407.33,
    "note": "2026Q4；外包←月度收入；跨组支援收/支←人力收入售出/购买；项目/其它←小组项目收入；红线25%现21.07%",
-   "dedupIncome": 225671.45,
-   "dedupProfit": 108064.79
+   "dedupIncome": 164577.36,
+   "dedupProfit": -10009.3
   },
   {
    "quarter": "2026Q4",
    "group": "小虎队",
-   "projectIncome": 77595.29,
-   "outsourcingIncome": 7950.0,
-   "crossIncome": 7950.0,
+   "projectIncome": 104988.12,
+   "outsourcingIncome": 29835.0,
+   "crossIncome": 0.0,
    "otherIncome": 0.0,
-   "totalIncome": 93495.29,
-   "hrCost": 101418.75,
+   "totalIncome": 134823.12,
+   "hrCost": 156656.25,
    "aiCost": 3906.6,
    "crossCost": 2677.5,
    "otherCost": 0.0,
-   "totalCost": 108002.85,
-   "profit": -14507.56,
-   "poolRatio": 13.27286629,
+   "totalCost": 163240.35,
+   "profit": -28417.23,
+   "poolRatio": 12.39747363,
    "overRedline": "否",
-   "poolGross": 69757.33,
+   "poolGross": 102407.33,
    "note": "2026Q4；外包←月度收入；跨组支援收/支←人力收入售出/购买；项目/其它←小组项目收入；红线25%现21.07%",
-   "dedupIncome": 85545.29,
-   "dedupProfit": -22457.56
+   "dedupIncome": 104988.12,
+   "dedupProfit": -58252.23
   },
   {
    "quarter": "2026Q4",
    "group": "泵小智",
-   "projectIncome": 155100.0,
+   "projectIncome": 197400.0,
    "outsourcingIncome": 0.0,
    "crossIncome": 0.0,
-   "otherIncome": 1000.0,
-   "totalIncome": 156100.0,
-   "hrCost": 115200.0,
+   "otherIncome": 0.0,
+   "totalIncome": 197400.0,
+   "hrCost": 190139.19,
    "aiCost": 2416.26,
-   "crossCost": 49999.6875,
-   "otherCost": 42300.0,
-   "totalCost": 209915.9475,
-   "profit": -53815.9475,
-   "poolRatio": 13.27286629,
+   "crossCost": 19037.8125,
+   "otherCost": 39480.0,
+   "totalCost": 251073.2625,
+   "profit": -53673.2625,
+   "poolRatio": 12.39747363,
    "overRedline": "否",
-   "poolGross": 69757.33,
+   "poolGross": 102407.33,
    "note": "2026Q4；外包←月度收入；跨组支援收/支←人力收入售出/购买；项目/其它←小组项目收入；红线25%现21.07%",
-   "dedupIncome": 156100.0,
-   "dedupProfit": -53815.95
+   "dedupIncome": 197400.0,
+   "dedupProfit": -53673.26
   },
   {
    "quarter": "2026Q4",
    "group": "技术部公共组",
-   "projectIncome": 0.0,
-   "outsourcingIncome": 2368.75,
-   "crossIncome": 2368.75,
+   "projectIncome": 10312.5,
+   "outsourcingIncome": 3714.375,
+   "crossIncome": 0.0,
    "otherIncome": 14864.0,
-   "totalIncome": 19601.5,
-   "hrCost": 64750.0,
+   "totalIncome": 28890.875,
+   "hrCost": 97400.0,
    "aiCost": 1007.33,
-   "crossCost": 28553.4375,
+   "crossCost": 28757.8125,
    "otherCost": 4000.0,
-   "totalCost": 98310.7675,
-   "profit": -78709.2675,
-   "poolRatio": 13.27286629,
+   "totalCost": 131165.1425,
+   "profit": -102274.2675,
+   "poolRatio": 12.39747363,
    "overRedline": "否",
-   "poolGross": 69757.33,
+   "poolGross": 102407.33,
    "note": "2026Q4；外包←月度收入；跨组支援收/支←人力收入售出/购买；项目/其它←小组项目收入；红线25%现21.07%",
-   "dedupIncome": 17232.75,
-   "dedupProfit": -81078.02
+   "dedupIncome": 25176.5,
+   "dedupProfit": -105988.64
   }
  ],
  "monthly": [
@@ -284,13 +284,13 @@
    "quarter": "2026Q4",
    "group": "F4.5",
    "month": "10",
-   "settleIncome": 84600.0,
+   "settleIncome": 112800.0,
    "hrCost": 61606.25,
    "aiCost": 673.51,
-   "crossCost": 721.88,
+   "crossCost": 787.05,
    "otherCost": 0.0,
-   "totalCost": 63001.64,
-   "gap": 21598.36,
+   "totalCost": 63066.81,
+   "gap": 49733.19,
    "gapLabel": "",
    "checkStatus": "已对平",
    "hrDetailCost": 61606.25,
@@ -300,45 +300,45 @@
    "quarter": "2026Q4",
    "group": "F4.5",
    "month": "11",
-   "settleIncome": 100991.4,
-   "hrCost": 67750.0,
+   "settleIncome": 73091.4,
+   "hrCost": 70993.75,
    "aiCost": 1342.76,
-   "crossCost": 3451.88,
+   "crossCost": 4443.23,
    "otherCost": 0.0,
-   "totalCost": 72544.64,
-   "gap": 28446.76,
+   "totalCost": 76779.74,
+   "gap": -3688.34,
    "gapLabel": "",
-   "checkStatus": "存在差异",
+   "checkStatus": "已对平",
    "hrDetailCost": 70993.75,
-   "hrDiff": 3243.75
+   "hrDiff": 0.0
   },
   {
    "quarter": "2026Q4",
    "group": "F4.5",
    "month": "12",
-   "settleIncome": 17260.0,
-   "hrCost": 0.0,
+   "settleIncome": 17278.59,
+   "hrCost": 78050.0,
    "aiCost": 1341.5,
-   "crossCost": 0.0,
+   "crossCost": 14424.41,
    "otherCost": 0.0,
-   "totalCost": 1341.5,
-   "gap": 15918.5,
-   "gapLabel": "预提",
-   "checkStatus": "待补记录",
+   "totalCost": 93815.91,
+   "gap": -76537.32,
+   "gapLabel": "",
+   "checkStatus": "存在差异",
    "hrDetailCost": 0.0,
-   "hrDiff": 0.0
+   "hrDiff": -78050.0
   },
   {
    "quarter": "2026Q4",
    "group": "tfboys",
    "month": "10",
-   "settleIncome": 12000.0,
+   "settleIncome": 4553.7,
    "hrCost": 57638.42,
    "aiCost": 470.81,
    "crossCost": 144.38,
    "otherCost": 0.0,
    "totalCost": 58253.61,
-   "gap": -46253.61,
+   "gap": -53699.91,
    "gapLabel": "",
    "checkStatus": "已对平",
    "hrDetailCost": 57638.42,
@@ -348,13 +348,13 @@
    "quarter": "2026Q4",
    "group": "tfboys",
    "month": "11",
-   "settleIncome": 121973.0,
+   "settleIncome": 135496.02,
    "hrCost": 57200.0,
    "aiCost": 805.61,
-   "crossCost": 945.0,
+   "crossCost": 1575.0,
    "otherCost": 0.0,
-   "totalCost": 58950.61,
-   "gap": 63022.39,
+   "totalCost": 59580.61,
+   "gap": 75915.41,
    "gapLabel": "",
    "checkStatus": "已对平",
    "hrDetailCost": 57200.0,
@@ -364,29 +364,29 @@
    "quarter": "2026Q4",
    "group": "tfboys",
    "month": "12",
-   "settleIncome": 65367.2,
-   "hrCost": 0.0,
+   "settleIncome": 20527.64,
+   "hrCost": 56350.0,
    "aiCost": 402.45,
    "crossCost": 0.0,
    "otherCost": 0.0,
-   "totalCost": 402.45,
-   "gap": 64964.75,
-   "gapLabel": "预提",
-   "checkStatus": "待补记录",
+   "totalCost": 56752.45,
+   "gap": -36224.81,
+   "gapLabel": "",
+   "checkStatus": "存在差异",
    "hrDetailCost": 0.0,
-   "hrDiff": 0.0
+   "hrDiff": -56350.0
   },
   {
    "quarter": "2026Q4",
    "group": "小虎队",
    "month": "10",
-   "settleIncome": 0.0,
+   "settleIncome": 25795.65,
    "hrCost": 45225.0,
    "aiCost": 752.54,
    "crossCost": 2047.5,
    "otherCost": 0.0,
    "totalCost": 48025.04,
-   "gap": -48025.04,
+   "gap": -22229.39,
    "gapLabel": "",
    "checkStatus": "已对平",
    "hrDetailCost": 45225.0,
@@ -396,45 +396,45 @@
    "quarter": "2026Q4",
    "group": "小虎队",
    "month": "11",
-   "settleIncome": 77595.29,
-   "hrCost": 56193.75,
+   "settleIncome": 0.0,
+   "hrCost": 57093.75,
    "aiCost": 1544.26,
    "crossCost": 630.0,
    "otherCost": 0.0,
-   "totalCost": 58368.01,
-   "gap": 19227.28,
+   "totalCost": 59268.01,
+   "gap": -59268.01,
    "gapLabel": "",
-   "checkStatus": "存在差异",
+   "checkStatus": "已对平",
    "hrDetailCost": 57093.75,
-   "hrDiff": 900.0
+   "hrDiff": 0.0
   },
   {
    "quarter": "2026Q4",
    "group": "小虎队",
    "month": "12",
-   "settleIncome": 0.0,
-   "hrCost": 0.0,
+   "settleIncome": 79192.47,
+   "hrCost": 54337.5,
    "aiCost": 1609.8,
    "crossCost": 0.0,
    "otherCost": 0.0,
-   "totalCost": 1609.8,
-   "gap": -1609.8,
-   "gapLabel": "预提",
-   "checkStatus": "待补记录",
+   "totalCost": 55947.3,
+   "gap": 23245.17,
+   "gapLabel": "",
+   "checkStatus": "存在差异",
    "hrDetailCost": 0.0,
-   "hrDiff": 0.0
+   "hrDiff": -54337.5
   },
   {
    "quarter": "2026Q4",
    "group": "泵小智",
    "month": "10",
-   "settleIncome": 56400.0,
+   "settleIncome": 28200.0,
    "hrCost": 54825.0,
    "aiCost": 268.77,
-   "crossCost": 28566.56,
-   "otherCost": 14100.0,
-   "totalCost": 97760.33,
-   "gap": -41360.33,
+   "crossCost": 1946.71,
+   "otherCost": 0.0,
+   "totalCost": 57040.48,
+   "gap": -28840.48,
    "gapLabel": "",
    "checkStatus": "已对平",
    "hrDetailCost": 54825.0,
@@ -444,33 +444,33 @@
    "quarter": "2026Q4",
    "group": "泵小智",
    "month": "11",
-   "settleIncome": 98700.0,
-   "hrCost": 60375.0,
+   "settleIncome": 70500.0,
+   "hrCost": 64439.19,
    "aiCost": 805.57,
-   "crossCost": 21433.13,
-   "otherCost": 28200.0,
-   "totalCost": 110813.7,
-   "gap": -12113.7,
+   "crossCost": 8409.53,
+   "otherCost": 16920.0,
+   "totalCost": 90574.29,
+   "gap": -20074.29,
    "gapLabel": "",
-   "checkStatus": "存在差异",
+   "checkStatus": "已对平",
    "hrDetailCost": 64439.19,
-   "hrDiff": 4064.19
+   "hrDiff": 0.0
   },
   {
    "quarter": "2026Q4",
    "group": "泵小智",
    "month": "12",
-   "settleIncome": 0.0,
-   "hrCost": 0.0,
+   "settleIncome": 98700.0,
+   "hrCost": 70875.0,
    "aiCost": 1341.92,
-   "crossCost": 0.0,
-   "otherCost": 0.0,
-   "totalCost": 1341.92,
-   "gap": -1341.92,
-   "gapLabel": "预提",
-   "checkStatus": "待补记录",
+   "crossCost": 8681.58,
+   "otherCost": 22560.0,
+   "totalCost": 103458.5,
+   "gap": -4758.5,
+   "gapLabel": "",
+   "checkStatus": "存在差异",
    "hrDetailCost": 0.0,
-   "hrDiff": 0.0
+   "hrDiff": -70875.0
   },
   {
    "quarter": "2026Q4",
@@ -479,10 +479,10 @@
    "settleIncome": 0.0,
    "hrCost": 32150.0,
    "aiCost": 202.05,
-   "crossCost": 17659.69,
+   "crossCost": 18914.99,
    "otherCost": 0.0,
-   "totalCost": 50011.74,
-   "gap": -50011.74,
+   "totalCost": 51267.04,
+   "gap": -51267.04,
    "gapLabel": "",
    "checkStatus": "已对平",
    "hrDetailCost": 32150.0,
@@ -492,13 +492,13 @@
    "quarter": "2026Q4",
    "group": "技术部公共组",
    "month": "11",
-   "settleIncome": 0.0,
+   "settleIncome": 2062.5,
    "hrCost": 32600.0,
    "aiCost": 402.83,
-   "crossCost": 10893.75,
+   "crossCost": 5362.02,
    "otherCost": 4000.0,
-   "totalCost": 47896.58,
-   "gap": -47896.58,
+   "totalCost": 42364.85,
+   "gap": -40302.35,
    "gapLabel": "",
    "checkStatus": "已对平",
    "hrDetailCost": 32600.0,
@@ -508,17 +508,17 @@
    "quarter": "2026Q4",
    "group": "技术部公共组",
    "month": "12",
-   "settleIncome": 0.0,
-   "hrCost": 0.0,
+   "settleIncome": 8250.0,
+   "hrCost": 32650.0,
    "aiCost": 402.45,
-   "crossCost": 0.0,
+   "crossCost": 4480.81,
    "otherCost": 0.0,
-   "totalCost": 402.45,
-   "gap": -402.45,
-   "gapLabel": "预提",
-   "checkStatus": "待补记录",
+   "totalCost": 37533.26,
+   "gap": -29283.26,
+   "gapLabel": "",
+   "checkStatus": "存在差异",
    "hrDetailCost": 0.0,
-   "hrDiff": 0.0
+   "hrDiff": -32650.0
   }
  ],
  "incomeSources": [
@@ -535,6 +535,17 @@
   },
   {
    "quarter": "2026Q4",
+   "group": "F4.5",
+   "month": "10",
+   "date": "2026-10-15",
+   "field": "项目收入",
+   "project": "华尊环保-中小数转",
+   "stage": "结项一次计入",
+   "amount": 28200.0,
+   "note": "【2026-12-28 F4.5 Q4核对】14100 → 28200。华尊环保10月15日验收，早于11月16日衡阳移交泵小智，全额归F4.5；撤销原五五分成，泵小智对应收入和分成支出同步清零。\n原备注：产品五五分成（各50%）；基数技术部模拟收入28200；交付组泵小智 → F4.5"
+  },
+  {
+   "quarter": "2026Q4",
    "group": "tfboys",
    "month": "10",
    "date": "2026-10-15",
@@ -542,7 +553,7 @@
    "project": "株洲众为",
    "stage": "结项一次计入",
    "amount": 0.0,
-   "note": "已完成；按技术部模拟收入；实际完成时间=2026-10-15"
+   "note": "【2026-12-28 tfboys Q4核对】金额不变。株洲众为的收益已包含在时代新材供应链平台合同额753140元内，不单独计收。\n原备注：已完成；按技术部模拟收入；实际完成时间=2026-10-15"
   },
   {
    "quarter": "2026Q4",
@@ -552,8 +563,8 @@
    "field": "项目收入",
    "project": "华尊环保-中小数转",
    "stage": "结项一次计入",
-   "amount": 28200.0,
-   "note": "已完成；按技术部模拟收入；实际完成时间=2026-10-15"
+   "amount": 0.0,
+   "note": "【2026-12-28 F4.5 Q4核对】28200 → 0。华尊环保10月15日验收，早于11月16日衡阳移交，全额改归F4.5。\n原备注：已完成；按技术部模拟收入；实际完成时间=2026-10-15"
   },
   {
    "quarter": "2026Q4",
@@ -579,16 +590,27 @@
   },
   {
    "quarter": "2026Q4",
+   "group": "小虎队",
+   "month": "10",
+   "date": "2026-10-26",
+   "field": "项目收入",
+   "project": "阿特拉MES(防城港)项目",
+   "stage": "合同签订立项",
+   "amount": 25795.65,
+   "note": "【2026-12-28 Q4口径统一】51591.29 → 25795.65。合同优先，按签章合同第1.4条签订档15%计收：171970.972×15%=25795.65。10月26日首款87280.2元到账，与15%一致，计入10月。后续部署上线55%、验收25%、质保期满5%。\n原备注：【2026-12-28 小虎队 Q4核对】金额不变。合同首款为15%，本次核对确认按通用立项档30%计入：171970.972×30%=51591.29。软件功能已基本完成，回款受客户AGV和设备未到影响，部署上线档暂不计。\n原备注：分阶段计收-合同签订立项30%；基数171970.972"
+  },
+  {
+   "quarter": "2026Q4",
    "group": "F4.5",
    "month": "10",
    "date": "2026-10-31",
    "field": "外包 / 跨组支援",
    "project": "赵佳明 · 衡阳-中小数转",
-   "stage": "外包；衡阳-中小数转",
-   "amount": 7800.0,
-   "buyAmount": 8190.0,
+   "stage": "【2026-12-28 F4.5 Q4核对】13天 → 0天。衡阳11月16日才移交泵小智，此前投入由F4.5自行承担，取消支援结算。\n原备注：外包；衡阳-中小数转",
+   "amount": 0.0,
+   "buyAmount": 0.0,
    "buyerPrice": 630.0,
-   "days": 13.0,
+   "days": 0.0,
    "unitCost": 600.0,
    "person": "赵佳明",
    "buyer": "recvuToYOQlPnF"
@@ -600,11 +622,11 @@
    "date": "2026-10-31",
    "field": "外包 / 跨组支援",
    "project": "陈瑞金 · 衡阳-中小数转",
-   "stage": "外包；衡阳-中小数转",
-   "amount": 3262.5,
-   "buyAmount": 3425.63,
+   "stage": "【2026-12-28 F4.5 Q4核对】3.625天 → 0天。衡阳11月16日才移交泵小智，此前投入由F4.5自行承担，取消支援结算。\n原备注：外包；衡阳-中小数转",
+   "amount": 0.0,
+   "buyAmount": 0.0,
    "buyerPrice": 945.0,
-   "days": 3.625,
+   "days": 0.0,
    "unitCost": 900.0,
    "person": "陈瑞金",
    "buyer": "recvuToYOQlPnF"
@@ -616,10 +638,10 @@
    "date": "2026-10-31",
    "field": "外包 / 跨组支援",
    "project": "陈瑞金 · 天桥起重WMS",
-   "stage": "外包；天桥起重WMS",
+   "stage": "【2026-12-28 Q4口径统一】天桥起重WMS功能工时评估。售前支援统一按标准人天单价100%结算，不加5%。购买单价945 → 900。\n原备注：【2026-12-28 公共组结算核对】保留：天桥起重WMS功能工时评估，属售前支援。\n原备注：外包；天桥起重WMS",
    "amount": 450.0,
-   "buyAmount": 472.5,
-   "buyerPrice": 945.0,
+   "buyAmount": 450.0,
+   "buyerPrice": 900.0,
    "days": 0.5,
    "unitCost": 900.0,
    "person": "陈瑞金",
@@ -632,11 +654,11 @@
    "date": "2026-10-31",
    "field": "外包 / 跨组支援",
    "project": "李伟明 · 衡阳-中小数转",
-   "stage": "外包；衡阳-中小数转",
-   "amount": 5000.0,
-   "buyAmount": 5250.0,
+   "stage": "【2026-12-28 F4.5 Q4核对】10天 → 0天。衡阳11月16日才移交泵小智，此前投入由F4.5自行承担，取消支援结算。\n原备注：外包；衡阳-中小数转",
+   "amount": 0.0,
+   "buyAmount": 0.0,
    "buyerPrice": 525.0,
-   "days": 10.0,
+   "days": 0.0,
    "unitCost": 500.0,
    "person": "李伟明",
    "buyer": "recvuToYOQlPnF"
@@ -648,11 +670,11 @@
    "date": "2026-10-31",
    "field": "外包 / 跨组支援",
    "project": "李伟明 · 2026非具体项目上投入",
-   "stage": "外包；2026非具体项目上投入",
-   "amount": 343.75,
-   "buyAmount": 360.94,
+   "stage": "【2026-12-28 公共组结算核对】0.6875天 → 0天。公共组只为售前等具体事项买单，日常事务由本组承担。小组周会、数据处理方案讨论0.3125天，运维台接入AI调研0.375天，均由F4.5承担。\n原备注：外包；2026非具体项目上投入",
+   "amount": 0.0,
+   "buyAmount": 0.0,
    "buyerPrice": 525.0,
-   "days": 0.6875,
+   "days": 0.0,
    "unitCost": 500.0,
    "person": "李伟明",
    "buyer": "reczz28gCpAj4u2K"
@@ -664,11 +686,11 @@
    "date": "2026-10-31",
    "field": "外包 / 跨组支援",
    "project": "潘思宇 · 衡阳-中小数转",
-   "stage": "外包；衡阳-中小数转",
-   "amount": 6300.0,
-   "buyAmount": 6615.0,
+   "stage": "【2026-12-28 F4.5 Q4核对】7天 → 0天。衡阳11月16日才移交泵小智，此前投入由F4.5自行承担，取消支援结算。\n原备注：外包；衡阳-中小数转",
+   "amount": 0.0,
+   "buyAmount": 0.0,
    "buyerPrice": 945.0,
-   "days": 7.0,
+   "days": 0.0,
    "unitCost": 900.0,
    "person": "潘思宇",
    "buyer": "recvuToYOQlPnF"
@@ -680,10 +702,10 @@
    "date": "2026-10-31",
    "field": "外包 / 跨组支援",
    "project": "潘思宇 · 2026非具体项目上投入",
-   "stage": "外包；2026非具体项目上投入",
+   "stage": "【2026-12-28 Q4口径统一】重庆口岸调研。售前支援统一按标准人天单价100%结算，不加5%。购买单价945 → 900。\n原备注：【2026-12-28 公共组结算核对】保留：重庆口岸调研，属售前支援。\n原备注：外包；2026非具体项目上投入",
    "amount": 3150.0,
-   "buyAmount": 3307.5,
-   "buyerPrice": 945.0,
+   "buyAmount": 3150.0,
+   "buyerPrice": 900.0,
    "days": 3.5,
    "unitCost": 900.0,
    "person": "潘思宇",
@@ -696,11 +718,11 @@
    "date": "2026-10-31",
    "field": "外包 / 跨组支援",
    "project": "王敏 · 衡阳-中小数转",
-   "stage": "外包；衡阳-中小数转",
-   "amount": 3600.0,
-   "buyAmount": 3780.0,
+   "stage": "【2026-12-28 F4.5 Q4核对】6天 → 0天。衡阳11月16日才移交泵小智，此前投入由F4.5自行承担，取消支援结算。\n原备注：外包；衡阳-中小数转",
+   "amount": 0.0,
+   "buyAmount": 0.0,
    "buyerPrice": 630.0,
-   "days": 6.0,
+   "days": 0.0,
    "unitCost": 600.0,
    "person": "王敏",
    "buyer": "recvuToYOQlPnF"
@@ -712,11 +734,11 @@
    "date": "2026-10-31",
    "field": "外包 / 跨组支援",
    "project": "王敏 · 2026非具体项目上投入",
-   "stage": "外包；2026非具体项目上投入",
-   "amount": 600.0,
-   "buyAmount": 630.0,
+   "stage": "【2026-12-28 公共组结算核对】1天 → 0天。公共组只为售前等具体事项买单，日常事务由本组承担。开会、组内事务协调、业务咨询回复，由F4.5承担。\n原备注：外包；2026非具体项目上投入",
+   "amount": 0.0,
+   "buyAmount": 0.0,
    "buyerPrice": 630.0,
-   "days": 1.0,
+   "days": 0.0,
    "unitCost": 600.0,
    "person": "王敏",
    "buyer": "reczz28gCpAj4u2K"
@@ -729,8 +751,8 @@
    "field": "项目收入",
    "project": "恩奈极WMS(东营)",
    "stage": "结项一次计入",
-   "amount": 12000.0,
-   "note": "已完成；按技术部模拟收入；实际完成时间=2026-10-31"
+   "amount": 4553.7,
+   "note": "【2026-12-28 tfboys Q4核对】12000 → 4553.7。10月验收，合同一次付清，结项一次按100%。按送审稿第十五条以7月建账以来技术部标准成本占比切分：12000×(3975÷10475)。7月前6500，Q3 3575，Q4 400；Q3未计过收入。\n原备注：已完成；按技术部模拟收入；实际完成时间=2026-10-31"
   },
   {
    "quarter": "2026Q4",
@@ -740,7 +762,7 @@
    "field": "外包 / 跨组支援",
    "project": "李洁 · 2026非具体项目上投入",
    "stage": "外包；2026非具体项目上投入",
-   "amount": 10700.0,
+   "amount": 11235.0,
    "buyAmount": 11235.0,
    "buyerPrice": 840.0,
    "days": 13.375,
@@ -755,11 +777,11 @@
    "date": "2026-10-31",
    "field": "外包 / 跨组支援",
    "project": "李洁 · 淄博-中小数转(泵小智)、衡阳-中小数转、长一泵业-泵小智",
-   "stage": "外包；淄博-中小数转(泵小智)、衡阳-中小数转、长一泵业-泵小智",
-   "amount": 900.0,
-   "buyAmount": 945.0,
+   "stage": "【2026-12-28 F4.5 Q4核对】1.125天 → 0.625天。保留淄博0.375天、长一0.25天；衡阳0.5天在移交前，改由F4.5承担。\n原备注：外包；淄博-中小数转(泵小智)、衡阳-中小数转、长一泵业-泵小智",
+   "amount": 525.0,
+   "buyAmount": 525.0,
    "buyerPrice": 840.0,
-   "days": 1.125,
+   "days": 0.625,
    "unitCost": 800.0,
    "person": "李洁",
    "buyer": "recvuToYOQlPnF"
@@ -772,7 +794,7 @@
    "field": "外包 / 跨组支援",
    "project": "李洁 · 威恳MES",
    "stage": "外包；威恳MES",
-   "amount": 200.0,
+   "amount": 210.0,
    "buyAmount": 210.0,
    "buyerPrice": 840.0,
    "days": 0.25,
@@ -787,11 +809,11 @@
    "date": "2026-10-31",
    "field": "外包 / 跨组支援",
    "project": "肖雨欣 · 2026非具体项目上投入",
-   "stage": "外包；2026非具体项目上投入",
-   "amount": 281.25,
-   "buyAmount": 295.31,
+   "stage": "【2026-12-28 公共组结算核对】0.5625天 → 0天。公共组只为售前等具体事项买单，日常事务由本组承担。时代新材需求评审和组会，由tfboys承担。\n原备注：外包；2026非具体项目上投入",
+   "amount": 0.0,
+   "buyAmount": 0.0,
    "buyerPrice": 525.0,
-   "days": 0.5625,
+   "days": 0.0,
    "unitCost": 500.0,
    "person": "肖雨欣",
    "buyer": "reczz28gCpAj4u2K"
@@ -804,7 +826,7 @@
    "field": "外包 / 跨组支援",
    "project": "肖雨欣 · 富生科技",
    "stage": "外包；富生科技",
-   "amount": 1750.0,
+   "amount": 1837.5,
    "buyAmount": 1837.5,
    "buyerPrice": 525.0,
    "days": 3.5,
@@ -819,13 +841,45 @@
    "date": "2026-10-31",
    "field": "外包 / 跨组支援",
    "project": "苏逸寒 · 2026非具体项目上投入",
-   "stage": "外包；2026非具体项目上投入",
-   "amount": 1293.75,
-   "buyAmount": 1358.44,
+   "stage": "【2026-12-28 公共组结算核对】1.4375天 → 0天。公共组只为售前等具体事项买单，日常事务由本组承担。Q3复盘、防城港项目开会、组会、高铁，由tfboys承担。\n原备注：外包；2026非具体项目上投入",
+   "amount": 0.0,
+   "buyAmount": 0.0,
    "buyerPrice": 945.0,
-   "days": 1.4375,
+   "days": 0.0,
    "unitCost": 900.0,
    "person": "苏逸寒",
+   "buyer": "reczz28gCpAj4u2K"
+  },
+  {
+   "quarter": "2026Q4",
+   "group": "tfboys",
+   "month": "10",
+   "date": "2026-10-31",
+   "field": "外包 / 跨组支援",
+   "project": "李洁 · 衡阳-中小数转0.5天、新疆-中小数转0.875天。均在11月16日移交前，由F4.5承担。",
+   "stage": "【2026-12-28 F4.5 Q4核对】外包；衡阳-中小数转0.5天、新疆-中小数转0.875天。均在11月16日移交前，由F4.5承担。",
+   "amount": 1155.0,
+   "buyAmount": 1155.0,
+   "buyerPrice": 840.0,
+   "days": 1.375,
+   "unitCost": 800.0,
+   "person": "李洁",
+   "buyer": "recvuToYOQTCYn"
+  },
+  {
+   "quarter": "2026Q4",
+   "group": "tfboys",
+   "month": "10",
+   "date": "2026-10-31",
+   "field": "外包 / 跨组支援",
+   "project": "何双 · 攸县香干。10月22–24日测试、验收准备和演示，按月度填报补记，由公共组承担。",
+   "stage": "【2026-12-28 tfboys Q4核对】外包；攸县香干。10月22–24日测试、验收准备和演示，按月度填报补记，由公共组承担。",
+   "amount": 2008.13,
+   "buyAmount": 2008.13,
+   "buyerPrice": 945.0,
+   "days": 2.125,
+   "unitCost": 900.0,
+   "person": "何双",
    "buyer": "reczz28gCpAj4u2K"
   },
   {
@@ -836,7 +890,7 @@
    "field": "外包 / 跨组支援",
    "project": "周洲 · 天桥起重MES一期、德意电气-湘潭",
    "stage": "外包；天桥起重MES一期、德意电气-湘潭",
-   "amount": 687.5,
+   "amount": 721.88,
    "buyAmount": 721.88,
    "buyerPrice": 1155.0,
    "days": 0.625,
@@ -851,11 +905,11 @@
    "date": "2026-10-31",
    "field": "外包 / 跨组支援",
    "project": "周洲 · 淄博-中小数转(泵小智)、衡阳-中小数转",
-   "stage": "外包；淄博-中小数转(泵小智)、衡阳-中小数转",
-   "amount": 343.75,
-   "buyAmount": 360.94,
+   "stage": "【2026-12-28 F4.5 Q4核对】0.3125天 → 0.1875天。仅保留淄博0.1875天；衡阳0.125天在移交前，改由F4.5承担。\n原备注：外包；淄博-中小数转(泵小智)、衡阳-中小数转",
+   "amount": 216.56,
+   "buyAmount": 216.56,
    "buyerPrice": 1155.0,
-   "days": 0.3125,
+   "days": 0.1875,
    "unitCost": 1100.0,
    "person": "周洲",
    "buyer": "recvuToYOQlPnF"
@@ -868,13 +922,29 @@
    "field": "外包 / 跨组支援",
    "project": "周洲 · 时代新材供应链平台",
    "stage": "外包；时代新材供应链平台",
-   "amount": 137.5,
+   "amount": 144.38,
    "buyAmount": 144.38,
    "buyerPrice": 1155.0,
    "days": 0.125,
    "unitCost": 1100.0,
    "person": "周洲",
    "buyer": "recvuToYOQslzo"
+  },
+  {
+   "quarter": "2026Q4",
+   "group": "技术部公共组",
+   "month": "10",
+   "date": "2026-10-31",
+   "field": "外包 / 跨组支援",
+   "project": "周洲 · 衡阳-中小数转0.125天、新疆-中小数转0.0625天。均在11月16日移交前，由F4.5承担。",
+   "stage": "【2026-12-28 F4.5 Q4核对】外包；衡阳-中小数转0.125天、新疆-中小数转0.0625天。均在11月16日移交前，由F4.5承担。",
+   "amount": 216.56,
+   "buyAmount": 216.56,
+   "buyerPrice": 1155.0,
+   "days": 0.1875,
+   "unitCost": 1100.0,
+   "person": "周洲",
+   "buyer": "recvuToYOQTCYn"
   },
   {
    "quarter": "2026Q4",
@@ -885,7 +955,18 @@
    "project": "颜山泵业",
    "stage": "结项一次计入",
    "amount": 28200.0,
-   "note": "已完成；按技术部模拟收入；实际完成时间=2026-10-31"
+   "note": "【2026-12-28 泵小智 Q4核对】金额不变。按实施表登记的10月31日政府验收计入Q4；第38周周报另有9月14日验收记载，本次暂按Q4计。\n原备注：已完成；按技术部模拟收入；实际完成时间=2026-10-31"
+  },
+  {
+   "quarter": "2026Q4",
+   "group": "F4.5",
+   "month": "11",
+   "date": "2026-11-13",
+   "field": "项目收入",
+   "project": "顶立农业",
+   "stage": "结项一次计入",
+   "amount": 14100.0,
+   "note": "【2026-12-28 F4.5 Q4核对】7050 → 14100。顶立农业政府验收日期11月13日，早于11月16日新疆移交泵小智，全额归F4.5；撤销原五五分成，泵小智对应收入和分成支出同步清零。\n原备注：产品五五分成（各50%）；基数技术部模拟收入14100；交付组泵小智 → F4.5"
   },
   {
    "quarter": "2026Q4",
@@ -895,8 +976,30 @@
    "field": "项目收入",
    "project": "顶立农业",
    "stage": "结项一次计入",
-   "amount": 14100.0,
-   "note": "已完成；按技术部模拟收入；实际完成时间=2026-11-13"
+   "amount": 0.0,
+   "note": "【2026-12-28 F4.5 Q4核对】14100 → 0。顶立农业政府验收日期11月13日，早于11月16日新疆移交，全额改归F4.5。\n原备注：已完成；按技术部模拟收入；实际完成时间=2026-11-13"
+  },
+  {
+   "quarter": "2026Q4",
+   "group": "tfboys",
+   "month": "11",
+   "date": "2026-11-16",
+   "field": "项目收入",
+   "project": "时代新材供应链平台",
+   "stage": "项目试运行",
+   "amount": 65367.2,
+   "note": "【2026-12-28 tfboys Q4核对】金额不变。实施计划记录企业试运行11月16日实际开始，第51周周报5家租户当周新建27单，按试运行档30%计入11月：217890.68×30%=65367.2。立项档30%已记Q3。企业验收尚未提报，验收档不计。\n原备注：分阶段计收-项目试运行30%（记12月/Q4）；基数217890.68"
+  },
+  {
+   "quarter": "2026Q4",
+   "group": "tfboys",
+   "month": "11",
+   "date": "2026-11-18",
+   "field": "项目收入",
+   "project": "醴陵东方电瓷WMS/WCS",
+   "stage": "合同签订立项",
+   "amount": 8797.56,
+   "note": "【2026-12-28 tfboys Q4核对】11月18日立项，计30%：29325.2×30%=8797.56。研发基数29325.2=(合同额90000−税费11700−差旅2500−硬件2487)×40%，取自立项成本效益分析表。"
   },
   {
    "quarter": "2026Q4",
@@ -907,7 +1010,7 @@
    "project": "汇新",
    "stage": "结项一次计入",
    "amount": 14100.0,
-   "note": "已完成；按技术部模拟收入；实际完成时间=2026-11-18"
+   "note": "【2026-12-28 泵小智 Q4核对】金额不变。新疆11月16日移交后验收，全额记入泵小智，另按40%向F4.5支付产品分成5640元，净得8460元。\n原备注：已完成；按技术部模拟收入；实际完成时间=2026-11-18"
   },
   {
    "quarter": "2026Q4",
@@ -918,7 +1021,7 @@
    "project": "祁东锋速钻探-中小数转",
    "stage": "结项一次计入",
    "amount": 28200.0,
-   "note": "已完成；按技术部模拟收入；实际完成时间=2026-11-25"
+   "note": "【2026-12-28 泵小智 Q4核对】金额不变。11月25日验收通过，使用泵小智产品，全额归泵小智，不向F4.5分成。\n原备注：已完成；按技术部模拟收入；实际完成时间=2026-11-25"
   },
   {
    "quarter": "2026Q4",
@@ -929,7 +1032,7 @@
    "project": "锦程隆达",
    "stage": "结项一次计入",
    "amount": 14100.0,
-   "note": "已完成；按技术部模拟收入；实际完成时间=2026-11-25"
+   "note": "【2026-12-28 泵小智 Q4核对】金额不变。新疆11月16日移交后验收，全额记入泵小智，另按40%向F4.5支付产品分成5640元，净得8460元。\n原备注：已完成；按技术部模拟收入；实际完成时间=2026-11-25"
   },
   {
    "quarter": "2026Q4",
@@ -940,7 +1043,7 @@
    "project": "乐鹏伟",
    "stage": "结项一次计入",
    "amount": 14100.0,
-   "note": "已完成；按技术部模拟收入；实际完成时间=2026-11-25"
+   "note": "【2026-12-28 泵小智 Q4核对】金额不变。新疆11月16日移交后验收，全额记入泵小智，另按40%向F4.5支付产品分成5640元，净得8460元。\n原备注：已完成；按技术部模拟收入；实际完成时间=2026-11-25"
   },
   {
    "quarter": "2026Q4",
@@ -951,18 +1054,7 @@
    "project": "东方电瓷MES与BIM系统集成",
    "stage": "结项一次计入",
    "amount": 5640.0,
-   "note": "已完成；按技术部模拟收入；实际完成时间=2026-11-30"
-  },
-  {
-   "quarter": "2026Q4",
-   "group": "F4.5",
-   "month": "11",
-   "date": "2026-11-30",
-   "field": "项目收入",
-   "project": "德意电气-湘潭",
-   "stage": "项目试运行",
-   "amount": 42000.0,
-   "note": "分阶段计收-项目试运行30%；基数140000"
+   "note": "【2026-12-28 Q4口径统一】2695.22 → 5640。跨期项目统一按7月建账以来技术部标准成本占比切分。本项目投入均在7月以后（Q3 2950、Q4 2700），占比100%，结项一次计入5640；Q3未计过收入。\n原备注：【2026-12-28 F4.5 Q4核对】5640 → 2695.22。跨季项目按Q4投入占比暂估：5640×2700÷5650。\n原备注：已完成；按技术部模拟收入；实际完成时间=2026-11-30"
   },
   {
    "quarter": "2026Q4",
@@ -982,11 +1074,11 @@
    "date": "2026-11-30",
    "field": "外包 / 跨组支援",
    "project": "赵佳明 · 衡阳-中小数转",
-   "stage": "外包；衡阳-中小数转",
-   "amount": 3000.0,
-   "buyAmount": 3150.0,
+   "stage": "【2026-12-28 F4.5 Q4核对】5天 → 0天。衡阳11月16日才移交泵小智，此前投入由F4.5自行承担，取消支援结算。\n原备注：外包；衡阳-中小数转",
+   "amount": 0.0,
+   "buyAmount": 0.0,
    "buyerPrice": 630.0,
-   "days": 5.0,
+   "days": 0.0,
    "unitCost": 600.0,
    "person": "赵佳明",
    "buyer": "recvuToYOQlPnF"
@@ -998,11 +1090,11 @@
    "date": "2026-11-30",
    "field": "外包 / 跨组支援",
    "project": "陈瑞金 · 衡阳-中小数转",
-   "stage": "外包；衡阳-中小数转",
-   "amount": 1125.0,
-   "buyAmount": 1181.25,
+   "stage": "【2026-12-28 F4.5 Q4核对】1.25天 → 0天。衡阳11月16日才移交泵小智，此前投入由F4.5自行承担，取消支援结算。\n原备注：外包；衡阳-中小数转",
+   "amount": 0.0,
+   "buyAmount": 0.0,
    "buyerPrice": 945.0,
-   "days": 1.25,
+   "days": 0.0,
    "unitCost": 900.0,
    "person": "陈瑞金",
    "buyer": "recvuToYOQlPnF"
@@ -1014,11 +1106,11 @@
    "date": "2026-11-30",
    "field": "外包 / 跨组支援",
    "project": "李伟明 · 淄博-中小数转(泵小智)、衡阳-中小数转",
-   "stage": "外包；淄博-中小数转(泵小智)、衡阳-中小数转",
-   "amount": 2875.0,
-   "buyAmount": 3018.75,
+   "stage": "【2026-12-28 F4.5 Q4核对】5.75天 → 2.5625天。仅保留淄博2.5625天；衡阳3.1875天在11月16日移交前，由F4.5自行承担。\n原备注：外包；淄博-中小数转(泵小智)、衡阳-中小数转",
+   "amount": 1345.31,
+   "buyAmount": 1345.31,
    "buyerPrice": 525.0,
-   "days": 5.75,
+   "days": 2.5625,
    "unitCost": 500.0,
    "person": "李伟明",
    "buyer": "recvuToYOQlPnF"
@@ -1030,11 +1122,11 @@
    "date": "2026-11-30",
    "field": "外包 / 跨组支援",
    "project": "李伟明 · 2026非具体项目上投入",
-   "stage": "外包；2026非具体项目上投入",
-   "amount": 218.75,
-   "buyAmount": 229.69,
+   "stage": "【2026-12-28 公共组结算核对】0.4375天 → 0天。公共组只为售前等具体事项买单，日常事务由本组承担。周会及天桥需求确认，由F4.5承担。\n原备注：外包；2026非具体项目上投入",
+   "amount": 0.0,
+   "buyAmount": 0.0,
    "buyerPrice": 525.0,
-   "days": 0.4375,
+   "days": 0.0,
    "unitCost": 500.0,
    "person": "李伟明",
    "buyer": "reczz28gCpAj4u2K"
@@ -1046,11 +1138,11 @@
    "date": "2026-11-30",
    "field": "外包 / 跨组支援",
    "project": "王敏 · 天桥起重WMS",
-   "stage": "外包；天桥起重WMS",
-   "amount": 4800.0,
-   "buyAmount": 5040.0,
+   "stage": "【2026-12-28 F4.5 Q4核对】8天 → 0天。登记错误，实际为天桥起重MES一期，月度填报已记在MES一期，取消支援结算。\n原备注：外包；天桥起重WMS",
+   "amount": 0.0,
+   "buyAmount": 0.0,
    "buyerPrice": 630.0,
-   "days": 8.0,
+   "days": 0.0,
    "unitCost": 600.0,
    "person": "王敏",
    "buyer": "reczz28gCpAj4u2K"
@@ -1062,11 +1154,11 @@
    "date": "2026-11-30",
    "field": "外包 / 跨组支援",
    "project": "王敏 · 衡阳-中小数转",
-   "stage": "外包；衡阳-中小数转",
-   "amount": 3000.0,
-   "buyAmount": 3150.0,
+   "stage": "【2026-12-28 F4.5 Q4核对】5天 → 0天。衡阳11月16日才移交泵小智，此前投入由F4.5自行承担，取消支援结算。\n原备注：外包；衡阳-中小数转",
+   "amount": 0.0,
+   "buyAmount": 0.0,
    "buyerPrice": 630.0,
-   "days": 5.0,
+   "days": 0.0,
    "unitCost": 600.0,
    "person": "王敏",
    "buyer": "recvuToYOQlPnF"
@@ -1079,7 +1171,7 @@
    "field": "外包 / 跨组支援",
    "project": "王敏 · 阿特拉MES(防城港)项目",
    "stage": "外包；阿特拉MES(防城港)项目",
-   "amount": 600.0,
+   "amount": 630.0,
    "buyAmount": 630.0,
    "buyerPrice": 630.0,
    "days": 1.0,
@@ -1094,13 +1186,29 @@
    "date": "2026-11-30",
    "field": "外包 / 跨组支援",
    "project": "潘思宇 · 衡阳-中小数转",
-   "stage": "外包；衡阳-中小数转",
-   "amount": 3600.0,
-   "buyAmount": 3780.0,
+   "stage": "【2026-12-28 F4.5 Q4核对】4天 → 0天。衡阳11月16日才移交泵小智，此前投入由F4.5自行承担，取消支援结算。\n原备注：外包；衡阳-中小数转",
+   "amount": 0.0,
+   "buyAmount": 0.0,
    "buyerPrice": 945.0,
-   "days": 4.0,
+   "days": 0.0,
    "unitCost": 900.0,
    "person": "潘思宇",
+   "buyer": "recvuToYOQlPnF"
+  },
+  {
+   "quarter": "2026Q4",
+   "group": "F4.5",
+   "month": "11",
+   "date": "2026-11-30",
+   "field": "外包 / 跨组支援",
+   "project": "李伟明 · 新疆-中小数转。11月17–18日移交后支援泵小智，按日报切分月度填报。",
+   "stage": "【2026-12-28 F4.5 Q4核对】外包；新疆-中小数转。11月17–18日移交后支援泵小智，按日报切分月度填报。",
+   "amount": 623.44,
+   "buyAmount": 623.44,
+   "buyerPrice": 525.0,
+   "days": 1.1875,
+   "unitCost": 500.0,
+   "person": "李伟明",
    "buyer": "recvuToYOQlPnF"
   },
   {
@@ -1111,8 +1219,8 @@
    "field": "项目收入",
    "project": "梅岭SCADA二期",
    "stage": "结项一次计入",
-   "amount": 109973.0,
-   "note": "跨7月项目；按7月后人天占比计收：114.54/595.35≈19.24% × 技术部模拟收入571614=109973；7月前份额不计本期考核"
+   "amount": 51053.7,
+   "note": "【2026-12-28 tfboys Q4核对】109973 → 51053.7。11月30日正式验收。计算：571614×90%×(23665÷238465)=51053.7。①研发基数571614=内部计算金额1429035×40%。②90%是立项到终验的累计确认比例，依据效益分析表：合同签订30%＋硬件到货30%＋终验30%；其余10%为三年运维款，待运维期满另计。终验单档为30%。③此前各阶段在小组账中均未计过收入，故以累计90%作为整个开发期收益，再按送审稿第十五条用7月建账以来技术部标准成本占比切分。④投入占比9.92%=7月以来23665（Q3 21302.5＋Q4 2362.5）÷全周期238465（含7月前214800）。7月前工作对应的收益不计入本组，实际计入额为研发基数的8.93%。⑤原账占比混入项目部人天，本次只取技术部。\n原备注：跨7月项目；按7月后人天占比计收：114.54/595.35≈19.24% × 技术部模拟收入571614=109973；7月前份额不计本期考核"
   },
   {
    "quarter": "2026Q4",
@@ -1122,8 +1230,8 @@
    "field": "项目收入",
    "project": "内蒙WMS-二期",
    "stage": "结项一次计入",
-   "amount": 12000.0,
-   "note": "已完成；按技术部模拟收入；实际完成时间=2026-11-30"
+   "amount": 10277.56,
+   "note": "【2026-12-28 tfboys Q4核对】12000 → 10277.56。11月验收，结项一次按100%。按送审稿第十五条以7月建账以来技术部标准成本占比切分：12000×(12381.25÷14456.25)。7月前2075，Q3 12381.25，Q4 0；Q3未计过收入。\n原备注：已完成；按技术部模拟收入；实际完成时间=2026-11-30"
   },
   {
    "quarter": "2026Q4",
@@ -1132,10 +1240,10 @@
    "date": "2026-11-30",
    "field": "外包 / 跨组支援",
    "project": "何双 · 2026非具体项目上投入",
-   "stage": "外包；2026非具体项目上投入",
+   "stage": "【2026-12-28 Q4口径统一】先汇智能WMS立库项目调研。售前支援统一按标准人天单价100%结算，不加5%。购买单价945 → 900。\n原备注：【2026-12-28 公共组结算核对】保留：11月11日先汇智能WMS立库项目调研，属售前支援。\n原备注：外包；2026非具体项目上投入",
    "amount": 450.0,
-   "buyAmount": 472.5,
-   "buyerPrice": 945.0,
+   "buyAmount": 450.0,
+   "buyerPrice": 900.0,
    "days": 0.5,
    "unitCost": 900.0,
    "person": "何双",
@@ -1148,11 +1256,11 @@
    "date": "2026-11-30",
    "field": "外包 / 跨组支援",
    "project": "苏逸寒 · 2026非具体项目上投入",
-   "stage": "外包；2026非具体项目上投入",
-   "amount": 956.25,
-   "buyAmount": 1004.06,
+   "stage": "【2026-12-28 公共组结算核对】1.0625天 → 0.1875天。公共组只为售前等具体事项买单，日常事务由本组承担。仅保留11月27日熟悉博瑞智美（公共组项目）0.1875天；组会和纪要0.875天由tfboys承担。\n原备注：外包；2026非具体项目上投入",
+   "amount": 177.19,
+   "buyAmount": 177.19,
    "buyerPrice": 945.0,
-   "days": 1.0625,
+   "days": 0.1875,
    "unitCost": 900.0,
    "person": "苏逸寒",
    "buyer": "reczz28gCpAj4u2K"
@@ -1165,7 +1273,7 @@
    "field": "外包 / 跨组支援",
    "project": "李洁 · 2026非具体项目上投入",
    "stage": "外包；2026非具体项目上投入",
-   "amount": 3950.0,
+   "amount": 4147.5,
    "buyAmount": 4147.5,
    "buyerPrice": 840.0,
    "days": 4.9375,
@@ -1180,11 +1288,11 @@
    "date": "2026-11-30",
    "field": "外包 / 跨组支援",
    "project": "李洁 · 淄博-中小数转(泵小智)、衡阳-中小数转",
-   "stage": "外包；淄博-中小数转(泵小智)、衡阳-中小数转",
-   "amount": 1700.0,
-   "buyAmount": 1785.0,
+   "stage": "【2026-12-28 F4.5 Q4核对】2.125天 → 2.0天。淄博1天＋衡阳移交后0.5天＋新疆移交后0.5天；移交前部分改由F4.5承担。\n原备注：外包；淄博-中小数转(泵小智)、衡阳-中小数转",
+   "amount": 1680.0,
+   "buyAmount": 1680.0,
    "buyerPrice": 840.0,
-   "days": 2.125,
+   "days": 2.0,
    "unitCost": 800.0,
    "person": "李洁",
    "buyer": "recvuToYOQlPnF"
@@ -1197,7 +1305,7 @@
    "field": "外包 / 跨组支援",
    "project": "李洁 · 天桥起重MES一期",
    "stage": "外包；天桥起重MES一期",
-   "amount": 150.0,
+   "amount": 157.5,
    "buyAmount": 157.5,
    "buyerPrice": 840.0,
    "days": 0.1875,
@@ -1207,25 +1315,19 @@
   },
   {
    "quarter": "2026Q4",
-   "group": "小虎队",
+   "group": "tfboys",
    "month": "11",
    "date": "2026-11-30",
-   "field": "项目收入",
-   "project": "威恳MES",
-   "stage": "项目试运行",
-   "amount": 26004.0,
-   "note": "分阶段计收-项目试运行30%；基数86680"
-  },
-  {
-   "quarter": "2026Q4",
-   "group": "小虎队",
-   "month": "11",
-   "date": "2026-11-30",
-   "field": "项目收入",
-   "project": "阿特拉MES(防城港)项目",
-   "stage": "合同签订立项",
-   "amount": 51591.29,
-   "note": "分阶段计收-合同签订立项30%；基数171970.972"
+   "field": "外包 / 跨组支援",
+   "project": "李洁 · 衡阳-中小数转0.625天、新疆-中小数转0.25天。均在11月16日移交前，由F4.5承担。",
+   "stage": "【2026-12-28 F4.5 Q4核对】外包；衡阳-中小数转0.625天、新疆-中小数转0.25天。均在11月16日移交前，由F4.5承担。",
+   "amount": 735.0,
+   "buyAmount": 735.0,
+   "buyerPrice": 840.0,
+   "days": 0.875,
+   "unitCost": 800.0,
+   "person": "李洁",
+   "buyer": "recvuToYOQTCYn"
   },
   {
    "quarter": "2026Q4",
@@ -1235,7 +1337,7 @@
    "field": "外包 / 跨组支援",
    "project": "万顺 · 衡阳-中小数转",
    "stage": "外包；衡阳-中小数转",
-   "amount": 3150.0,
+   "amount": 3307.5,
    "buyAmount": 3307.5,
    "buyerPrice": 315.0,
    "days": 10.5,
@@ -1250,11 +1352,11 @@
    "date": "2026-11-30",
    "field": "外包 / 跨组支援",
    "project": "万顺 · 时代新材供应链平台",
-   "stage": "外包；时代新材供应链平台",
-   "amount": 900.0,
-   "buyAmount": 945.0,
+   "stage": "【2026-12-28 tfboys Q4核对】3天 → 5天。补记11月2–3日2天，原日报误挂时代新材WMSWCS系统，已更正为时代新材供应链平台。\n原备注：外包；时代新材供应链平台",
+   "amount": 1575.0,
+   "buyAmount": 1575.0,
    "buyerPrice": 315.0,
-   "days": 3.0,
+   "days": 5.0,
    "unitCost": 300.0,
    "person": "万顺",
    "buyer": "recvuToYOQslzo"
@@ -1267,7 +1369,7 @@
    "field": "外包 / 跨组支援",
    "project": "何旺 · 淄博-中小数转(泵小智)",
    "stage": "外包；淄博-中小数转(泵小智)",
-   "amount": 900.0,
+   "amount": 945.0,
    "buyAmount": 945.0,
    "buyerPrice": 945.0,
    "days": 1.0,
@@ -1283,7 +1385,7 @@
    "field": "外包 / 跨组支援",
    "project": "唐盼辉 · 天桥起重MES一期",
    "stage": "外包；天桥起重MES一期",
-   "amount": 3000.0,
+   "amount": 3150.0,
    "buyAmount": 3150.0,
    "buyerPrice": 630.0,
    "days": 5.0,
@@ -1293,16 +1395,43 @@
   },
   {
    "quarter": "2026Q4",
+   "group": "小虎队",
+   "month": "11",
+   "date": "2026-11-30",
+   "field": "外包 / 跨组支援",
+   "project": "王涛 · 中核智慧仓储(防城港)。按11月月度填报2天计，经授权的售前投入由公共组折算。",
+   "stage": "【2026-12-28 Q4口径统一】中核智慧仓储(防城港)售前。售前支援统一按标准人天单价100%结算，不加5%。购买单价945 → 900。\n原备注：【2026-12-28 小虎队 Q4核对】售前支援；中核智慧仓储(防城港)。按11月月度填报2天计，经授权的售前投入由公共组折算。",
+   "amount": 1800.0,
+   "buyAmount": 1800.0,
+   "buyerPrice": 900.0,
+   "days": 2.0,
+   "unitCost": 900.0,
+   "person": "王涛",
+   "buyer": "reczz28gCpAj4u2K"
+  },
+  {
+   "quarter": "2026Q4",
+   "group": "技术部公共组",
+   "month": "11",
+   "date": "2026-11-30",
+   "field": "项目收入",
+   "project": "芒奇-云智绿电平台(YZ-2026-196)",
+   "stage": "",
+   "amount": 2062.5,
+   "note": "【2026-12-28 公共组 Q4核对】【预估】周洲11月1.875天×1100=2062.5。按11月月度填报计，其中11月24日芒奇、尚德调研1天原记在2026非具体项目上投入，已更正。合作协议YZ-MQ20261118约定研发服务费按各岗位人天单价×有效人天逐月结算。协议附件单价为空，暂按周洲标准人天单价1100元计，客户确认单价和工时后调整。"
+  },
+  {
+   "quarter": "2026Q4",
    "group": "技术部公共组",
    "month": "11",
    "date": "2026-11-30",
    "field": "外包 / 跨组支援",
    "project": "周洲 · 淄博-中小数转(泵小智)、衡阳-中小数转",
-   "stage": "外包；淄博-中小数转(泵小智)、衡阳-中小数转",
-   "amount": 412.5,
-   "buyAmount": 433.13,
+   "stage": "【2026-12-28 F4.5 Q4核对】0.375天 → 0.25天。仅保留淄博0.25天；衡阳0.125天（11月2日评审）在移交前，改由F4.5承担。\n原备注：外包；淄博-中小数转(泵小智)、衡阳-中小数转",
+   "amount": 288.75,
+   "buyAmount": 288.75,
    "buyerPrice": 1155.0,
-   "days": 0.375,
+   "days": 0.25,
    "unitCost": 1100.0,
    "person": "周洲",
    "buyer": "recvuToYOQlPnF"
@@ -1315,7 +1444,7 @@
    "field": "外包 / 跨组支援",
    "project": "周洲 · 德意电气-湘潭",
    "stage": "外包；德意电气-湘潭",
-   "amount": 137.5,
+   "amount": 144.38,
    "buyAmount": 144.38,
    "buyerPrice": 1155.0,
    "days": 0.125,
@@ -1331,7 +1460,7 @@
    "field": "外包 / 跨组支援",
    "project": "肖晓霖 · 衡阳-中小数转",
    "stage": "外包；衡阳-中小数转",
-   "amount": 650.0,
+   "amount": 682.5,
    "buyAmount": 682.5,
    "buyerPrice": 1365.0,
    "days": 0.5,
@@ -1341,14 +1470,107 @@
   },
   {
    "quarter": "2026Q4",
-   "group": "泵小智",
+   "group": "技术部公共组",
    "month": "11",
    "date": "2026-11-30",
+   "field": "外包 / 跨组支援",
+   "project": "周洲 · 衡阳-中小数转。11月2日评审，在移交前，由F4.5承担。",
+   "stage": "【2026-12-28 F4.5 Q4核对】外包；衡阳-中小数转。11月2日评审，在移交前，由F4.5承担。",
+   "amount": 144.38,
+   "buyAmount": 144.38,
+   "buyerPrice": 1155.0,
+   "days": 0.125,
+   "unitCost": 1100.0,
+   "person": "周洲",
+   "buyer": "recvuToYOQTCYn"
+  },
+  {
+   "quarter": "2026Q4",
+   "group": "泵小智",
+   "month": "12",
+   "date": "2026-12-09",
+   "field": "项目收入",
+   "project": "翊德博",
+   "stage": "结项一次计入",
+   "amount": 28200.0,
+   "note": "【2026-12-31 泵小智 Q4补记】翊德博12月9日现场验收，当时因合同补充协议待定，12月31日确认验收通过，日期取现场验收日。在11月16日衡阳移交之后，与同批长城科技一致，按泵小智60%、F4.5 40%分成。全额28200元记入泵小智，另向F4.5支付11280元，净得16920元。"
+  },
+  {
+   "quarter": "2026Q4",
+   "group": "泵小智",
+   "month": "12",
+   "date": "2026-12-10",
+   "field": "项目收入",
+   "project": "长城科技",
+   "stage": "结项一次计入",
+   "amount": 28200.0,
+   "note": "【2026-12-28 泵小智 Q4核对】长城科技12月10日验收通过，在11月16日衡阳移交之后，按泵小智60%、F4.5 40%分成。全额28200元记入泵小智，另向F4.5支付11280元，净得16920元。"
+  },
+  {
+   "quarter": "2026Q4",
+   "group": "小虎队",
+   "month": "12",
+   "date": "2026-12-11",
+   "field": "项目收入",
+   "project": "威恳MES",
+   "stage": "项目结项",
+   "amount": 31846.26,
+   "note": "【2026-12-28 小虎队 Q4核对】26004 → 31846.26。第50周周报确认验收单已全部签字，日期暂取12月11日。合同验收累计90%，其余10%为维保期满款。原记11月试运行档，但试运行在8月，改按验收口径。按送审稿第十五条以7月建账以来技术部标准成本占比切分：86680×90%×(137844.16÷337669.16)=31846.26。7月前199825，Q3 103444.16，10–11月29300，12月估5100（何旺4天、唐盼辉去重后2.5天）；Q3未计过收入。12月月度填报提交后按实际投入复核。\n原备注：分阶段计收-项目试运行30%；基数86680"
+  },
+  {
+   "quarter": "2026Q4",
+   "group": "tfboys",
+   "month": "12",
+   "date": "2026-12-25",
+   "field": "项目收入",
+   "project": "醴陵东方电瓷WMS/WCS",
+   "stage": "项目试运行",
+   "amount": 8797.56,
+   "note": "【2026-12-28 tfboys Q4核对】第52周周报记录12月25日开始试运行，计30%：29325.2×30%=8797.56。研发基数29325.2=(合同额90000−税费11700−差旅2500−硬件2487)×40%，取自立项成本效益分析表。"
+  },
+  {
+   "quarter": "2026Q4",
+   "group": "泵小智",
+   "month": "12",
+   "date": "2026-12-25",
    "field": "项目收入",
    "project": "淄泵泵业",
+   "stage": "结项一次计入",
+   "amount": 28200.0,
+   "note": "【2026-12-28 泵小智 Q4核对】14100 → 28200。第52周周报确认淄泵已验收，按全额28200元计入12月，替换原11月预验收50%（14100元）。日期暂取12月25日管理群反馈日，实施表待补验收日期。\n原备注：分阶段计收-预验收通过50%；基数28200"
+  },
+  {
+   "quarter": "2026Q4",
+   "group": "小虎队",
+   "month": "12",
+   "date": "2026-12-28",
+   "field": "项目收入",
+   "project": "富生科技",
+   "stage": "合同签订立项",
+   "amount": 23673.11,
+   "note": "【2026-12-28 小虎队 Q4核对】富生科技9月立项，10月上线，11月起试运行，小虎队管理表里程碑为上线试运行，客户验收尚未完成。Q3未计过收入，本次确认累计计到试运行60%：83165.308×60%×(100145.86÷105545.86)=47346.21，按送审稿第十五条以7月建账以来技术部标准成本占比切分。7月前5400，Q3 76814.61，10–11月21981.25，12月估1350。拆为立项、试运行各30%，日期取本次确认日12月28日。回款表102万元为效益分析表计划数，不作为计收依据。"
+  },
+  {
+   "quarter": "2026Q4",
+   "group": "小虎队",
+   "month": "12",
+   "date": "2026-12-28",
+   "field": "项目收入",
+   "project": "富生科技",
+   "stage": "项目试运行",
+   "amount": 23673.1,
+   "note": "【2026-12-28 小虎队 Q4核对】富生科技9月立项，10月上线，11月起试运行，小虎队管理表里程碑为上线试运行，客户验收尚未完成。Q3未计过收入，本次确认累计计到试运行60%：83165.308×60%×(100145.86÷105545.86)=47346.21，按送审稿第十五条以7月建账以来技术部标准成本占比切分。7月前5400，Q3 76814.61，10–11月21981.25，12月估1350。拆为立项、试运行各30%，日期取本次确认日12月28日。回款表102万元为效益分析表计划数，不作为计收依据。"
+  },
+  {
+   "quarter": "2026Q4",
+   "group": "泵小智",
+   "month": "12",
+   "date": "2026-12-28",
+   "field": "项目收入",
+   "project": "柳杭减速机",
    "stage": "预验收通过",
    "amount": 14100.0,
-   "note": "分阶段计收-预验收通过50%；基数28200"
+   "note": "【2026-12-28 泵小智 Q4核对】柳杭减速机需求已于12月8日全部提测，第50周周报确认需求开发完毕。客户暂未提政府验收，本次核对确认按内部预验收通过先计50%：28200×50%=14100。日期取本次确认日12月28日，剩余50%待政府验收后计入。"
   },
   {
    "quarter": "2026Q4",
@@ -1358,8 +1580,51 @@
    "field": "项目收入",
    "project": "吉利烟花生产报工",
    "stage": "结项一次计入",
-   "amount": 17260.0,
-   "note": "已完成；按技术部模拟收入；实际完成时间=2026-12-31"
+   "amount": 0.0,
+   "note": "【2026-12-28 F4.5 Q4核对】17260 → 0。项目目前尚未验收，Q4不计收。\n原备注：已完成；按技术部模拟收入；实际完成时间=2026-12-31"
+  },
+  {
+   "quarter": "2026Q4",
+   "group": "F4.5",
+   "month": "12",
+   "date": "2026-12-31",
+   "field": "项目收入",
+   "project": "德意电气-湘潭",
+   "stage": "项目结项",
+   "amount": 17278.59,
+   "note": "【2026-12-28 F4.5 Q4核对】42000 → 17278.59。【预估】12月28日周会反馈本周推进客户验收，尚未取得验收确认。原记11月试运行档，但正式试运行在2026年5–6月，改按验收口径。按送审稿第十五条，以7月建账以来投入占比切分：140000×90%×(59068÷430739.25)。7月前成本371671.25，Q3 27529.75，10–11月26731.25，12月估4807。验收通过后按实际投入复核。\n原备注：分阶段计收-项目试运行30%；基数140000"
+  },
+  {
+   "quarter": "2026Q4",
+   "group": "F4.5",
+   "month": "12",
+   "date": "2026-12-31",
+   "field": "外包 / 跨组支援",
+   "project": "李伟明 · 衡阳-中小数转。移交后支援，日报2.25天按23个工作日折算，关账时以月度填报替换。",
+   "stage": "【2026-12-28 Q4口径统一】3.3934天 → 2.25天。【预估】外包；衡阳-中小数转。12月跨组支援统一按已提交日报实际天数计，关账时以月度填报替换。\n原备注：【2026-12-28 F4.5 Q4核对】【预估】外包；衡阳-中小数转。移交后支援，日报2.25天按23个工作日折算，关账时以月度填报替换。",
+   "amount": 1181.25,
+   "buyAmount": 1181.25,
+   "buyerPrice": 525.0,
+   "days": 2.25,
+   "unitCost": 500.0,
+   "person": "李伟明",
+   "buyer": "recvuToYOQlPnF"
+  },
+  {
+   "quarter": "2026Q4",
+   "group": "F4.5",
+   "month": "12",
+   "date": "2026-12-31",
+   "field": "外包 / 跨组支援",
+   "project": "李伟明 · 2026非具体项目上投入。日报0.25天按23个工作日折算，关账时以月度填报替换。",
+   "stage": "【2026-12-28 公共组结算核对】0.377天 → 0天。公共组只为售前等具体事项买单，日常事务由本组承担。12月11日周会的预估，由F4.5承担。\n原备注：【2026-12-28 F4.5 Q4核对】【预估】外包；2026非具体项目上投入。日报0.25天按23个工作日折算，关账时以月度填报替换。",
+   "amount": 0.0,
+   "buyAmount": 0.0,
+   "buyerPrice": 525.0,
+   "days": 0.0,
+   "unitCost": 500.0,
+   "person": "李伟明",
+   "buyer": "reczz28gCpAj4u2K"
   },
   {
    "quarter": "2026Q4",
@@ -1367,10 +1632,181 @@
    "month": "12",
    "date": "2026-12-31",
    "field": "项目收入",
-   "project": "时代新材供应链平台",
-   "stage": "项目试运行",
-   "amount": 65367.2,
-   "note": "分阶段计收-项目试运行30%（记12月/Q4）；基数217890.68"
+   "project": "醴陵东方电瓷WMS/WCS",
+   "stage": "项目结项",
+   "amount": 11730.08,
+   "note": "【2026-12-28 Q4口径统一】8797.56 → 11730.08。【预估】12月28日确认本周验收，尚未取得验收单。签约时一次付清、没有运维款，验收累计按100%。验收档计40%：29325.2×40%=11730.08。研发基数29325.2=(合同额90000−税费11700−差旅2500−硬件2487)×40%，取自立项成本效益分析表。\n原备注：【2026-12-28 tfboys Q4核对】【预估】12月28日确认本周验收，尚未取得验收单。验收档计30%：29325.2×30%=8797.56，累计90%，其余10%留待运维期满。研发基数29325.2=(合同额90000−税费11700−差旅2500−硬件2487)×40%，取自立项成本效益分析表。"
+  },
+  {
+   "quarter": "2026Q4",
+   "group": "tfboys",
+   "month": "12",
+   "date": "2026-12-31",
+   "field": "外包 / 跨组支援",
+   "project": "李洁 · 衡阳-中小数转0.75天、淄博-中小数转0.125天。按已提交日报计，关账时以月度填报替换。",
+   "stage": "【2026-12-28 泵小智 Q4核对】【预估】外包；衡阳-中小数转0.75天、淄博-中小数转0.125天。按已提交日报计，关账时以月度填报替换。",
+   "amount": 735.0,
+   "buyAmount": 735.0,
+   "buyerPrice": 840.0,
+   "days": 0.875,
+   "unitCost": 800.0,
+   "person": "李洁",
+   "buyer": "recvuToYOQlPnF"
+  },
+  {
+   "quarter": "2026Q4",
+   "group": "tfboys",
+   "month": "12",
+   "date": "2026-12-31",
+   "field": "外包 / 跨组支援",
+   "project": "肖雨欣 · 衡阳-中小数转。按12月16日日报1天计，关账时以月度填报替换。",
+   "stage": "【2026-12-28 泵小智 Q4核对】【预估】外包；衡阳-中小数转。按12月16日日报1天计，关账时以月度填报替换。",
+   "amount": 525.0,
+   "buyAmount": 525.0,
+   "buyerPrice": 525.0,
+   "days": 1.0,
+   "unitCost": 500.0,
+   "person": "肖雨欣",
+   "buyer": "recvuToYOQlPnF"
+  },
+  {
+   "quarter": "2026Q4",
+   "group": "tfboys",
+   "month": "12",
+   "date": "2026-12-31",
+   "field": "外包 / 跨组支援",
+   "project": "何双 · 博瑞智美2天、2026非具体项目上投入1.5天、攸县香干0.5天。按截至12月18日的日报计，关账时以月度填报替换。",
+   "stage": "【2026-12-28 Q4口径统一】4天 → 2.5天。【预估】外包；博瑞智美2天、攸县香干0.5天。售前1.5天拆为单独记录按100%结算。关账时以月度填报替换。\n原备注：【2026-12-28 公共组结算核对】其中非具体项目1.5天为12月9日恩奈极新疆托克逊WMS研讨0.5天、12月18日立宇奇柔性组装线需求调研等1天，属售前支援。\n原备注：【2026-12-28 tfboys Q4核对】【预估】外包；博瑞智美2天、2026非具体项目上投入1.5天、攸县香干0.5天。按截至12月18日的日报计，关账时以月度填报替换。",
+   "amount": 2362.5,
+   "buyAmount": 2362.5,
+   "buyerPrice": 945.0,
+   "days": 2.5,
+   "unitCost": 900.0,
+   "person": "何双",
+   "buyer": "reczz28gCpAj4u2K"
+  },
+  {
+   "quarter": "2026Q4",
+   "group": "tfboys",
+   "month": "12",
+   "date": "2026-12-31",
+   "field": "外包 / 跨组支援",
+   "project": "李洁 · 2026非具体项目上投入。按截至12月8日的日报计，关账时以月度填报替换。",
+   "stage": "【2026-12-28 tfboys Q4核对】【预估】外包；2026非具体项目上投入。按截至12月8日的日报计，关账时以月度填报替换。",
+   "amount": 1102.5,
+   "buyAmount": 1102.5,
+   "buyerPrice": 840.0,
+   "days": 1.3125,
+   "unitCost": 800.0,
+   "person": "李洁",
+   "buyer": "reczz28gCpAj4u2K"
+  },
+  {
+   "quarter": "2026Q4",
+   "group": "tfboys",
+   "month": "12",
+   "date": "2026-12-31",
+   "field": "外包 / 跨组支援",
+   "project": "肖雨欣 · 博瑞智美。按12月8日日报1天计，关账时以月度填报替换。",
+   "stage": "【2026-12-28 tfboys Q4核对】【预估】外包；博瑞智美。按12月8日日报1天计，关账时以月度填报替换。",
+   "amount": 525.0,
+   "buyAmount": 525.0,
+   "buyerPrice": 525.0,
+   "days": 1.0,
+   "unitCost": 500.0,
+   "person": "肖雨欣",
+   "buyer": "reczz28gCpAj4u2K"
+  },
+  {
+   "quarter": "2026Q4",
+   "group": "tfboys",
+   "month": "12",
+   "date": "2026-12-31",
+   "field": "外包 / 跨组支援",
+   "project": "何双 · 12月9日恩奈极新疆托克逊WMS研讨0.5天、12月18日立宇奇柔性组装线需求调研等1天。售前支援统一按标准人天单价100%结算，不加5%。关账时以月度填报替换。",
+   "stage": "【2026-12-28 Q4口径统一】【预估】售前支援；12月9日恩奈极新疆托克逊WMS研讨0.5天、12月18日立宇奇柔性组装线需求调研等1天。售前支援统一按标准人天单价100%结算，不加5%。关账时以月度填报替换。",
+   "amount": 1350.0,
+   "buyAmount": 1350.0,
+   "buyerPrice": 900.0,
+   "days": 1.5,
+   "unitCost": 900.0,
+   "person": "何双",
+   "buyer": "reczz28gCpAj4u2K"
+  },
+  {
+   "quarter": "2026Q4",
+   "group": "小虎队",
+   "month": "12",
+   "date": "2026-12-31",
+   "field": "外包 / 跨组支援",
+   "project": "唐盼辉 · 天桥起重MES一期。日报至12月18日11.5天＋加班0.5天，12月21–31日按全天支援9天，关账时以月度填报替换。",
+   "stage": "【2026-12-28 F4.5 Q4核对】【预估】外包；天桥起重MES一期。日报至12月18日11.5天＋加班0.5天，12月21–31日按全天支援9天，关账时以月度填报替换。",
+   "amount": 13230.0,
+   "buyAmount": 13230.0,
+   "buyerPrice": 630.0,
+   "days": 21.0,
+   "unitCost": 600.0,
+   "person": "唐盼辉",
+   "buyer": "recvuToYOQTCYn"
+  },
+  {
+   "quarter": "2026Q4",
+   "group": "小虎队",
+   "month": "12",
+   "date": "2026-12-31",
+   "field": "外包 / 跨组支援",
+   "project": "万顺 · 衡阳-中小数转。已返校，按12月1–17日日报实际12.5天计（12月8日重复日报只计一次），关账时以月度填报替换。",
+   "stage": "【2026-12-28 泵小智 Q4核对】【预估】外包；衡阳-中小数转。已返校，按12月1–17日日报实际12.5天计（12月8日重复日报只计一次），关账时以月度填报替换。",
+   "amount": 3937.5,
+   "buyAmount": 3937.5,
+   "buyerPrice": 315.0,
+   "days": 12.5,
+   "unitCost": 300.0,
+   "person": "万顺",
+   "buyer": "recvuToYOQlPnF"
+  },
+  {
+   "quarter": "2026Q4",
+   "group": "小虎队",
+   "month": "12",
+   "date": "2026-12-31",
+   "field": "外包 / 跨组支援",
+   "project": "何旺 · 邓利佳12月2–4日日报记录何旺负责湖南质检模块需求，已提测。关账时以月度填报替换。",
+   "stage": "【2026-12-28 小虎队 Q4核对】【预估】外包；衡阳-中小数转。按小虎队管理表12月4日登记的借出2天计（原挂淄博mes）；邓利佳12月2–4日日报记录何旺负责湖南质检模块需求，已提测。关账时以月度填报替换。",
+   "amount": 1890.0,
+   "buyAmount": 1890.0,
+   "buyerPrice": 945.0,
+   "days": 2.0,
+   "unitCost": 900.0,
+   "person": "何旺",
+   "buyer": "recvuToYOQlPnF"
+  },
+  {
+   "quarter": "2026Q4",
+   "group": "技术部公共组",
+   "month": "12",
+   "date": "2026-12-31",
+   "field": "项目收入",
+   "project": "芒奇-云智绿电平台(YZ-2026-196)",
+   "stage": "",
+   "amount": 8250.0,
+   "note": "【2026-12-28 公共组 Q4核对】【预估】周洲12月7.5天×1100=8250。按截至12月24日的日报计，其中12月2日0.875天原记在2026非具体项目上投入、12月11日0.3125天原记在中核智慧仓储，均已更正。12月25日后未报部分未计入，关账时以月度填报替换。合作协议YZ-MQ20261118约定研发服务费按各岗位人天单价×有效人天逐月结算。协议附件单价为空，暂按周洲标准人天单价1100元计，客户确认单价和工时后调整。"
+  },
+  {
+   "quarter": "2026Q4",
+   "group": "技术部公共组",
+   "month": "12",
+   "date": "2026-12-31",
+   "field": "外包 / 跨组支援",
+   "project": "周洲 · 衡阳-中小数转。按已提交日报1天计，关账时以月度填报替换。",
+   "stage": "【2026-12-28 泵小智 Q4核对】【预估】外包；衡阳-中小数转。按已提交日报1天计，关账时以月度填报替换。",
+   "amount": 1155.0,
+   "buyAmount": 1155.0,
+   "buyerPrice": 1155.0,
+   "days": 1.0,
+   "unitCost": 1100.0,
+   "person": "周洲",
+   "buyer": "recvuToYOQlPnF"
   }
  ],
  "expenseRecords": [
@@ -1381,8 +1817,8 @@
    "date": "2026-10-15",
    "category": "其它支出",
    "person": "小组月度支出",
-   "desc": "产品五五分成付给F4.5（各50%）；华尊环保-中小数转；基数28200",
-   "amount": 14100.0,
+   "desc": "【2026-12-28 F4.5 Q4核对】14100 → 0。华尊环保全额改归F4.5，取消分成支出。\n原备注：产品五五分成付给F4.5（各50%）；华尊环保-中小数转；基数28200",
+   "amount": 0.0,
    "checkStatus": "未核对"
   },
   {
@@ -1436,7 +1872,7 @@
    "date": "2026-10-31",
    "category": "人力支出",
    "person": "本组人力",
-   "desc": "何双: 15297.12元\n李洁: 13200元\n肖雨欣: 10635.05元\n苏逸寒: 18506.25元",
+   "desc": "【2026-12-28 tfboys Q4核对】金额不变。与「人力投入记录(按月填写)」一致：何双16.9968天×900；李洁16.5天×800；肖雨欣21.2701天×500；苏逸寒20.5625天×900。投向：时代新材供应链平台32244.67；对外支援17737.5；云智纺织工业互联网4500；梅岭1575；恩奈极-新疆WMS1181.25；恩奈极WMS(东营)400。\n原备注：何双: 15297.12元\n李洁: 13200元\n肖雨欣: 10635.05元\n苏逸寒: 18506.25元",
    "amount": 57638.42,
    "checkStatus": "未核对"
   },
@@ -1469,7 +1905,7 @@
    "date": "2026-10-31",
    "category": "人力支出",
    "person": "本组人力",
-   "desc": "万顺: 4743.75元\n何旺: 14681.25元\n唐盼辉: 10500元\n王涛: 15300元",
+   "desc": "【2026-12-28 小虎队 Q4核对】金额不变。与「人力投入记录(按月填写)」一致：何旺16.3125天×900；王涛17天×900；唐盼辉17.5天×600；万顺15.8125天×300。投向：阿特拉MES18393.75；富生科技13856.25；威恳MES12975。\n原备注：万顺: 4743.75元\n何旺: 14681.25元\n唐盼辉: 10500元\n王涛: 15300元",
    "amount": 45225.0,
    "checkStatus": "未核对"
   },
@@ -1513,7 +1949,7 @@
    "date": "2026-10-31",
    "category": "人力支出",
    "person": "本组人力",
-   "desc": "周洲: 19800元\n肖晓霖: 12350元",
+   "desc": "【2026-12-28 公共组 Q4核对】金额不变。与「人力投入记录(按月填写)」一致：周洲18天×1100；肖晓霖9.5天×1300。投向：部门日常30912.5；对外支援1237.5。\n原备注：周洲: 19800元\n肖晓霖: 12350元",
    "amount": 32150.0,
    "checkStatus": "未核对"
   },
@@ -1535,8 +1971,8 @@
    "date": "2026-10-31",
    "category": "跨组支援支出",
    "person": "肖雨欣 · tfboys",
-   "desc": "外包；2026非具体项目上投入",
-   "amount": 295.31,
+   "desc": "【2026-12-28 公共组结算核对】0.5625天 → 0天。公共组只为售前等具体事项买单，日常事务由本组承担。时代新材需求评审和组会，由tfboys承担。\n原备注：外包；2026非具体项目上投入",
+   "amount": 0.0,
    "checkStatus": "未核对"
   },
   {
@@ -1546,8 +1982,8 @@
    "date": "2026-10-31",
    "category": "跨组支援支出",
    "person": "苏逸寒 · tfboys",
-   "desc": "外包；2026非具体项目上投入",
-   "amount": 1358.44,
+   "desc": "【2026-12-28 公共组结算核对】1.4375天 → 0天。公共组只为售前等具体事项买单，日常事务由本组承担。Q3复盘、防城港项目开会、组会、高铁，由tfboys承担。\n原备注：外包；2026非具体项目上投入",
+   "amount": 0.0,
    "checkStatus": "未核对"
   },
   {
@@ -1557,8 +1993,8 @@
    "date": "2026-10-31",
    "category": "跨组支援支出",
    "person": "陈瑞金 · F4.5",
-   "desc": "外包；天桥起重WMS",
-   "amount": 472.5,
+   "desc": "【2026-12-28 Q4口径统一】天桥起重WMS功能工时评估。售前支援统一按标准人天单价100%结算，不加5%。购买单价945 → 900。\n原备注：【2026-12-28 公共组结算核对】保留：天桥起重WMS功能工时评估，属售前支援。\n原备注：外包；天桥起重WMS",
+   "amount": 450.0,
    "checkStatus": "未核对"
   },
   {
@@ -1568,8 +2004,8 @@
    "date": "2026-10-31",
    "category": "跨组支援支出",
    "person": "李伟明 · F4.5",
-   "desc": "外包；2026非具体项目上投入",
-   "amount": 360.94,
+   "desc": "【2026-12-28 公共组结算核对】0.6875天 → 0天。公共组只为售前等具体事项买单，日常事务由本组承担。小组周会、数据处理方案讨论0.3125天，运维台接入AI调研0.375天，均由F4.5承担。\n原备注：外包；2026非具体项目上投入",
+   "amount": 0.0,
    "checkStatus": "未核对"
   },
   {
@@ -1579,8 +2015,8 @@
    "date": "2026-10-31",
    "category": "跨组支援支出",
    "person": "潘思宇 · F4.5",
-   "desc": "外包；2026非具体项目上投入",
-   "amount": 3307.5,
+   "desc": "【2026-12-28 Q4口径统一】重庆口岸调研。售前支援统一按标准人天单价100%结算，不加5%。购买单价945 → 900。\n原备注：【2026-12-28 公共组结算核对】保留：重庆口岸调研，属售前支援。\n原备注：外包；2026非具体项目上投入",
+   "amount": 3150.0,
    "checkStatus": "未核对"
   },
   {
@@ -1590,8 +2026,19 @@
    "date": "2026-10-31",
    "category": "跨组支援支出",
    "person": "王敏 · F4.5",
-   "desc": "外包；2026非具体项目上投入",
-   "amount": 630.0,
+   "desc": "【2026-12-28 公共组结算核对】1天 → 0天。公共组只为售前等具体事项买单，日常事务由本组承担。开会、组内事务协调、业务咨询回复，由F4.5承担。\n原备注：外包；2026非具体项目上投入",
+   "amount": 0.0,
+   "checkStatus": "未核对"
+  },
+  {
+   "quarter": "2026Q4",
+   "group": "技术部公共组",
+   "month": "10",
+   "date": "2026-10-31",
+   "category": "跨组支援支出",
+   "person": "何双 · tfboys",
+   "desc": "【2026-12-28 tfboys Q4核对】外包；攸县香干。10月22–24日测试、验收准备和演示，按月度填报补记，由公共组承担。",
+   "amount": 2008.13,
    "checkStatus": "未核对"
   },
   {
@@ -1612,7 +2059,7 @@
    "date": "2026-10-31",
    "category": "人力支出",
    "person": "本组人力",
-   "desc": "梁海曳: 16593.75元\n欧阳宏汉: 10537.5元\n邓利佳: 17156.25元\n邓杰: 10537.5元",
+   "desc": "【2026-12-28 泵小智 Q4核对】金额不变。与「人力投入记录(按月填写)」一致：梁海曳18.4375天×900；邓利佳19.0625天×900；欧阳宏汉17.5625天×600；邓杰17.5625天×600。全部投向淄博-中小数转。\n原备注：梁海曳: 16593.75元\n欧阳宏汉: 10537.5元\n邓利佳: 17156.25元\n邓杰: 10537.5元",
    "amount": 54825.0,
    "checkStatus": "未核对"
   },
@@ -1623,8 +2070,8 @@
    "date": "2026-10-31",
    "category": "跨组支援支出",
    "person": "周洲 · 技术部公共组",
-   "desc": "外包；淄博-中小数转(泵小智)、衡阳-中小数转",
-   "amount": 360.94,
+   "desc": "【2026-12-28 F4.5 Q4核对】0.3125天 → 0.1875天。仅保留淄博0.1875天；衡阳0.125天在移交前，改由F4.5承担。\n原备注：外包；淄博-中小数转(泵小智)、衡阳-中小数转",
+   "amount": 216.56,
    "checkStatus": "未核对"
   },
   {
@@ -1634,8 +2081,8 @@
    "date": "2026-10-31",
    "category": "跨组支援支出",
    "person": "李洁 · tfboys",
-   "desc": "外包；淄博-中小数转(泵小智)、衡阳-中小数转、长一泵业-泵小智",
-   "amount": 945.0,
+   "desc": "【2026-12-28 F4.5 Q4核对】1.125天 → 0.625天。保留淄博0.375天、长一0.25天；衡阳0.5天在移交前，改由F4.5承担。\n原备注：外包；淄博-中小数转(泵小智)、衡阳-中小数转、长一泵业-泵小智",
+   "amount": 525.0,
    "checkStatus": "未核对"
   },
   {
@@ -1645,8 +2092,8 @@
    "date": "2026-10-31",
    "category": "跨组支援支出",
    "person": "赵佳明 · F4.5",
-   "desc": "外包；衡阳-中小数转",
-   "amount": 8190.0,
+   "desc": "【2026-12-28 F4.5 Q4核对】13天 → 0天。衡阳11月16日才移交泵小智，此前投入由F4.5自行承担，取消支援结算。\n原备注：外包；衡阳-中小数转",
+   "amount": 0.0,
    "checkStatus": "未核对"
   },
   {
@@ -1656,8 +2103,8 @@
    "date": "2026-10-31",
    "category": "跨组支援支出",
    "person": "陈瑞金 · F4.5",
-   "desc": "外包；衡阳-中小数转",
-   "amount": 3425.63,
+   "desc": "【2026-12-28 F4.5 Q4核对】3.625天 → 0天。衡阳11月16日才移交泵小智，此前投入由F4.5自行承担，取消支援结算。\n原备注：外包；衡阳-中小数转",
+   "amount": 0.0,
    "checkStatus": "未核对"
   },
   {
@@ -1667,8 +2114,8 @@
    "date": "2026-10-31",
    "category": "跨组支援支出",
    "person": "李伟明 · F4.5",
-   "desc": "外包；衡阳-中小数转",
-   "amount": 5250.0,
+   "desc": "【2026-12-28 F4.5 Q4核对】10天 → 0天。衡阳11月16日才移交泵小智，此前投入由F4.5自行承担，取消支援结算。\n原备注：外包；衡阳-中小数转",
+   "amount": 0.0,
    "checkStatus": "未核对"
   },
   {
@@ -1678,8 +2125,8 @@
    "date": "2026-10-31",
    "category": "跨组支援支出",
    "person": "潘思宇 · F4.5",
-   "desc": "外包；衡阳-中小数转",
-   "amount": 6615.0,
+   "desc": "【2026-12-28 F4.5 Q4核对】7天 → 0天。衡阳11月16日才移交泵小智，此前投入由F4.5自行承担，取消支援结算。\n原备注：外包；衡阳-中小数转",
+   "amount": 0.0,
    "checkStatus": "未核对"
   },
   {
@@ -1689,8 +2136,30 @@
    "date": "2026-10-31",
    "category": "跨组支援支出",
    "person": "王敏 · F4.5",
-   "desc": "外包；衡阳-中小数转",
-   "amount": 3780.0,
+   "desc": "【2026-12-28 F4.5 Q4核对】6天 → 0天。衡阳11月16日才移交泵小智，此前投入由F4.5自行承担，取消支援结算。\n原备注：外包；衡阳-中小数转",
+   "amount": 0.0,
+   "checkStatus": "未核对"
+  },
+  {
+   "quarter": "2026Q4",
+   "group": "泵小智",
+   "month": "10",
+   "date": "2026-10-31",
+   "category": "跨组支援支出",
+   "person": "周洲 · 技术部公共组",
+   "desc": "【2026-12-28 F4.5 Q4核对】外包；衡阳-中小数转0.125天、新疆-中小数转0.0625天。均在11月16日移交前，由F4.5承担。",
+   "amount": 216.56,
+   "checkStatus": "未核对"
+  },
+  {
+   "quarter": "2026Q4",
+   "group": "泵小智",
+   "month": "10",
+   "date": "2026-10-31",
+   "category": "跨组支援支出",
+   "person": "李洁 · tfboys",
+   "desc": "【2026-12-28 F4.5 Q4核对】外包；衡阳-中小数转0.5天、新疆-中小数转0.875天。均在11月16日移交前，由F4.5承担。",
+   "amount": 1155.0,
    "checkStatus": "未核对"
   },
   {
@@ -1700,8 +2169,8 @@
    "date": "2026-11-13",
    "category": "其它支出",
    "person": "小组月度支出",
-   "desc": "产品五五分成付给F4.5（各50%）；顶立农业；基数14100",
-   "amount": 7050.0,
+   "desc": "【2026-12-28 F4.5 Q4核对】7050 → 0。顶立农业全额改归F4.5，取消分成支出。\n原备注：产品五五分成付给F4.5（各50%）；顶立农业；基数14100",
+   "amount": 0.0,
    "checkStatus": "未核对"
   },
   {
@@ -1711,8 +2180,8 @@
    "date": "2026-11-18",
    "category": "其它支出",
    "person": "小组月度支出",
-   "desc": "产品五五分成付给F4.5（各50%）；汇新；基数14100",
-   "amount": 7050.0,
+   "desc": "【2026-12-28 F4.5 Q4核对】7050 → 5640。新疆11月16日移交后验收，按40%向F4.5支付产品分成：14100×40%=5640。\n原备注：产品五五分成付给F4.5（各50%）；汇新；基数14100",
+   "amount": 5640.0,
    "checkStatus": "未核对"
   },
   {
@@ -1722,8 +2191,8 @@
    "date": "2026-11-25",
    "category": "其它支出",
    "person": "小组月度支出",
-   "desc": "产品五五分成付给F4.5（各50%）；锦程隆达；基数14100",
-   "amount": 7050.0,
+   "desc": "【2026-12-28 F4.5 Q4核对】7050 → 5640。新疆11月16日移交后验收，按40%向F4.5支付产品分成：14100×40%=5640。\n原备注：产品五五分成付给F4.5（各50%）；锦程隆达；基数14100",
+   "amount": 5640.0,
    "checkStatus": "未核对"
   },
   {
@@ -1733,8 +2202,8 @@
    "date": "2026-11-25",
    "category": "其它支出",
    "person": "小组月度支出",
-   "desc": "产品五五分成付给F4.5（各50%）；乐鹏伟；基数14100",
-   "amount": 7050.0,
+   "desc": "【2026-12-28 F4.5 Q4核对】7050 → 5640。新疆11月16日移交后验收，按40%向F4.5支付产品分成：14100×40%=5640。\n原备注：产品五五分成付给F4.5（各50%）；乐鹏伟；基数14100",
+   "amount": 5640.0,
    "checkStatus": "未核对"
   },
   {
@@ -1755,8 +2224,8 @@
    "date": "2026-11-30",
    "category": "人力支出",
    "person": "本组人力",
-   "desc": "李伟明: 9812.5元\n潘思宇: 18900元\n王敏: 11400元\n赵佳明: 12000元\n陈瑞金: 15637.5元",
-   "amount": 67750.0,
+   "desc": "【2026-12-28 F4.5 Q4核对】67750 → 70993.75。按「人力投入记录(按月填写)」投入天数(含加班)×标准人天单价重算。\n潘思宇: 21.5天×900=19350元\n陈瑞金: 18.8125天×900=16931.25元\n赵佳明: 20.75天×600=12450元\n王敏: 20.125天×600=12075元\n李伟明: 20.375天×500=10187.5元\n投向：天桥起重MES一期39831.25；德意电气14456.25；衡阳-中小数转12318.75（11月16日移交前，本组承担）；新疆-中小数转2287.5（其中移交后支援泵小智593.75）；淄博1281.25；阿特拉600；非具体项目218.75\n原备注：李伟明: 9812.5元\n潘思宇: 18900元\n王敏: 11400元\n赵佳明: 12000元\n陈瑞金: 15637.5元",
+   "amount": 70993.75,
    "checkStatus": "未核对"
   },
   {
@@ -1787,9 +2256,31 @@
    "month": "11",
    "date": "2026-11-30",
    "category": "跨组支援支出",
+   "person": "王敏 · F4.5",
+   "desc": "【2026-12-28 F4.5 Q4核对】8天 → 0天。登记错误，实际为天桥起重MES一期，月度填报已记在MES一期，取消支援结算。\n原备注：外包；天桥起重WMS",
+   "amount": 0.0,
+   "checkStatus": "未核对"
+  },
+  {
+   "quarter": "2026Q4",
+   "group": "F4.5",
+   "month": "11",
+   "date": "2026-11-30",
+   "category": "跨组支援支出",
    "person": "李洁 · tfboys",
    "desc": "外包；天桥起重MES一期",
    "amount": 157.5,
+   "checkStatus": "未核对"
+  },
+  {
+   "quarter": "2026Q4",
+   "group": "F4.5",
+   "month": "11",
+   "date": "2026-11-30",
+   "category": "跨组支援支出",
+   "person": "李伟明 · F4.5",
+   "desc": "【2026-12-28 F4.5 Q4核对】外包；新疆-中小数转。11月17–18日移交后支援泵小智，按日报切分月度填报。",
+   "amount": 623.44,
    "checkStatus": "未核对"
   },
   {
@@ -1810,7 +2301,7 @@
    "date": "2026-11-30",
    "category": "人力支出",
    "person": "本组人力",
-   "desc": "何双: 18000元\n李洁: 14400元\n肖雨欣: 9500元\n苏逸寒: 15300元",
+   "desc": "【2026-12-28 tfboys Q4核对】金额不变。与「人力投入记录(按月填写)」一致：何双20天×900；李洁18天×800；肖雨欣19天×500；苏逸寒17天×900。投向：时代新材供应链平台34100；醴陵东方电瓷WMS/WCS8100；对外支援7806.25；云智纺织工业互联网5056.25；振华AGV1350；梅岭787.5。\n原备注：何双: 18000元\n李洁: 14400元\n肖雨欣: 9500元\n苏逸寒: 15300元",
    "amount": 57200.0,
    "checkStatus": "未核对"
   },
@@ -1821,8 +2312,8 @@
    "date": "2026-11-30",
    "category": "跨组支援支出",
    "person": "万顺 · 小虎队",
-   "desc": "外包；时代新材供应链平台",
-   "amount": 945.0,
+   "desc": "【2026-12-28 tfboys Q4核对】3天 → 5天。补记11月2–3日2天，原日报误挂时代新材WMSWCS系统，已更正为时代新材供应链平台。\n原备注：外包；时代新材供应链平台",
+   "amount": 1575.0,
    "checkStatus": "未核对"
   },
   {
@@ -1843,8 +2334,8 @@
    "date": "2026-11-30",
    "category": "人力支出",
    "person": "本组人力",
-   "desc": "万顺: 6300元\n何旺: 18675元\n唐盼辉: 12600元\n王涛: 18618.75元",
-   "amount": 56193.75,
+   "desc": "【2026-12-28 小虎队 Q4核对】56193.75 → 57093.75。按「人力投入记录(按月填写)」投入天数(含加班)×标准人天单价重算，差额为王涛11月22日加班1天。\n何旺: 20.75天×900=18675元\n王涛: 21.6875天×900=19518.75元\n唐盼辉: 21天×600=12600元\n万顺: 21天×300=6300元\n投向：阿特拉MES24243.75；威恳MES16125；对外支援8550；富生科技6375；中核智慧仓储售前1800。\n原备注：万顺: 6300元\n何旺: 18675元\n唐盼辉: 12600元\n王涛: 18618.75元",
+   "amount": 57093.75,
    "checkStatus": "未核对"
   },
   {
@@ -1876,7 +2367,7 @@
    "date": "2026-11-30",
    "category": "人力支出",
    "person": "本组人力",
-   "desc": "周洲: 20900元\n肖晓霖: 11700元",
+   "desc": "【2026-12-28 公共组 Q4核对】金额不变。与「人力投入记录(按月填写)」一致：周洲19天×1100；肖晓霖9天×1300。投向：部门日常29337.5；芒奇-云智绿电平台2062.5；对外支援1200。\n原备注：周洲: 20900元\n肖晓霖: 11700元",
    "amount": 32600.0,
    "checkStatus": "未核对"
   },
@@ -1898,8 +2389,8 @@
    "date": "2026-11-30",
    "category": "跨组支援支出",
    "person": "何双 · tfboys",
-   "desc": "外包；2026非具体项目上投入",
-   "amount": 472.5,
+   "desc": "【2026-12-28 Q4口径统一】先汇智能WMS立库项目调研。售前支援统一按标准人天单价100%结算，不加5%。购买单价945 → 900。\n原备注：【2026-12-28 公共组结算核对】保留：11月11日先汇智能WMS立库项目调研，属售前支援。\n原备注：外包；2026非具体项目上投入",
+   "amount": 450.0,
    "checkStatus": "未核对"
   },
   {
@@ -1909,8 +2400,8 @@
    "date": "2026-11-30",
    "category": "跨组支援支出",
    "person": "苏逸寒 · tfboys",
-   "desc": "外包；2026非具体项目上投入",
-   "amount": 1004.06,
+   "desc": "【2026-12-28 公共组结算核对】1.0625天 → 0.1875天。公共组只为售前等具体事项买单，日常事务由本组承担。仅保留11月27日熟悉博瑞智美（公共组项目）0.1875天；组会和纪要0.875天由tfboys承担。\n原备注：外包；2026非具体项目上投入",
+   "amount": 177.19,
    "checkStatus": "未核对"
   },
   {
@@ -1920,19 +2411,8 @@
    "date": "2026-11-30",
    "category": "跨组支援支出",
    "person": "李伟明 · F4.5",
-   "desc": "外包；2026非具体项目上投入",
-   "amount": 229.69,
-   "checkStatus": "未核对"
-  },
-  {
-   "quarter": "2026Q4",
-   "group": "技术部公共组",
-   "month": "11",
-   "date": "2026-11-30",
-   "category": "跨组支援支出",
-   "person": "王敏 · F4.5",
-   "desc": "外包；天桥起重WMS",
-   "amount": 5040.0,
+   "desc": "【2026-12-28 公共组结算核对】0.4375天 → 0天。公共组只为售前等具体事项买单，日常事务由本组承担。周会及天桥需求确认，由F4.5承担。\n原备注：外包；2026非具体项目上投入",
+   "amount": 0.0,
    "checkStatus": "未核对"
   },
   {
@@ -1964,8 +2444,8 @@
    "date": "2026-11-30",
    "category": "人力支出",
    "person": "本组人力",
-   "desc": "梁海曳: 17437.5元\n欧阳宏汉: 12525元\n邓利佳: 18000元\n邓杰: 12412.5元",
-   "amount": 60375.0,
+   "desc": "【2026-12-28 泵小智 Q4核对】60375 → 64439.19。按「人力投入记录(按月填写)」投入天数(含加班)×标准人天单价重算。\n梁海曳: 19.625天×900=17662.5元\n邓利佳: 22.3491天×900=20114.19元\n欧阳宏汉: 21.375天×600=12825元\n邓杰: 23.0625天×600=13837.5元\n投向：衡阳-中小数转35526.69；淄博-中小数转26962.5；祁东锋速钻探1950。邓利佳全月记在衡阳，日报显示部分在淄博，不影响总额。\n原备注：梁海曳: 17437.5元\n欧阳宏汉: 12525元\n邓利佳: 18000元\n邓杰: 12412.5元",
+   "amount": 64439.19,
    "checkStatus": "未核对"
   },
   {
@@ -1975,8 +2455,8 @@
    "date": "2026-11-30",
    "category": "跨组支援支出",
    "person": "周洲 · 技术部公共组",
-   "desc": "外包；淄博-中小数转(泵小智)、衡阳-中小数转",
-   "amount": 433.13,
+   "desc": "【2026-12-28 F4.5 Q4核对】0.375天 → 0.25天。仅保留淄博0.25天；衡阳0.125天（11月2日评审）在移交前，改由F4.5承担。\n原备注：外包；淄博-中小数转(泵小智)、衡阳-中小数转",
+   "amount": 288.75,
    "checkStatus": "未核对"
   },
   {
@@ -1986,8 +2466,8 @@
    "date": "2026-11-30",
    "category": "跨组支援支出",
    "person": "赵佳明 · F4.5",
-   "desc": "外包；衡阳-中小数转",
-   "amount": 3150.0,
+   "desc": "【2026-12-28 F4.5 Q4核对】5天 → 0天。衡阳11月16日才移交泵小智，此前投入由F4.5自行承担，取消支援结算。\n原备注：外包；衡阳-中小数转",
+   "amount": 0.0,
    "checkStatus": "未核对"
   },
   {
@@ -1997,8 +2477,8 @@
    "date": "2026-11-30",
    "category": "跨组支援支出",
    "person": "陈瑞金 · F4.5",
-   "desc": "外包；衡阳-中小数转",
-   "amount": 1181.25,
+   "desc": "【2026-12-28 F4.5 Q4核对】1.25天 → 0天。衡阳11月16日才移交泵小智，此前投入由F4.5自行承担，取消支援结算。\n原备注：外包；衡阳-中小数转",
+   "amount": 0.0,
    "checkStatus": "未核对"
   },
   {
@@ -2030,8 +2510,8 @@
    "date": "2026-11-30",
    "category": "跨组支援支出",
    "person": "李伟明 · F4.5",
-   "desc": "外包；淄博-中小数转(泵小智)、衡阳-中小数转",
-   "amount": 3018.75,
+   "desc": "【2026-12-28 F4.5 Q4核对】5.75天 → 2.5625天。仅保留淄博2.5625天；衡阳3.1875天在11月16日移交前，由F4.5自行承担。\n原备注：外包；淄博-中小数转(泵小智)、衡阳-中小数转",
+   "amount": 1345.31,
    "checkStatus": "未核对"
   },
   {
@@ -2041,8 +2521,8 @@
    "date": "2026-11-30",
    "category": "跨组支援支出",
    "person": "王敏 · F4.5",
-   "desc": "外包；衡阳-中小数转",
-   "amount": 3150.0,
+   "desc": "【2026-12-28 F4.5 Q4核对】5天 → 0天。衡阳11月16日才移交泵小智，此前投入由F4.5自行承担，取消支援结算。\n原备注：外包；衡阳-中小数转",
+   "amount": 0.0,
    "checkStatus": "未核对"
   },
   {
@@ -2063,8 +2543,8 @@
    "date": "2026-11-30",
    "category": "跨组支援支出",
    "person": "潘思宇 · F4.5",
-   "desc": "外包；衡阳-中小数转",
-   "amount": 3780.0,
+   "desc": "【2026-12-28 F4.5 Q4核对】4天 → 0天。衡阳11月16日才移交泵小智，此前投入由F4.5自行承担，取消支援结算。\n原备注：外包；衡阳-中小数转",
+   "amount": 0.0,
    "checkStatus": "未核对"
   },
   {
@@ -2074,8 +2554,52 @@
    "date": "2026-11-30",
    "category": "跨组支援支出",
    "person": "李洁 · tfboys",
-   "desc": "外包；淄博-中小数转(泵小智)、衡阳-中小数转",
-   "amount": 1785.0,
+   "desc": "【2026-12-28 F4.5 Q4核对】2.125天 → 2.0天。淄博1天＋衡阳移交后0.5天＋新疆移交后0.5天；移交前部分改由F4.5承担。\n原备注：外包；淄博-中小数转(泵小智)、衡阳-中小数转",
+   "amount": 1680.0,
+   "checkStatus": "未核对"
+  },
+  {
+   "quarter": "2026Q4",
+   "group": "泵小智",
+   "month": "11",
+   "date": "2026-11-30",
+   "category": "跨组支援支出",
+   "person": "周洲 · 技术部公共组",
+   "desc": "【2026-12-28 F4.5 Q4核对】外包；衡阳-中小数转。11月2日评审，在移交前，由F4.5承担。",
+   "amount": 144.38,
+   "checkStatus": "未核对"
+  },
+  {
+   "quarter": "2026Q4",
+   "group": "泵小智",
+   "month": "11",
+   "date": "2026-11-30",
+   "category": "跨组支援支出",
+   "person": "李洁 · tfboys",
+   "desc": "【2026-12-28 F4.5 Q4核对】外包；衡阳-中小数转0.625天、新疆-中小数转0.25天。均在11月16日移交前，由F4.5承担。",
+   "amount": 735.0,
+   "checkStatus": "未核对"
+  },
+  {
+   "quarter": "2026Q4",
+   "group": "泵小智",
+   "month": "12",
+   "date": "2026-12-09",
+   "category": "其它支出",
+   "person": "小组月度支出",
+   "desc": "【2026-12-31 泵小智 Q4补记】翊德博12月9日现场验收，当时因合同补充协议待定，12月31日确认验收通过，日期取现场验收日。在11月16日衡阳移交之后，与同批长城科技一致，按泵小智60%、F4.5 40%分成。向F4.5支付产品分成：28200×40%=11280。",
+   "amount": 11280.0,
+   "checkStatus": "未核对"
+  },
+  {
+   "quarter": "2026Q4",
+   "group": "泵小智",
+   "month": "12",
+   "date": "2026-12-10",
+   "category": "其它支出",
+   "person": "小组月度支出",
+   "desc": "【2026-12-28 泵小智 Q4核对】长城科技12月10日验收通过，在11月16日衡阳移交之后，按泵小智60%、F4.5 40%分成。向F4.5支付产品分成：28200×40%=11280。",
+   "amount": 11280.0,
    "checkStatus": "未核对"
   },
   {
@@ -2091,6 +2615,28 @@
   },
   {
    "quarter": "2026Q4",
+   "group": "F4.5",
+   "month": "12",
+   "date": "2026-12-31",
+   "category": "人力支出",
+   "person": "本组人力",
+   "desc": "【2026-12-28 Q4口径统一】80500 → 78050。【预估】12月按月填报尚未提交，统一按23个工作日扣考勤已登记请假、加考勤已登记加班估算，关账时以实际填报替换。\n陈瑞金: 23天×900=20700元\n潘思宇: 21天×900=18900元（扣调休2天）\n赵佳明: 22.5天×600=13500元（扣年假0.5天）\n王敏: 22.3125天×600=13387.5元（扣调休5.5小时）\n李伟明: 23.125天×500=11562.5元（扣年假1天，加加班9小时）\n原备注：【2026-12-28 F4.5 Q4核对】【预估】12月按月填报尚未提交，按23个工作日满勤估算，关账时以实际填报替换。\n陈瑞金: 23天×900=20700元\n潘思宇: 23天×900=20700元\n赵佳明: 23天×600=13800元\n王敏: 23天×600=13800元\n李伟明: 23天×500=11500元\n按日报推算投向：天桥起重MES一期约39307；德意电气约4807；衡阳及非具体项目约1885；潘思宇、王敏34500去向待定",
+   "amount": 78050.0,
+   "checkStatus": "未核对"
+  },
+  {
+   "quarter": "2026Q4",
+   "group": "F4.5",
+   "month": "12",
+   "date": "2026-12-31",
+   "category": "跨组支援支出",
+   "person": "唐盼辉 · 小虎队",
+   "desc": "【2026-12-28 F4.5 Q4核对】【预估】外包；天桥起重MES一期。日报至12月18日11.5天＋加班0.5天，12月21–31日按全天支援9天，关账时以月度填报替换。",
+   "amount": 13230.0,
+   "checkStatus": "未核对"
+  },
+  {
+   "quarter": "2026Q4",
    "group": "tfboys",
    "month": "12",
    "date": "2026-12-31",
@@ -2099,6 +2645,17 @@
    "desc": "402.45元: tfboys-26年12月-时代新材-供应链平台(YZ-2026-035) | 12月预报（tfboys/苏逸寒）：2×60刀合计120；本行时代新材供应链100（另纺织10、博瑞智美10）\n含 cursor Pro+ tech_ai080201：11/29续费实付60USD，中间价6.7075(11/29周日取11/",
    "amount": 402.45,
    "checkStatus": "预提"
+  },
+  {
+   "quarter": "2026Q4",
+   "group": "tfboys",
+   "month": "12",
+   "date": "2026-12-31",
+   "category": "人力支出",
+   "person": "本组人力",
+   "desc": "【2026-12-28 tfboys Q4核对】【预估】12月按月填报尚未提交，按23个工作日扣除已登记请假估算，关账时以实际填报替换。\n何双: 23天×900=20700元\n李洁: 22.4375天×800=17950元（扣调休4.5小时）\n肖雨欣: 21天×500=10500元（扣调休、年假各1天）\n苏逸寒: 8天×900=7200元（陪产假至12月19日，12月21日年假，22日起算）\n推算投向：时代新材供应链平台约27800；醴陵东方电瓷WMS/WCS约11700；对外支援6350；云智纺织工业互联网3300；苏逸寒7200去向待定",
+   "amount": 56350.0,
+   "checkStatus": "未核对"
   },
   {
    "quarter": "2026Q4",
@@ -2113,6 +2670,17 @@
   },
   {
    "quarter": "2026Q4",
+   "group": "小虎队",
+   "month": "12",
+   "date": "2026-12-31",
+   "category": "人力支出",
+   "person": "本组人力",
+   "desc": "【2026-12-28 Q4口径统一】54637.5 → 54337.5。【预估】12月按月填报尚未提交，统一按23个工作日扣考勤已登记请假、加考勤已登记加班估算，关账时以实际填报替换。\n何旺: 19天×900=17100元（扣年假4天）\n王涛: 22天×900=19800元（扣调休1天）\n唐盼辉: 22.8125天×600=13687.5元（扣调休1.5小时；日报中的0.5天加班考勤未登记，不计入）\n万顺: 12.5天×300=3750元（已返校，按12月1–17日日报实际天数）\n原备注：【2026-12-28 小虎队 Q4核对】【预估】12月按月填报尚未提交，按23个工作日扣除已登记请假估算，关账时以实际填报替换。\n何旺: 19天×900=17100元（扣年假4天）\n王涛: 22天×900=19800元（扣12月11日调休1天）\n唐盼辉: 23.3125天×600=13987.5元（含加班0.5天，扣12月24日调休1.5小时）\n万顺: 12.5天×300=3750元（已返校，按12月1–17日日报实际天数）\n已知投向：对外支援18150；威恳MES5100；阿特拉MES1800；富生科技1350；其余28237.5去向待定（何旺无12月日报，王涛按月填报）",
+   "amount": 54337.5,
+   "checkStatus": "未核对"
+  },
+  {
+   "quarter": "2026Q4",
    "group": "技术部公共组",
    "month": "12",
    "date": "2026-12-31",
@@ -2124,6 +2692,61 @@
   },
   {
    "quarter": "2026Q4",
+   "group": "技术部公共组",
+   "month": "12",
+   "date": "2026-12-31",
+   "category": "人力支出",
+   "person": "本组人力",
+   "desc": "【2026-12-28 公共组 Q4核对】【预估】12月按月填报尚未提交，关账时以实际填报替换。\n周洲: 22天×1100=24200元（23个工作日扣12月21日年假1天）\n肖晓霖: 6.5天×1300=8450元（办公事务记录中云智截至12月28日5.5天，按全月23个工作日推算约6.3天，取6.5天）\n周洲截至12月24日已报17天：部门日常8.5天；芒奇-云智绿电平台7.5天；对外支援衡阳-中小数转1天。肖晓霖主要为部门管理和小组经营核算。",
+   "amount": 32650.0,
+   "checkStatus": "未核对"
+  },
+  {
+   "quarter": "2026Q4",
+   "group": "技术部公共组",
+   "month": "12",
+   "date": "2026-12-31",
+   "category": "跨组支援支出",
+   "person": "李伟明 · F4.5",
+   "desc": "【2026-12-28 公共组结算核对】0.377天 → 0天。公共组只为售前等具体事项买单，日常事务由本组承担。12月11日周会的预估，由F4.5承担。\n原备注：【2026-12-28 F4.5 Q4核对】【预估】外包；2026非具体项目上投入。日报0.25天按23个工作日折算，关账时以月度填报替换。",
+   "amount": 0.0,
+   "checkStatus": "未核对"
+  },
+  {
+   "quarter": "2026Q4",
+   "group": "技术部公共组",
+   "month": "12",
+   "date": "2026-12-31",
+   "category": "跨组支援支出",
+   "person": "何双 · tfboys",
+   "desc": "【2026-12-28 Q4口径统一】4天 → 2.5天。【预估】外包；博瑞智美2天、攸县香干0.5天。售前1.5天拆为单独记录按100%结算。关账时以月度填报替换。\n原备注：【2026-12-28 公共组结算核对】其中非具体项目1.5天为12月9日恩奈极新疆托克逊WMS研讨0.5天、12月18日立宇奇柔性组装线需求调研等1天，属售前支援。\n原备注：【2026-12-28 tfboys Q4核对】【预估】外包；博瑞智美2天、2026非具体项目上投入1.5天、攸县香干0.5天。按截至12月18日的日报计，关账时以月度填报替换。",
+   "amount": 2362.5,
+   "checkStatus": "未核对"
+  },
+  {
+   "quarter": "2026Q4",
+   "group": "技术部公共组",
+   "month": "12",
+   "date": "2026-12-31",
+   "category": "跨组支援支出",
+   "person": "李洁 · tfboys",
+   "desc": "【2026-12-28 tfboys Q4核对】【预估】外包；2026非具体项目上投入。按截至12月8日的日报计，关账时以月度填报替换。",
+   "amount": 1102.5,
+   "checkStatus": "未核对"
+  },
+  {
+   "quarter": "2026Q4",
+   "group": "技术部公共组",
+   "month": "12",
+   "date": "2026-12-31",
+   "category": "跨组支援支出",
+   "person": "肖雨欣 · tfboys",
+   "desc": "【2026-12-28 tfboys Q4核对】【预估】外包；博瑞智美。按12月8日日报1天计，关账时以月度填报替换。",
+   "amount": 525.0,
+   "checkStatus": "未核对"
+  },
+  {
+   "quarter": "2026Q4",
    "group": "泵小智",
    "month": "12",
    "date": "2026-12-31",
@@ -2132,6 +2755,83 @@
    "desc": "1073.54元: 三线超人(泵小智)-26年12月-衡阳-中小数转(YZ-2026-058) | 12月预报（三线超人/梁海曳约200）：湖南16家→挂衡阳地区总账160；来源邓利佳企业拆分图\n含 cursor Ultra tech_ai070704：11/26升级实付200USD，中间价6.7096折1341.92元，账单 TXXNJ\n134.19元: 三线超人(泵小智)-26年12月-淄博-中小数转(YZ-2026-053) | 12月预报（三线超人/梁海曳约200）：淄博2家→挂淄博地区总账20；来源邓利佳企业拆分图\n含 cursor Ultra tech_ai070704：11/26升级实付200USD，中间价6.7096折1341.92元，账单 TXXNJLF\n134.19元: 三线超人(泵小智)-26年12月-新疆-中小数转(YZ-2026-059) | 12月预报（三线超人/梁海曳约200）：新疆2家→挂新疆地区总账20；来源邓利佳企业拆分图\n含 cursor Ultra tech_ai070704：11/26升级实付200USD，中间价6.7096折1341.92元，账单 TXXNJLF",
    "amount": 1341.92,
    "checkStatus": "预提"
+  },
+  {
+   "quarter": "2026Q4",
+   "group": "泵小智",
+   "month": "12",
+   "date": "2026-12-31",
+   "category": "人力支出",
+   "person": "本组人力",
+   "desc": "【2026-12-28 Q4口径统一】69000 → 70875。【预估】12月按月填报尚未提交，统一按23个工作日扣考勤已登记请假、加考勤已登记加班估算，关账时以实际填报替换。\n梁海曳: 23天×900=20700元\n邓利佳: 24.25天×900=21825元（加加班10小时）\n欧阳宏汉: 23.5天×600=14100元（扣调休1天，加加班12小时）\n邓杰: 23.75天×600=14250元（扣调休1天，加加班14小时）\n原备注：【2026-12-28 泵小智 Q4核对】【预估】12月按月填报尚未提交，按23个工作日满勤估算，关账时以实际填报替换。\n梁海曳: 23天×900=20700元\n邓利佳: 23天×900=20700元\n欧阳宏汉: 23天×600=13800元\n邓杰: 23天×600=13800元\n按日报推算投向：衡阳-中小数转约62704；淄博-中小数转约6296",
+   "amount": 70875.0,
+   "checkStatus": "未核对"
+  },
+  {
+   "quarter": "2026Q4",
+   "group": "泵小智",
+   "month": "12",
+   "date": "2026-12-31",
+   "category": "跨组支援支出",
+   "person": "李伟明 · F4.5",
+   "desc": "【2026-12-28 Q4口径统一】3.3934天 → 2.25天。【预估】外包；衡阳-中小数转。12月跨组支援统一按已提交日报实际天数计，关账时以月度填报替换。\n原备注：【2026-12-28 F4.5 Q4核对】【预估】外包；衡阳-中小数转。移交后支援，日报2.25天按23个工作日折算，关账时以月度填报替换。",
+   "amount": 1181.25,
+   "checkStatus": "未核对"
+  },
+  {
+   "quarter": "2026Q4",
+   "group": "泵小智",
+   "month": "12",
+   "date": "2026-12-31",
+   "category": "跨组支援支出",
+   "person": "万顺 · 小虎队",
+   "desc": "【2026-12-28 泵小智 Q4核对】【预估】外包；衡阳-中小数转。已返校，按12月1–17日日报实际12.5天计（12月8日重复日报只计一次），关账时以月度填报替换。",
+   "amount": 3937.5,
+   "checkStatus": "未核对"
+  },
+  {
+   "quarter": "2026Q4",
+   "group": "泵小智",
+   "month": "12",
+   "date": "2026-12-31",
+   "category": "跨组支援支出",
+   "person": "李洁 · tfboys",
+   "desc": "【2026-12-28 泵小智 Q4核对】【预估】外包；衡阳-中小数转0.75天、淄博-中小数转0.125天。按已提交日报计，关账时以月度填报替换。",
+   "amount": 735.0,
+   "checkStatus": "未核对"
+  },
+  {
+   "quarter": "2026Q4",
+   "group": "泵小智",
+   "month": "12",
+   "date": "2026-12-31",
+   "category": "跨组支援支出",
+   "person": "肖雨欣 · tfboys",
+   "desc": "【2026-12-28 泵小智 Q4核对】【预估】外包；衡阳-中小数转。按12月16日日报1天计，关账时以月度填报替换。",
+   "amount": 525.0,
+   "checkStatus": "未核对"
+  },
+  {
+   "quarter": "2026Q4",
+   "group": "泵小智",
+   "month": "12",
+   "date": "2026-12-31",
+   "category": "跨组支援支出",
+   "person": "周洲 · 技术部公共组",
+   "desc": "【2026-12-28 泵小智 Q4核对】【预估】外包；衡阳-中小数转。按已提交日报1天计，关账时以月度填报替换。",
+   "amount": 1155.0,
+   "checkStatus": "未核对"
+  },
+  {
+   "quarter": "2026Q4",
+   "group": "泵小智",
+   "month": "12",
+   "date": "2026-12-31",
+   "category": "跨组支援支出",
+   "person": "何旺 · 小虎队",
+   "desc": "【2026-12-28 小虎队 Q4核对】【预估】外包；衡阳-中小数转。按小虎队管理表12月4日登记的借出2天计（原挂淄博mes）；邓利佳12月2–4日日报记录何旺负责湖南质检模块需求，已提测。关账时以月度填报替换。",
+   "amount": 1890.0,
+   "checkStatus": "未核对"
   }
  ],
  "aiSplits": [
@@ -2266,7 +2966,7 @@
    "days": 0.625,
    "unitPrice": 1155.0,
    "amount": 721.88,
-   "costAmount": 687.5,
+   "costAmount": 721.88,
    "note": "外包；天桥起重MES一期、德意电气-湘潭"
   },
   {
@@ -2275,11 +2975,11 @@
    "month": "2026-10",
    "person": "周洲",
    "sellerGroup": "技术部公共组",
-   "days": 0.3125,
+   "days": 0.1875,
    "unitPrice": 1155.0,
-   "amount": 360.94,
-   "costAmount": 343.75,
-   "note": "外包；淄博-中小数转(泵小智)、衡阳-中小数转"
+   "amount": 216.56,
+   "costAmount": 216.56,
+   "note": "【2026-12-28 F4.5 Q4核对】0.3125天 → 0.1875天。仅保留淄博0.1875天；衡阳0.125天在移交前，改由F4.5承担。\n原备注：外包；淄博-中小数转(泵小智)、衡阳-中小数转"
   },
   {
    "quarter": "2026Q4",
@@ -2290,7 +2990,7 @@
    "days": 0.125,
    "unitPrice": 1155.0,
    "amount": 144.38,
-   "costAmount": 137.5,
+   "costAmount": 144.38,
    "note": "外包；时代新材供应链平台"
   },
   {
@@ -2302,7 +3002,7 @@
    "days": 13.375,
    "unitPrice": 840.0,
    "amount": 11235.0,
-   "costAmount": 10700.0,
+   "costAmount": 11235.0,
    "note": "外包；2026非具体项目上投入"
   },
   {
@@ -2311,11 +3011,11 @@
    "month": "2026-10",
    "person": "李洁",
    "sellerGroup": "tfboys",
-   "days": 1.125,
+   "days": 0.625,
    "unitPrice": 840.0,
-   "amount": 945.0,
-   "costAmount": 900.0,
-   "note": "外包；淄博-中小数转(泵小智)、衡阳-中小数转、长一泵业-泵小智"
+   "amount": 525.0,
+   "costAmount": 525.0,
+   "note": "【2026-12-28 F4.5 Q4核对】1.125天 → 0.625天。保留淄博0.375天、长一0.25天；衡阳0.5天在移交前，改由F4.5承担。\n原备注：外包；淄博-中小数转(泵小智)、衡阳-中小数转、长一泵业-泵小智"
   },
   {
    "quarter": "2026Q4",
@@ -2326,7 +3026,7 @@
    "days": 0.25,
    "unitPrice": 840.0,
    "amount": 210.0,
-   "costAmount": 200.0,
+   "costAmount": 210.0,
    "note": "外包；威恳MES"
   },
   {
@@ -2335,11 +3035,11 @@
    "month": "2026-10",
    "person": "肖雨欣",
    "sellerGroup": "tfboys",
-   "days": 0.5625,
+   "days": 0.0,
    "unitPrice": 525.0,
-   "amount": 295.31,
-   "costAmount": 281.25,
-   "note": "外包；2026非具体项目上投入"
+   "amount": 0.0,
+   "costAmount": 0.0,
+   "note": "【2026-12-28 公共组结算核对】0.5625天 → 0天。公共组只为售前等具体事项买单，日常事务由本组承担。时代新材需求评审和组会，由tfboys承担。\n原备注：外包；2026非具体项目上投入"
   },
   {
    "quarter": "2026Q4",
@@ -2350,7 +3050,7 @@
    "days": 3.5,
    "unitPrice": 525.0,
    "amount": 1837.5,
-   "costAmount": 1750.0,
+   "costAmount": 1837.5,
    "note": "外包；富生科技"
   },
   {
@@ -2359,11 +3059,11 @@
    "month": "2026-10",
    "person": "苏逸寒",
    "sellerGroup": "tfboys",
-   "days": 1.4375,
+   "days": 0.0,
    "unitPrice": 945.0,
-   "amount": 1358.44,
-   "costAmount": 1293.75,
-   "note": "外包；2026非具体项目上投入"
+   "amount": 0.0,
+   "costAmount": 0.0,
+   "note": "【2026-12-28 公共组结算核对】1.4375天 → 0天。公共组只为售前等具体事项买单，日常事务由本组承担。Q3复盘、防城港项目开会、组会、高铁，由tfboys承担。\n原备注：外包；2026非具体项目上投入"
   },
   {
    "quarter": "2026Q4",
@@ -2371,11 +3071,11 @@
    "month": "2026-10",
    "person": "赵佳明",
    "sellerGroup": "F4.5",
-   "days": 13.0,
+   "days": 0.0,
    "unitPrice": 630.0,
-   "amount": 8190.0,
-   "costAmount": 7800.0,
-   "note": "外包；衡阳-中小数转"
+   "amount": 0.0,
+   "costAmount": 0.0,
+   "note": "【2026-12-28 F4.5 Q4核对】13天 → 0天。衡阳11月16日才移交泵小智，此前投入由F4.5自行承担，取消支援结算。\n原备注：外包；衡阳-中小数转"
   },
   {
    "quarter": "2026Q4",
@@ -2383,11 +3083,11 @@
    "month": "2026-10",
    "person": "陈瑞金",
    "sellerGroup": "F4.5",
-   "days": 3.625,
+   "days": 0.0,
    "unitPrice": 945.0,
-   "amount": 3425.63,
-   "costAmount": 3262.5,
-   "note": "外包；衡阳-中小数转"
+   "amount": 0.0,
+   "costAmount": 0.0,
+   "note": "【2026-12-28 F4.5 Q4核对】3.625天 → 0天。衡阳11月16日才移交泵小智，此前投入由F4.5自行承担，取消支援结算。\n原备注：外包；衡阳-中小数转"
   },
   {
    "quarter": "2026Q4",
@@ -2396,10 +3096,10 @@
    "person": "陈瑞金",
    "sellerGroup": "F4.5",
    "days": 0.5,
-   "unitPrice": 945.0,
-   "amount": 472.5,
+   "unitPrice": 900.0,
+   "amount": 450.0,
    "costAmount": 450.0,
-   "note": "外包；天桥起重WMS"
+   "note": "【2026-12-28 Q4口径统一】天桥起重WMS功能工时评估。售前支援统一按标准人天单价100%结算，不加5%。购买单价945 → 900。\n原备注：【2026-12-28 公共组结算核对】保留：天桥起重WMS功能工时评估，属售前支援。\n原备注：外包；天桥起重WMS"
   },
   {
    "quarter": "2026Q4",
@@ -2407,11 +3107,11 @@
    "month": "2026-10",
    "person": "李伟明",
    "sellerGroup": "F4.5",
-   "days": 10.0,
+   "days": 0.0,
    "unitPrice": 525.0,
-   "amount": 5250.0,
-   "costAmount": 5000.0,
-   "note": "外包；衡阳-中小数转"
+   "amount": 0.0,
+   "costAmount": 0.0,
+   "note": "【2026-12-28 F4.5 Q4核对】10天 → 0天。衡阳11月16日才移交泵小智，此前投入由F4.5自行承担，取消支援结算。\n原备注：外包；衡阳-中小数转"
   },
   {
    "quarter": "2026Q4",
@@ -2419,11 +3119,11 @@
    "month": "2026-10",
    "person": "李伟明",
    "sellerGroup": "F4.5",
-   "days": 0.6875,
+   "days": 0.0,
    "unitPrice": 525.0,
-   "amount": 360.94,
-   "costAmount": 343.75,
-   "note": "外包；2026非具体项目上投入"
+   "amount": 0.0,
+   "costAmount": 0.0,
+   "note": "【2026-12-28 公共组结算核对】0.6875天 → 0天。公共组只为售前等具体事项买单，日常事务由本组承担。小组周会、数据处理方案讨论0.3125天，运维台接入AI调研0.375天，均由F4.5承担。\n原备注：外包；2026非具体项目上投入"
   },
   {
    "quarter": "2026Q4",
@@ -2431,11 +3131,11 @@
    "month": "2026-10",
    "person": "潘思宇",
    "sellerGroup": "F4.5",
-   "days": 7.0,
+   "days": 0.0,
    "unitPrice": 945.0,
-   "amount": 6615.0,
-   "costAmount": 6300.0,
-   "note": "外包；衡阳-中小数转"
+   "amount": 0.0,
+   "costAmount": 0.0,
+   "note": "【2026-12-28 F4.5 Q4核对】7天 → 0天。衡阳11月16日才移交泵小智，此前投入由F4.5自行承担，取消支援结算。\n原备注：外包；衡阳-中小数转"
   },
   {
    "quarter": "2026Q4",
@@ -2444,10 +3144,10 @@
    "person": "潘思宇",
    "sellerGroup": "F4.5",
    "days": 3.5,
-   "unitPrice": 945.0,
-   "amount": 3307.5,
+   "unitPrice": 900.0,
+   "amount": 3150.0,
    "costAmount": 3150.0,
-   "note": "外包；2026非具体项目上投入"
+   "note": "【2026-12-28 Q4口径统一】重庆口岸调研。售前支援统一按标准人天单价100%结算，不加5%。购买单价945 → 900。\n原备注：【2026-12-28 公共组结算核对】保留：重庆口岸调研，属售前支援。\n原备注：外包；2026非具体项目上投入"
   },
   {
    "quarter": "2026Q4",
@@ -2455,11 +3155,11 @@
    "month": "2026-10",
    "person": "王敏",
    "sellerGroup": "F4.5",
-   "days": 6.0,
+   "days": 0.0,
    "unitPrice": 630.0,
-   "amount": 3780.0,
-   "costAmount": 3600.0,
-   "note": "外包；衡阳-中小数转"
+   "amount": 0.0,
+   "costAmount": 0.0,
+   "note": "【2026-12-28 F4.5 Q4核对】6天 → 0天。衡阳11月16日才移交泵小智，此前投入由F4.5自行承担，取消支援结算。\n原备注：外包；衡阳-中小数转"
   },
   {
    "quarter": "2026Q4",
@@ -2467,11 +3167,11 @@
    "month": "2026-10",
    "person": "王敏",
    "sellerGroup": "F4.5",
-   "days": 1.0,
+   "days": 0.0,
    "unitPrice": 630.0,
-   "amount": 630.0,
-   "costAmount": 600.0,
-   "note": "外包；2026非具体项目上投入"
+   "amount": 0.0,
+   "costAmount": 0.0,
+   "note": "【2026-12-28 公共组结算核对】1天 → 0天。公共组只为售前等具体事项买单，日常事务由本组承担。开会、组内事务协调、业务咨询回复，由F4.5承担。\n原备注：外包；2026非具体项目上投入"
   },
   {
    "quarter": "2026Q4",
@@ -2480,10 +3180,10 @@
    "person": "何双",
    "sellerGroup": "tfboys",
    "days": 0.5,
-   "unitPrice": 945.0,
-   "amount": 472.5,
+   "unitPrice": 900.0,
+   "amount": 450.0,
    "costAmount": 450.0,
-   "note": "外包；2026非具体项目上投入"
+   "note": "【2026-12-28 Q4口径统一】先汇智能WMS立库项目调研。售前支援统一按标准人天单价100%结算，不加5%。购买单价945 → 900。\n原备注：【2026-12-28 公共组结算核对】保留：11月11日先汇智能WMS立库项目调研，属售前支援。\n原备注：外包；2026非具体项目上投入"
   },
   {
    "quarter": "2026Q4",
@@ -2491,11 +3191,11 @@
    "month": "2026-11",
    "person": "周洲",
    "sellerGroup": "技术部公共组",
-   "days": 0.375,
+   "days": 0.25,
    "unitPrice": 1155.0,
-   "amount": 433.13,
-   "costAmount": 412.5,
-   "note": "外包；淄博-中小数转(泵小智)、衡阳-中小数转"
+   "amount": 288.75,
+   "costAmount": 288.75,
+   "note": "【2026-12-28 F4.5 Q4核对】0.375天 → 0.25天。仅保留淄博0.25天；衡阳0.125天（11月2日评审）在移交前，改由F4.5承担。\n原备注：外包；淄博-中小数转(泵小智)、衡阳-中小数转"
   },
   {
    "quarter": "2026Q4",
@@ -2506,7 +3206,7 @@
    "days": 0.125,
    "unitPrice": 1155.0,
    "amount": 144.38,
-   "costAmount": 137.5,
+   "costAmount": 144.38,
    "note": "外包；德意电气-湘潭"
   },
   {
@@ -2515,11 +3215,11 @@
    "month": "2026-11",
    "person": "苏逸寒",
    "sellerGroup": "tfboys",
-   "days": 1.0625,
+   "days": 0.1875,
    "unitPrice": 945.0,
-   "amount": 1004.06,
-   "costAmount": 956.25,
-   "note": "外包；2026非具体项目上投入"
+   "amount": 177.19,
+   "costAmount": 177.19,
+   "note": "【2026-12-28 公共组结算核对】1.0625天 → 0.1875天。公共组只为售前等具体事项买单，日常事务由本组承担。仅保留11月27日熟悉博瑞智美（公共组项目）0.1875天；组会和纪要0.875天由tfboys承担。\n原备注：外包；2026非具体项目上投入"
   },
   {
    "quarter": "2026Q4",
@@ -2527,11 +3227,11 @@
    "month": "2026-11",
    "person": "赵佳明",
    "sellerGroup": "F4.5",
-   "days": 5.0,
+   "days": 0.0,
    "unitPrice": 630.0,
-   "amount": 3150.0,
-   "costAmount": 3000.0,
-   "note": "外包；衡阳-中小数转"
+   "amount": 0.0,
+   "costAmount": 0.0,
+   "note": "【2026-12-28 F4.5 Q4核对】5天 → 0天。衡阳11月16日才移交泵小智，此前投入由F4.5自行承担，取消支援结算。\n原备注：外包；衡阳-中小数转"
   },
   {
    "quarter": "2026Q4",
@@ -2539,11 +3239,11 @@
    "month": "2026-11",
    "person": "陈瑞金",
    "sellerGroup": "F4.5",
-   "days": 1.25,
+   "days": 0.0,
    "unitPrice": 945.0,
-   "amount": 1181.25,
-   "costAmount": 1125.0,
-   "note": "外包；衡阳-中小数转"
+   "amount": 0.0,
+   "costAmount": 0.0,
+   "note": "【2026-12-28 F4.5 Q4核对】1.25天 → 0天。衡阳11月16日才移交泵小智，此前投入由F4.5自行承担，取消支援结算。\n原备注：外包；衡阳-中小数转"
   },
   {
    "quarter": "2026Q4",
@@ -2554,7 +3254,7 @@
    "days": 10.5,
    "unitPrice": 315.0,
    "amount": 3307.5,
-   "costAmount": 3150.0,
+   "costAmount": 3307.5,
    "note": "外包；衡阳-中小数转"
   },
   {
@@ -2563,11 +3263,11 @@
    "month": "2026-11",
    "person": "万顺",
    "sellerGroup": "小虎队",
-   "days": 3.0,
+   "days": 5.0,
    "unitPrice": 315.0,
-   "amount": 945.0,
-   "costAmount": 900.0,
-   "note": "外包；时代新材供应链平台"
+   "amount": 1575.0,
+   "costAmount": 1575.0,
+   "note": "【2026-12-28 tfboys Q4核对】3天 → 5天。补记11月2–3日2天，原日报误挂时代新材WMSWCS系统，已更正为时代新材供应链平台。\n原备注：外包；时代新材供应链平台"
   },
   {
    "quarter": "2026Q4",
@@ -2578,7 +3278,7 @@
    "days": 1.0,
    "unitPrice": 945.0,
    "amount": 945.0,
-   "costAmount": 900.0,
+   "costAmount": 945.0,
    "note": "外包；淄博-中小数转(泵小智)"
   },
   {
@@ -2587,11 +3287,11 @@
    "month": "2026-11",
    "person": "李伟明",
    "sellerGroup": "F4.5",
-   "days": 5.75,
+   "days": 2.5625,
    "unitPrice": 525.0,
-   "amount": 3018.75,
-   "costAmount": 2875.0,
-   "note": "外包；淄博-中小数转(泵小智)、衡阳-中小数转"
+   "amount": 1345.31,
+   "costAmount": 1345.31,
+   "note": "【2026-12-28 F4.5 Q4核对】5.75天 → 2.5625天。仅保留淄博2.5625天；衡阳3.1875天在11月16日移交前，由F4.5自行承担。\n原备注：外包；淄博-中小数转(泵小智)、衡阳-中小数转"
   },
   {
    "quarter": "2026Q4",
@@ -2599,11 +3299,11 @@
    "month": "2026-11",
    "person": "李伟明",
    "sellerGroup": "F4.5",
-   "days": 0.4375,
+   "days": 0.0,
    "unitPrice": 525.0,
-   "amount": 229.69,
-   "costAmount": 218.75,
-   "note": "外包；2026非具体项目上投入"
+   "amount": 0.0,
+   "costAmount": 0.0,
+   "note": "【2026-12-28 公共组结算核对】0.4375天 → 0天。公共组只为售前等具体事项买单，日常事务由本组承担。周会及天桥需求确认，由F4.5承担。\n原备注：外包；2026非具体项目上投入"
   },
   {
    "quarter": "2026Q4",
@@ -2614,20 +3314,20 @@
    "days": 5.0,
    "unitPrice": 630.0,
    "amount": 3150.0,
-   "costAmount": 3000.0,
+   "costAmount": 3150.0,
    "note": "外包；天桥起重MES一期"
   },
   {
    "quarter": "2026Q4",
-   "group": "技术部公共组",
+   "group": "F4.5",
    "month": "2026-11",
    "person": "王敏",
    "sellerGroup": "F4.5",
-   "days": 8.0,
+   "days": 0.0,
    "unitPrice": 630.0,
-   "amount": 5040.0,
-   "costAmount": 4800.0,
-   "note": "外包；天桥起重WMS"
+   "amount": 0.0,
+   "costAmount": 0.0,
+   "note": "【2026-12-28 F4.5 Q4核对】8天 → 0天。登记错误，实际为天桥起重MES一期，月度填报已记在MES一期，取消支援结算。\n原备注：外包；天桥起重WMS"
   },
   {
    "quarter": "2026Q4",
@@ -2635,11 +3335,11 @@
    "month": "2026-11",
    "person": "王敏",
    "sellerGroup": "F4.5",
-   "days": 5.0,
+   "days": 0.0,
    "unitPrice": 630.0,
-   "amount": 3150.0,
-   "costAmount": 3000.0,
-   "note": "外包；衡阳-中小数转"
+   "amount": 0.0,
+   "costAmount": 0.0,
+   "note": "【2026-12-28 F4.5 Q4核对】5天 → 0天。衡阳11月16日才移交泵小智，此前投入由F4.5自行承担，取消支援结算。\n原备注：外包；衡阳-中小数转"
   },
   {
    "quarter": "2026Q4",
@@ -2650,7 +3350,7 @@
    "days": 1.0,
    "unitPrice": 630.0,
    "amount": 630.0,
-   "costAmount": 600.0,
+   "costAmount": 630.0,
    "note": "外包；阿特拉MES(防城港)项目"
   },
   {
@@ -2662,7 +3362,7 @@
    "days": 0.5,
    "unitPrice": 1365.0,
    "amount": 682.5,
-   "costAmount": 650.0,
+   "costAmount": 682.5,
    "note": "外包；衡阳-中小数转"
   },
   {
@@ -2671,11 +3371,11 @@
    "month": "2026-11",
    "person": "潘思宇",
    "sellerGroup": "F4.5",
-   "days": 4.0,
+   "days": 0.0,
    "unitPrice": 945.0,
-   "amount": 3780.0,
-   "costAmount": 3600.0,
-   "note": "外包；衡阳-中小数转"
+   "amount": 0.0,
+   "costAmount": 0.0,
+   "note": "【2026-12-28 F4.5 Q4核对】4天 → 0天。衡阳11月16日才移交泵小智，此前投入由F4.5自行承担，取消支援结算。\n原备注：外包；衡阳-中小数转"
   },
   {
    "quarter": "2026Q4",
@@ -2686,7 +3386,7 @@
    "days": 4.9375,
    "unitPrice": 840.0,
    "amount": 4147.5,
-   "costAmount": 3950.0,
+   "costAmount": 4147.5,
    "note": "外包；2026非具体项目上投入"
   },
   {
@@ -2695,11 +3395,11 @@
    "month": "2026-11",
    "person": "李洁",
    "sellerGroup": "tfboys",
-   "days": 2.125,
+   "days": 2.0,
    "unitPrice": 840.0,
-   "amount": 1785.0,
-   "costAmount": 1700.0,
-   "note": "外包；淄博-中小数转(泵小智)、衡阳-中小数转"
+   "amount": 1680.0,
+   "costAmount": 1680.0,
+   "note": "【2026-12-28 F4.5 Q4核对】2.125天 → 2.0天。淄博1天＋衡阳移交后0.5天＋新疆移交后0.5天；移交前部分改由F4.5承担。\n原备注：外包；淄博-中小数转(泵小智)、衡阳-中小数转"
   },
   {
    "quarter": "2026Q4",
@@ -2710,8 +3410,212 @@
    "days": 0.1875,
    "unitPrice": 840.0,
    "amount": 157.5,
-   "costAmount": 150.0,
+   "costAmount": 157.5,
    "note": "外包；天桥起重MES一期"
+  },
+  {
+   "quarter": "2026Q4",
+   "group": "F4.5",
+   "month": "2026-11",
+   "person": "李伟明",
+   "sellerGroup": "F4.5",
+   "days": 1.1875,
+   "unitPrice": 525.0,
+   "amount": 623.44,
+   "costAmount": 623.44,
+   "note": "【2026-12-28 F4.5 Q4核对】外包；新疆-中小数转。11月17–18日移交后支援泵小智，按日报切分月度填报。"
+  },
+  {
+   "quarter": "2026Q4",
+   "group": "泵小智",
+   "month": "2026-10",
+   "person": "周洲",
+   "sellerGroup": "技术部公共组",
+   "days": 0.1875,
+   "unitPrice": 1155.0,
+   "amount": 216.56,
+   "costAmount": 216.56,
+   "note": "【2026-12-28 F4.5 Q4核对】外包；衡阳-中小数转0.125天、新疆-中小数转0.0625天。均在11月16日移交前，由F4.5承担。"
+  },
+  {
+   "quarter": "2026Q4",
+   "group": "泵小智",
+   "month": "2026-10",
+   "person": "李洁",
+   "sellerGroup": "tfboys",
+   "days": 1.375,
+   "unitPrice": 840.0,
+   "amount": 1155.0,
+   "costAmount": 1155.0,
+   "note": "【2026-12-28 F4.5 Q4核对】外包；衡阳-中小数转0.5天、新疆-中小数转0.875天。均在11月16日移交前，由F4.5承担。"
+  },
+  {
+   "quarter": "2026Q4",
+   "group": "泵小智",
+   "month": "2026-11",
+   "person": "周洲",
+   "sellerGroup": "技术部公共组",
+   "days": 0.125,
+   "unitPrice": 1155.0,
+   "amount": 144.38,
+   "costAmount": 144.38,
+   "note": "【2026-12-28 F4.5 Q4核对】外包；衡阳-中小数转。11月2日评审，在移交前，由F4.5承担。"
+  },
+  {
+   "quarter": "2026Q4",
+   "group": "泵小智",
+   "month": "2026-11",
+   "person": "李洁",
+   "sellerGroup": "tfboys",
+   "days": 0.875,
+   "unitPrice": 840.0,
+   "amount": 735.0,
+   "costAmount": 735.0,
+   "note": "【2026-12-28 F4.5 Q4核对】外包；衡阳-中小数转0.625天、新疆-中小数转0.25天。均在11月16日移交前，由F4.5承担。"
+  },
+  {
+   "quarter": "2026Q4",
+   "group": "F4.5",
+   "month": "2026-12",
+   "person": "唐盼辉",
+   "sellerGroup": "小虎队",
+   "days": 21.0,
+   "unitPrice": 630.0,
+   "amount": 13230.0,
+   "costAmount": 13230.0,
+   "note": "【2026-12-28 F4.5 Q4核对】【预估】外包；天桥起重MES一期。日报至12月18日11.5天＋加班0.5天，12月21–31日按全天支援9天，关账时以月度填报替换。"
+  },
+  {
+   "quarter": "2026Q4",
+   "group": "泵小智",
+   "month": "2026-12",
+   "person": "李伟明",
+   "sellerGroup": "F4.5",
+   "days": 2.25,
+   "unitPrice": 525.0,
+   "amount": 1181.25,
+   "costAmount": 1181.25,
+   "note": "【2026-12-28 Q4口径统一】3.3934天 → 2.25天。【预估】外包；衡阳-中小数转。12月跨组支援统一按已提交日报实际天数计，关账时以月度填报替换。\n原备注：【2026-12-28 F4.5 Q4核对】【预估】外包；衡阳-中小数转。移交后支援，日报2.25天按23个工作日折算，关账时以月度填报替换。"
+  },
+  {
+   "quarter": "2026Q4",
+   "group": "技术部公共组",
+   "month": "2026-12",
+   "person": "李伟明",
+   "sellerGroup": "F4.5",
+   "days": 0.0,
+   "unitPrice": 525.0,
+   "amount": 0.0,
+   "costAmount": 0.0,
+   "note": "【2026-12-28 公共组结算核对】0.377天 → 0天。公共组只为售前等具体事项买单，日常事务由本组承担。12月11日周会的预估，由F4.5承担。\n原备注：【2026-12-28 F4.5 Q4核对】【预估】外包；2026非具体项目上投入。日报0.25天按23个工作日折算，关账时以月度填报替换。"
+  },
+  {
+   "quarter": "2026Q4",
+   "group": "泵小智",
+   "month": "2026-12",
+   "person": "万顺",
+   "sellerGroup": "小虎队",
+   "days": 12.5,
+   "unitPrice": 315.0,
+   "amount": 3937.5,
+   "costAmount": 3937.5,
+   "note": "【2026-12-28 泵小智 Q4核对】【预估】外包；衡阳-中小数转。已返校，按12月1–17日日报实际12.5天计（12月8日重复日报只计一次），关账时以月度填报替换。"
+  },
+  {
+   "quarter": "2026Q4",
+   "group": "泵小智",
+   "month": "2026-12",
+   "person": "李洁",
+   "sellerGroup": "tfboys",
+   "days": 0.875,
+   "unitPrice": 840.0,
+   "amount": 735.0,
+   "costAmount": 735.0,
+   "note": "【2026-12-28 泵小智 Q4核对】【预估】外包；衡阳-中小数转0.75天、淄博-中小数转0.125天。按已提交日报计，关账时以月度填报替换。"
+  },
+  {
+   "quarter": "2026Q4",
+   "group": "泵小智",
+   "month": "2026-12",
+   "person": "肖雨欣",
+   "sellerGroup": "tfboys",
+   "days": 1.0,
+   "unitPrice": 525.0,
+   "amount": 525.0,
+   "costAmount": 525.0,
+   "note": "【2026-12-28 泵小智 Q4核对】【预估】外包；衡阳-中小数转。按12月16日日报1天计，关账时以月度填报替换。"
+  },
+  {
+   "quarter": "2026Q4",
+   "group": "泵小智",
+   "month": "2026-12",
+   "person": "周洲",
+   "sellerGroup": "技术部公共组",
+   "days": 1.0,
+   "unitPrice": 1155.0,
+   "amount": 1155.0,
+   "costAmount": 1155.0,
+   "note": "【2026-12-28 泵小智 Q4核对】【预估】外包；衡阳-中小数转。按已提交日报1天计，关账时以月度填报替换。"
+  },
+  {
+   "quarter": "2026Q4",
+   "group": "技术部公共组",
+   "month": "2026-10",
+   "person": "何双",
+   "sellerGroup": "tfboys",
+   "days": 2.125,
+   "unitPrice": 945.0,
+   "amount": 2008.13,
+   "costAmount": 2008.13,
+   "note": "【2026-12-28 tfboys Q4核对】外包；攸县香干。10月22–24日测试、验收准备和演示，按月度填报补记，由公共组承担。"
+  },
+  {
+   "quarter": "2026Q4",
+   "group": "技术部公共组",
+   "month": "2026-12",
+   "person": "何双",
+   "sellerGroup": "tfboys",
+   "days": 2.5,
+   "unitPrice": 945.0,
+   "amount": 2362.5,
+   "costAmount": 2362.5,
+   "note": "【2026-12-28 Q4口径统一】4天 → 2.5天。【预估】外包；博瑞智美2天、攸县香干0.5天。售前1.5天拆为单独记录按100%结算。关账时以月度填报替换。\n原备注：【2026-12-28 公共组结算核对】其中非具体项目1.5天为12月9日恩奈极新疆托克逊WMS研讨0.5天、12月18日立宇奇柔性组装线需求调研等1天，属售前支援。\n原备注：【2026-12-28 tfboys Q4核对】【预估】外包；博瑞智美2天、2026非具体项目上投入1.5天、攸县香干0.5天。按截至12月18日的日报计，关账时以月度填报替换。"
+  },
+  {
+   "quarter": "2026Q4",
+   "group": "技术部公共组",
+   "month": "2026-12",
+   "person": "李洁",
+   "sellerGroup": "tfboys",
+   "days": 1.3125,
+   "unitPrice": 840.0,
+   "amount": 1102.5,
+   "costAmount": 1102.5,
+   "note": "【2026-12-28 tfboys Q4核对】【预估】外包；2026非具体项目上投入。按截至12月8日的日报计，关账时以月度填报替换。"
+  },
+  {
+   "quarter": "2026Q4",
+   "group": "技术部公共组",
+   "month": "2026-12",
+   "person": "肖雨欣",
+   "sellerGroup": "tfboys",
+   "days": 1.0,
+   "unitPrice": 525.0,
+   "amount": 525.0,
+   "costAmount": 525.0,
+   "note": "【2026-12-28 tfboys Q4核对】【预估】外包；博瑞智美。按12月8日日报1天计，关账时以月度填报替换。"
+  },
+  {
+   "quarter": "2026Q4",
+   "group": "泵小智",
+   "month": "2026-12",
+   "person": "何旺",
+   "sellerGroup": "小虎队",
+   "days": 2.0,
+   "unitPrice": 945.0,
+   "amount": 1890.0,
+   "costAmount": 1890.0,
+   "note": "【2026-12-28 小虎队 Q4核对】【预估】外包；衡阳-中小数转。按小虎队管理表12月4日登记的借出2天计（原挂淄博mes）；邓利佳12月2–4日日报记录何旺负责湖南质检模块需求，已提测。关账时以月度填报替换。"
   }
  ],
  "hrPersonSummary": [
@@ -3030,7 +3934,7 @@
    "days": 18.8125,
    "unitPrice": 900.0,
    "cost": 16931.25,
-   "monthNoteCost": 67750.0,
+   "monthNoteCost": 70993.75,
    "diff": 0.0
   },
   {
@@ -3052,7 +3956,7 @@
    "days": 20.125,
    "unitPrice": 600.0,
    "cost": 12075.0,
-   "monthNoteCost": 67750.0,
+   "monthNoteCost": 70993.75,
    "diff": 0.0
   },
   {
@@ -3096,8 +4000,8 @@
    "days": 21.5,
    "unitPrice": 900.0,
    "cost": 19350.0,
-   "monthNoteCost": 67750.0,
-   "diff": 3243.75
+   "monthNoteCost": 70993.75,
+   "diff": 0.0
   },
   {
    "quarter": "2026Q4",
@@ -3162,7 +4066,7 @@
    "days": 20.375,
    "unitPrice": 500.0,
    "cost": 10187.5,
-   "monthNoteCost": 67750.0,
+   "monthNoteCost": 70993.75,
    "diff": 0.0
   },
   {
@@ -3184,7 +4088,7 @@
    "days": 20.75,
    "unitPrice": 900.0,
    "cost": 18675.0,
-   "monthNoteCost": 56193.75,
+   "monthNoteCost": 57093.75,
    "diff": 0.0
   },
   {
@@ -3206,7 +4110,7 @@
    "days": 20.75,
    "unitPrice": 600.0,
    "cost": 12450.0,
-   "monthNoteCost": 67750.0,
+   "monthNoteCost": 70993.75,
    "diff": 0.0
   },
   {
@@ -3228,7 +4132,7 @@
    "days": 19.625,
    "unitPrice": 900.0,
    "cost": 17662.5,
-   "monthNoteCost": 60375.0,
+   "monthNoteCost": 64439.19,
    "diff": 0.0
   },
   {
@@ -3250,7 +4154,7 @@
    "days": 21.0,
    "unitPrice": 600.0,
    "cost": 12600.0,
-   "monthNoteCost": 56193.75,
+   "monthNoteCost": 57093.75,
    "diff": 0.0
   },
   {
@@ -3272,7 +4176,7 @@
    "days": 21.375,
    "unitPrice": 600.0,
    "cost": 12825.0,
-   "monthNoteCost": 60375.0,
+   "monthNoteCost": 64439.19,
    "diff": 0.0
   },
   {
@@ -3294,8 +4198,8 @@
    "days": 22.3491,
    "unitPrice": 900.0,
    "cost": 20114.19,
-   "monthNoteCost": 60375.0,
-   "diff": 4064.19
+   "monthNoteCost": 64439.19,
+   "diff": 0.0
   },
   {
    "quarter": "2026Q4",
@@ -3316,7 +4220,7 @@
    "days": 23.0625,
    "unitPrice": 600.0,
    "cost": 13837.5,
-   "monthNoteCost": 60375.0,
+   "monthNoteCost": 64439.19,
    "diff": 0.0
   },
   {
@@ -3338,8 +4242,8 @@
    "days": 21.6875,
    "unitPrice": 900.0,
    "cost": 19518.75,
-   "monthNoteCost": 56193.75,
-   "diff": 900.0
+   "monthNoteCost": 57093.75,
+   "diff": 0.0
   },
   {
    "quarter": "2026Q4",
@@ -3360,22 +4264,15 @@
    "days": 21.0,
    "unitPrice": 300.0,
    "cost": 6300.0,
-   "monthNoteCost": 56193.75,
+   "monthNoteCost": 57093.75,
    "diff": 0.0
   }
  ],
  "auditIssues": [
   {
    "group": "F4.5",
-   "type": "两项收入引用同一来源",
-   "detail": "外包与跨组支援收入合计 49,725.00 元；若仅计一次，总收入为 294,876.40 元，经营利润为 157,988.63 元。下方来源按原始记录逐列示，月度台账只作对照。",
-   "action": "核对收入",
-   "severity": "warning"
-  },
-  {
-   "group": "F4.5",
    "type": "人力成本差异",
-   "detail": "11月人员明细比月度支出多 3,243.75 元",
+   "detail": "12月人员明细比月度支出多 -78,050.00 元",
    "action": "查看差异",
    "severity": "warning"
   },
@@ -3388,9 +4285,9 @@
   },
   {
    "group": "tfboys",
-   "type": "两项收入引用同一来源",
-   "detail": "外包与跨组支援收入合计 22,331.25 元；若仅计一次，总收入为 225,671.45 元，经营利润为 108,064.79 元。下方来源按原始记录逐列示，月度台账只作对照。",
-   "action": "核对收入",
+   "type": "人力成本差异",
+   "detail": "12月人员明细比月度支出多 -56,350.00 元",
+   "action": "查看差异",
    "severity": "warning"
   },
   {
@@ -3402,15 +4299,8 @@
   },
   {
    "group": "小虎队",
-   "type": "两项收入引用同一来源",
-   "detail": "外包与跨组支援收入合计 7,950.00 元；若仅计一次，总收入为 85,545.29 元，经营利润为 -22,457.56 元。下方来源按原始记录逐列示，月度台账只作对照。",
-   "action": "核对收入",
-   "severity": "warning"
-  },
-  {
-   "group": "小虎队",
    "type": "人力成本差异",
-   "detail": "11月人员明细比月度支出多 900.00 元 · 王涛",
+   "detail": "12月人员明细比月度支出多 -54,337.50 元 · 王涛",
    "action": "查看差异",
    "severity": "warning"
   },
@@ -3431,7 +4321,7 @@
   {
    "group": "泵小智",
    "type": "人力成本差异",
-   "detail": "11月人员明细比月度支出多 4,064.19 元",
+   "detail": "12月人员明细比月度支出多 -70,875.00 元",
    "action": "查看差异",
    "severity": "warning"
   },
@@ -3444,9 +4334,9 @@
   },
   {
    "group": "技术部公共组",
-   "type": "两项收入引用同一来源",
-   "detail": "外包与跨组支援收入合计 2,368.75 元；若仅计一次，总收入为 17,232.75 元，经营利润为 -81,078.02 元。下方来源按原始记录逐列示，月度台账只作对照。",
-   "action": "核对收入",
+   "type": "人力成本差异",
+   "detail": "12月人员明细比月度支出多 -32,650.00 元",
+   "action": "查看差异",
    "severity": "warning"
   },
   {
@@ -3495,8 +4385,8 @@
    "city": "上海",
    "category": "存量老项目维保(7月前已结)",
    "amount": 218222.0,
-   "investedCost": 227867.75,
-   "hrCost": 158536.82,
+   "investedCost": 228831.18,
+   "hrCost": 159500.25,
    "hrCost2026": 2894.331623,
    "nonHrCost": 69330.93,
    "techSimIncome": 87288.8,
@@ -3573,16 +4463,16 @@
    "city": "株洲",
    "category": "存量老项目维保(7月前已结)",
    "amount": 80000.0,
-   "investedCost": 149312.5,
-   "hrCost": 116526.52,
-   "hrCost2026": 51309.14079,
+   "investedCost": 157079.74,
+   "hrCost": 124293.76,
+   "hrCost2026": 51951.4265,
    "nonHrCost": 32785.98,
    "techSimIncome": 32000.0,
    "internalAmount": 80000.0,
-   "totalDays": 235.2649,
-   "techDays": 195.7649,
+   "totalDays": 207.9375,
+   "techDays": 168.4375,
    "deptDays": 12.5,
-   "techDayCost": 172294.95,
+   "techDayCost": 149931.25,
    "deptDayCost": 11250.0,
    "completeDate": "2025-12-31",
    "quarter": "",
@@ -3599,8 +4489,8 @@
    "city": "遵义",
    "category": "常规交付项目",
    "amount": 3130000.0,
-   "investedCost": 1504995.13,
-   "hrCost": 274099.65,
+   "investedCost": 1512218.08,
+   "hrCost": 281322.6,
    "hrCost2026": 183641.3895,
    "nonHrCost": 1230895.48,
    "techSimIncome": 571614.0,
@@ -3729,9 +4619,9 @@
    "city": "湘潭",
    "category": "常规交付项目",
    "amount": 350000.0,
-   "investedCost": 401853.99,
-   "hrCost": 370604.93,
-   "hrCost2026": 341321.6227,
+   "investedCost": 420508.84,
+   "hrCost": 389259.78,
+   "hrCost2026": 340230.8489,
    "nonHrCost": 31249.06,
    "techSimIncome": 140000.0,
    "internalAmount": 350000.0,
@@ -3781,9 +4671,9 @@
    "city": "淄博",
    "category": "中小数转区域总包",
    "amount": 0.0,
-   "investedCost": 344278.28,
-   "hrCost": 265338.19,
-   "hrCost2026": 265789.2438,
+   "investedCost": 365517.38,
+   "hrCost": 286577.29,
+   "hrCost2026": 265728.1957,
    "nonHrCost": 78940.09,
    "techSimIncome": 0.0,
    "internalAmount": 0.0,
@@ -3963,9 +4853,9 @@
    "city": "衡阳",
    "category": "中小数转区域总包",
    "amount": 0.0,
-   "investedCost": 520611.55,
-   "hrCost": 265532.89,
-   "hrCost2026": 347932.2306,
+   "investedCost": 619133.39,
+   "hrCost": 364054.73,
+   "hrCost2026": 346488.4669,
    "nonHrCost": 255078.66,
    "techSimIncome": 0.0,
    "internalAmount": 0.0,
@@ -4249,8 +5139,8 @@
    "city": "淄博",
    "category": "",
    "amount": 100000.0,
-   "investedCost": 44694.42,
-   "hrCost": 42549.05,
+   "investedCost": 45351.0,
+   "hrCost": 43205.63,
    "hrCost2026": 41316.04797,
    "nonHrCost": 2145.37,
    "techSimIncome": 28200.0,
@@ -4275,8 +5165,8 @@
    "city": "淄博",
    "category": "",
    "amount": 100000.0,
-   "investedCost": 7627.86,
-   "hrCost": 7564.33,
+   "investedCost": 9532.62,
+   "hrCost": 9469.09,
    "hrCost2026": 4857.142857,
    "nonHrCost": 63.53,
    "techSimIncome": 28200.0,
@@ -4353,8 +5243,8 @@
    "city": "淄博",
    "category": "",
    "amount": 100000.0,
-   "investedCost": 153694.57,
-   "hrCost": 151161.18,
+   "investedCost": 153789.81,
+   "hrCost": 151256.42,
    "hrCost2026": 89600.01141,
    "nonHrCost": 2533.39,
    "techSimIncome": 28200.0,
@@ -4405,8 +5295,8 @@
    "city": "新疆",
    "category": "中小数转区域总包",
    "amount": 0.0,
-   "investedCost": 389653.49,
-   "hrCost": 185689.91,
+   "investedCost": 397573.9,
+   "hrCost": 193610.32,
    "hrCost2026": 149472.3125,
    "nonHrCost": 203963.58,
    "techSimIncome": 0.0,
@@ -4431,8 +5321,8 @@
    "city": "株洲",
    "category": "中小数转区域总包",
    "amount": 0.0,
-   "investedCost": 310764.58,
-   "hrCost": 255733.09,
+   "investedCost": 311999.63,
+   "hrCost": 256968.14,
    "hrCost2026": 102141.285,
    "nonHrCost": 55031.49,
    "techSimIncome": 0.0,
@@ -4587,16 +5477,16 @@
    "city": "",
    "category": "部门日常间接锚点",
    "amount": 0.0,
-   "investedCost": 0.0,
-   "hrCost": 0.0,
-   "hrCost2026": 559107.8234,
+   "investedCost": 49145.56,
+   "hrCost": 49145.56,
+   "hrCost2026": 566334.9187,
    "nonHrCost": 0.0,
    "techSimIncome": 0.0,
    "internalAmount": 0.0,
-   "totalDays": 626.9133,
-   "techDays": 381.3508,
+   "totalDays": 625.9133,
+   "techDays": 380.3508,
    "deptDays": 245.5625,
-   "techDayCost": 362223.64,
+   "techDayCost": 361123.64,
    "deptDayCost": 227950.0,
    "completeDate": "",
    "quarter": "",
@@ -4769,9 +5659,9 @@
    "city": "衡阳",
    "category": "常规交付项目",
    "amount": 250000.0,
-   "investedCost": 69764.12,
-   "hrCost": 65250.77,
-   "hrCost2026": 78014.33572,
+   "investedCost": 80184.79,
+   "hrCost": 75671.44,
+   "hrCost2026": 78174.90715,
    "nonHrCost": 4513.35,
    "techSimIncome": 83165.308,
    "internalAmount": 207913.27,
@@ -4795,8 +5685,8 @@
    "city": "",
    "category": "常规交付项目",
    "amount": 255000.0,
-   "investedCost": 282533.38,
-   "hrCost": 244990.34,
+   "investedCost": 295471.48,
+   "hrCost": 257928.44,
    "hrCost2026": 257928.4481,
    "nonHrCost": 37543.04,
    "techSimIncome": 86680.0,
@@ -4847,8 +5737,8 @@
    "city": "",
    "category": "公共池限额包干孵化",
    "amount": 30000.0,
-   "investedCost": 34321.04,
-   "hrCost": 34321.04,
+   "investedCost": 37920.52,
+   "hrCost": 37920.52,
    "hrCost2026": 37920.50755,
    "nonHrCost": 0.0,
    "techSimIncome": 30000.0,
@@ -4873,9 +5763,9 @@
    "city": "",
    "category": "常规交付项目",
    "amount": 50000.0,
-   "investedCost": 2150.66,
-   "hrCost": 2150.66,
-   "hrCost2026": 3749.295449,
+   "investedCost": 3589.43,
+   "hrCost": 3589.43,
+   "hrCost2026": 3589.43164,
    "nonHrCost": 0.0,
    "techSimIncome": 18800.0,
    "internalAmount": 47000.0,
@@ -4925,8 +5815,8 @@
    "city": "株洲",
    "category": "常规交付项目",
    "amount": 50000.0,
-   "investedCost": 44447.31,
-   "hrCost": 43754.62,
+   "investedCost": 45064.83,
+   "hrCost": 44372.14,
    "hrCost2026": 38578.72907,
    "nonHrCost": 692.69,
    "techSimIncome": 17260.0,
@@ -5029,9 +5919,9 @@
    "city": "",
    "category": "常规交付项目",
    "amount": 494250.0,
-   "investedCost": 40987.01,
-   "hrCost": 37124.95,
-   "hrCost2026": 70907.49152,
+   "investedCost": 74664.72,
+   "hrCost": 70802.66,
+   "hrCost2026": 70802.65818,
    "nonHrCost": 3862.06,
    "techSimIncome": 177838.0,
    "internalAmount": 444595.0,
@@ -5055,8 +5945,8 @@
    "city": "",
    "category": "历史/非技术部剔除",
    "amount": 0.0,
-   "investedCost": 60122.8,
-   "hrCost": 48653.14,
+   "investedCost": 79093.39,
+   "hrCost": 67623.73,
    "hrCost2026": 67623.72346,
    "nonHrCost": 11469.66,
    "techSimIncome": 0.0,
@@ -5081,16 +5971,16 @@
    "city": "",
    "category": "常规交付项目",
    "amount": 753140.0,
-   "investedCost": 161190.34,
-   "hrCost": 77249.18,
+   "investedCost": 186059.86,
+   "hrCost": 102118.7,
    "hrCost2026": 102118.7002,
    "nonHrCost": 83941.16,
    "techSimIncome": 217890.68,
    "internalAmount": 544726.7,
-   "totalDays": 197.7776,
-   "techDays": 116.2776,
+   "totalDays": 225.105,
+   "techDays": 143.605,
    "deptDays": 81.5,
-   "techDayCost": 85103.03,
+   "techDayCost": 107466.73,
    "deptDayCost": 74850.0,
    "completeDate": "",
    "quarter": "",
@@ -5263,9 +6153,9 @@
    "city": "广西防城港",
    "category": "常规交付项目",
    "amount": 581868.0,
-   "investedCost": 19207.33,
-   "hrCost": 19185.33,
-   "hrCost2026": 46585.55907,
+   "investedCost": 46173.58,
+   "hrCost": 46151.58,
+   "hrCost2026": 46151.57994,
    "nonHrCost": 22.0,
    "techSimIncome": 171970.972,
    "internalAmount": 429927.43,
@@ -5289,8 +6179,8 @@
    "city": "",
    "category": "",
    "amount": 0.0,
-   "investedCost": 3192.7,
-   "hrCost": 3192.7,
+   "investedCost": 5374.6,
+   "hrCost": 5374.6,
    "hrCost2026": 5374.600476,
    "nonHrCost": 0.0,
    "techSimIncome": 0.0,
@@ -5341,9 +6231,9 @@
    "city": "",
    "category": "",
    "amount": 100000.0,
-   "investedCost": 0.0,
-   "hrCost": 0.0,
-   "hrCost2026": 1587.252024,
+   "investedCost": 1190.44,
+   "hrCost": 1190.44,
+   "hrCost2026": 1190.439018,
    "nonHrCost": 0.0,
    "techSimIncome": 28200.0,
    "internalAmount": 94000.0,
@@ -5393,8 +6283,8 @@
    "city": "",
    "category": "",
    "amount": 0.0,
-   "investedCost": 2128.46,
-   "hrCost": 2128.46,
+   "investedCost": 3912.46,
+   "hrCost": 3912.46,
    "hrCost2026": 3912.46381,
    "nonHrCost": 0.0,
    "techSimIncome": 0.0,
@@ -5411,20 +6301,20 @@
   {
    "recordId": "reczz28bOQWRvHJ9",
    "name": "醴陵东方电瓷WMS/WCS",
-   "group": "",
+   "group": "tfboys",
    "owner": "何双",
    "year": "2026",
    "type": "自研项目",
    "status": "开发中",
    "city": "",
-   "category": "",
-   "amount": 0.0,
-   "investedCost": 0.0,
-   "hrCost": 0.0,
+   "category": "常规交付项目",
+   "amount": 90000.0,
+   "investedCost": 6216.95,
+   "hrCost": 6216.95,
    "hrCost2026": 6216.952381,
    "nonHrCost": 0.0,
-   "techSimIncome": 0.0,
-   "internalAmount": 0.0,
+   "techSimIncome": 29325.2,
+   "internalAmount": 73313.0,
    "totalDays": 9.5,
    "techDays": 9.0,
    "deptDays": 0.5,
@@ -5679,8 +6569,8 @@
    "city": "衡阳",
    "category": "",
    "amount": 0.0,
-   "investedCost": 0.0,
-   "hrCost": 0.0,
+   "investedCost": 2350.86,
+   "hrCost": 2350.86,
    "hrCost2026": 2350.857143,
    "nonHrCost": 0.0,
    "techSimIncome": 0.0,
@@ -7629,8 +8519,8 @@
    "city": "衡阳",
    "category": "",
    "amount": 0.0,
-   "investedCost": 0.0,
-   "hrCost": 0.0,
+   "investedCost": 2137.14,
+   "hrCost": 2137.14,
    "hrCost2026": 2137.142857,
    "nonHrCost": 0.0,
    "techSimIncome": 0.0,
@@ -8193,20 +9083,20 @@
   {
    "recordId": "reczz28eXRdWDNaw",
    "name": "翊德博",
-   "group": "",
+   "group": "泵小智",
    "owner": "",
    "year": "2026",
    "type": "中小数转",
    "status": "开发中",
    "city": "衡阳",
    "category": "",
-   "amount": 0.0,
+   "amount": 100000.0,
    "investedCost": 0.0,
    "hrCost": 0.0,
    "hrCost2026": 0.0,
    "nonHrCost": 0.0,
-   "techSimIncome": 0.0,
-   "internalAmount": 0.0,
+   "techSimIncome": 28200.0,
+   "internalAmount": 94000.0,
    "totalDays": 0.0,
    "techDays": 0.0,
    "deptDays": 0.0,
@@ -8479,24 +9369,24 @@
   {
    "recordId": "reczz28fmjz3u5xQ",
    "name": "芒奇-云智绿电平台(YZ-2026-196)",
-   "group": "",
+   "group": "技术部公共组",
    "owner": "",
    "year": "2026",
    "type": "自研项目",
    "status": "开发中",
    "city": "",
-   "category": "",
+   "category": "公共池统筹项目",
    "amount": 0.0,
-   "investedCost": 0.0,
-   "hrCost": 0.0,
+   "investedCost": 5289.93,
+   "hrCost": 5289.93,
    "hrCost2026": 5289.930476,
    "nonHrCost": 0.0,
    "techSimIncome": 0.0,
    "internalAmount": 0.0,
-   "totalDays": 6.875,
-   "techDays": 0.875,
+   "totalDays": 7.875,
+   "techDays": 1.875,
    "deptDays": 6.0,
-   "techDayCost": 962.5,
+   "techDayCost": 2062.5,
    "deptDayCost": 5400.0,
    "completeDate": "",
    "quarter": "",
@@ -8539,8 +9429,8 @@
    "city": "",
    "category": "",
    "amount": 0.0,
-   "investedCost": 0.0,
-   "hrCost": 0.0,
+   "investedCost": 6499.06,
+   "hrCost": 6499.06,
    "hrCost2026": 6499.05619,
    "nonHrCost": 0.0,
    "techSimIncome": 0.0,
@@ -8561,6 +9451,58 @@
    "owner": "",
    "year": "2026",
    "type": "中小数转",
+   "status": "",
+   "city": "",
+   "category": "",
+   "amount": 0.0,
+   "investedCost": 0.0,
+   "hrCost": 0.0,
+   "hrCost2026": 0.0,
+   "nonHrCost": 0.0,
+   "techSimIncome": 0.0,
+   "internalAmount": 0.0,
+   "totalDays": 0.0,
+   "techDays": 0.0,
+   "deptDays": 0.0,
+   "techDayCost": 0.0,
+   "deptDayCost": 0.0,
+   "completeDate": "",
+   "quarter": "",
+   "coverGroup": ""
+  },
+  {
+   "recordId": "reczz28qNxXJ415G",
+   "name": "",
+   "group": "",
+   "owner": "",
+   "year": "2024",
+   "type": "中小数转",
+   "status": "",
+   "city": "",
+   "category": "",
+   "amount": 0.0,
+   "investedCost": 0.0,
+   "hrCost": 0.0,
+   "hrCost2026": 0.0,
+   "nonHrCost": 0.0,
+   "techSimIncome": 0.0,
+   "internalAmount": 0.0,
+   "totalDays": 0.0,
+   "techDays": 0.0,
+   "deptDays": 0.0,
+   "techDayCost": 0.0,
+   "deptDayCost": 0.0,
+   "completeDate": "",
+   "quarter": "",
+   "coverGroup": ""
+  },
+  {
+   "recordId": "reczz28qsnxY4hkY",
+   "name": "工业大学试验设备项目2026",
+   "group": "",
+   "owner": "",
+   "year": "2026",
+   "type": "自研项目",
    "status": "",
    "city": "",
    "category": "",
@@ -8682,22 +9624,18 @@
      "id": "recuTwFRYK5RHp"
     }
    ],
-   "本阶段比例": 0.3,
-   "计入金额": 42000,
+   "本阶段比例": 0.123419,
+   "计入金额": 17278.59,
    "计收方式": [
     "分阶段"
    ],
    "计收阶段": [
-    "项目试运行"
+    "项目结项"
    ],
-   "说明": "在建补记：里程碑已到上线试运行，按定制规则试运行30%",
-   "达成日期": "2026-11-30T00:00:00.000+08:00",
-   "适用规则": [
-    {
-     "id": "reczz28ldkcW2JY1"
-    }
-   ],
-   "阶段记录": "德意电气-湘潭-项目试运行"
+   "说明": "【2026-12-28 F4.5 Q4核对】【预估】12月28日周会反馈本周推进客户验收，尚未取得验收确认。原记11月试运行档，但正式试运行在2026年5–6月，改按验收口径。按送审稿第十五条，以7月建账以来投入占比切分：140000×90%×(59068÷430739.25)。7月前成本371671.25，Q3 27529.75，10–11月26731.25，12月估4807。验收通过后按实际投入复核。\n原备注：在建补记：里程碑已到上线试运行，按定制规则试运行30%",
+   "达成日期": "2026-12-31T00:00:00.000+08:00",
+   "适用规则": [],
+   "阶段记录": "德意电气-湘潭-项目结项（预估）"
   },
   {
    "record_id": "reczz28lejPLfsDi",
@@ -8744,22 +9682,18 @@
      "id": "recvhu6y4VNslt"
     }
    ],
-   "本阶段比例": 0.3,
-   "计入金额": 26004,
+   "本阶段比例": 0.3674,
+   "计入金额": 31846.26,
    "计收方式": [
     "分阶段"
    ],
    "计收阶段": [
-    "项目试运行"
+    "项目结项"
    ],
-   "说明": "在建补记：里程碑75%-上线试运行，按定制规则试运行30%",
-   "达成日期": "2026-11-30T00:00:00.000+08:00",
-   "适用规则": [
-    {
-     "id": "reczz28ldkcW2JY1"
-    }
-   ],
-   "阶段记录": "威恳MES-项目试运行"
+   "说明": "【2026-12-28 小虎队 Q4核对】第50周周报确认验收单已全部签字，日期暂取12月11日。合同验收累计90%，其余10%为维保期满款。原记11月试运行档，但试运行在8月，改按验收口径。按送审稿第十五条以7月建账以来技术部标准成本占比切分：86680×90%×(137844.16÷337669.16)=31846.26。7月前199825，Q3 103444.16，10–11月29300，12月估5100（何旺4天、唐盼辉去重后2.5天）；Q3未计过收入。12月月度填报提交后按实际投入复核。\n原备注：在建补记：里程碑75%-上线试运行，按定制规则试运行30%",
+   "达成日期": "2026-12-11T00:00:00.000+08:00",
+   "适用规则": [],
+   "阶段记录": "威恳MES-项目结项"
   },
   {
    "record_id": "reczz28lejPLf2nx",
@@ -8775,22 +9709,18 @@
      "id": "recv35lLROVsrR"
     }
    ],
-   "本阶段比例": 0.5,
-   "计入金额": 14100,
+   "本阶段比例": 1,
+   "计入金额": 28200,
    "计收方式": [
-    "分阶段"
+    "结项一次"
    ],
    "计收阶段": [
-    "预验收通过"
+    "结项一次计入"
    ],
-   "说明": "在建补记：内部预验收通过，按中小数转规则50%",
-   "达成日期": "2026-11-30T00:00:00.000+08:00",
-   "适用规则": [
-    {
-     "id": "reczz28ldkcW5BqQ"
-    }
-   ],
-   "阶段记录": "淄泵泵业-预验收通过"
+   "说明": "【2026-12-28 泵小智 Q4核对】第52周周报确认淄泵已验收，按全额28200元计入12月，替换原11月预验收50%（14100元）。日期暂取12月25日管理群反馈日，实施表待补验收日期。\n原备注：在建补记：内部预验收通过，按中小数转规则50%",
+   "达成日期": "2026-12-25T00:00:00.000+08:00",
+   "适用规则": [],
+   "阶段记录": "淄泵泵业-结项一次计入"
   },
   {
    "record_id": "reczz28lelymCQLT",
@@ -8837,21 +9767,17 @@
      "id": "reczz28SF5ZOpjLX"
     }
    ],
-   "本阶段比例": 0.3,
-   "计入金额": 51591.29,
+   "本阶段比例": 0.15,
+   "计入金额": 25795.65,
    "计收方式": [
     "分阶段"
    ],
    "计收阶段": [
     "合同签订立项"
    ],
-   "说明": "在建补记：核心提测通过、未到试运行，按定制规则立项30%",
-   "达成日期": "2026-11-30T00:00:00.000+08:00",
-   "适用规则": [
-    {
-     "id": "reczz28ldkcW2gfp"
-    }
-   ],
+   "说明": "【2026-12-28 Q4口径统一】合同优先，按签章合同第1.4条签订档15%计收：171970.972×15%=25795.65。10月26日首款87280.2元到账，与15%一致，计入10月。后续部署上线55%、验收25%、质保期满5%。\n原备注：【2026-12-28 小虎队 Q4核对】金额不变。合同首款为15%，本次核对确认按通用立项档30%计入：171970.972×30%=51591.29。软件功能已基本完成，回款受客户AGV和设备未到影响，部署上线档暂不计。\n原备注：在建补记：核心提测通过、未到试运行，按定制规则立项30%",
+   "达成日期": "2026-10-26T00:00:00.000+08:00",
+   "适用规则": [],
    "阶段记录": "阿特拉MES(防城港)-合同签订立项"
   },
   {
@@ -8876,14 +9802,188 @@
    "计收阶段": [
     "项目试运行"
    ],
-   "说明": "试运行30%；记2026-12（Q4）",
-   "达成日期": "2026-12-31T00:00:00.000+08:00",
+   "说明": "【2026-12-28 tfboys Q4核对】实施计划记录企业试运行11月16日实际开始，第51周周报5家租户当周新建27单，按试运行档30%计入11月：217890.68×30%=65367.2。立项档30%已记Q3。企业验收尚未提报，验收档不计。\n原备注：试运行30%；记2026-12（Q4）",
+   "达成日期": "2026-11-16T00:00:00.000+08:00",
    "适用规则": [
     {
      "id": "reczz28ldkcW2JY1"
     }
    ],
    "阶段记录": "时代新材供应链平台-项目试运行"
+  },
+  {
+   "record_id": "reczz28qvg9FJiGF",
+   "基数金额": 28200,
+   "已入账": true,
+   "开发组": [
+    {
+     "id": "recvuToYOQlPnF"
+    }
+   ],
+   "所属项目": [
+    {
+     "id": "recv35lLROYWED"
+    }
+   ],
+   "本阶段比例": 0.5,
+   "计入金额": 14100,
+   "计收方式": [
+    "分阶段"
+   ],
+   "计收阶段": [
+    "预验收通过"
+   ],
+   "说明": "【2026-12-28 泵小智 Q4核对】柳杭减速机需求已于12月8日全部提测，第50周周报确认需求开发完毕。客户暂未提政府验收，本次核对确认按内部预验收通过先计50%：28200×50%=14100。日期取本次确认日12月28日，剩余50%待政府验收后计入。",
+   "达成日期": "2026-12-28T00:00:00.000+08:00",
+   "适用规则": [
+    {
+     "id": "reczz28ldkcW5BqQ"
+    }
+   ],
+   "阶段记录": "柳杭减速机-预验收通过"
+  },
+  {
+   "record_id": "reczz28qwID4ypWo",
+   "基数金额": 29325.2,
+   "已入账": true,
+   "开发组": [
+    {
+     "id": "recvuToYOQslzo"
+    }
+   ],
+   "所属项目": [
+    {
+     "id": "reczz28bOQWRvHJ9"
+    }
+   ],
+   "本阶段比例": 0.3,
+   "计入金额": 8797.56,
+   "计收方式": [
+    "分阶段"
+   ],
+   "计收阶段": [
+    "合同签订立项"
+   ],
+   "说明": "【2026-12-28 tfboys Q4核对】11月18日立项，计30%：29325.2×30%=8797.56。研发基数29325.2=(合同额90000−税费11700−差旅2500−硬件2487)×40%，取自立项成本效益分析表。",
+   "达成日期": "2026-11-18T00:00:00.000+08:00",
+   "适用规则": [
+    {
+     "id": "reczz28ldkcW2gfp"
+    }
+   ],
+   "阶段记录": "醴陵东方电瓷WMS/WCS-合同签订立项"
+  },
+  {
+   "record_id": "reczz28qwID4vYpP",
+   "基数金额": 29325.2,
+   "已入账": true,
+   "开发组": [
+    {
+     "id": "recvuToYOQslzo"
+    }
+   ],
+   "所属项目": [
+    {
+     "id": "reczz28bOQWRvHJ9"
+    }
+   ],
+   "本阶段比例": 0.3,
+   "计入金额": 8797.56,
+   "计收方式": [
+    "分阶段"
+   ],
+   "计收阶段": [
+    "项目试运行"
+   ],
+   "说明": "【2026-12-28 tfboys Q4核对】第52周周报记录12月25日开始试运行，计30%：29325.2×30%=8797.56。研发基数29325.2=(合同额90000−税费11700−差旅2500−硬件2487)×40%，取自立项成本效益分析表。",
+   "达成日期": "2026-12-25T00:00:00.000+08:00",
+   "适用规则": [
+    {
+     "id": "reczz28ldkcW2JY1"
+    }
+   ],
+   "阶段记录": "醴陵东方电瓷WMS/WCS-项目试运行"
+  },
+  {
+   "record_id": "reczz28qwID4yTc0",
+   "基数金额": 29325.2,
+   "已入账": true,
+   "开发组": [
+    {
+     "id": "recvuToYOQslzo"
+    }
+   ],
+   "所属项目": [
+    {
+     "id": "reczz28bOQWRvHJ9"
+    }
+   ],
+   "本阶段比例": 0.4,
+   "计入金额": 11730.08,
+   "计收方式": [
+    "分阶段"
+   ],
+   "计收阶段": [
+    "项目结项"
+   ],
+   "说明": "【2026-12-28 Q4口径统一】【预估】12月28日确认本周验收，尚未取得验收单。签约时一次付清、没有运维款，验收累计按100%。验收档计40%：29325.2×40%=11730.08。研发基数29325.2=(合同额90000−税费11700−差旅2500−硬件2487)×40%，取自立项成本效益分析表。\n原备注：【2026-12-28 tfboys Q4核对】【预估】12月28日确认本周验收，尚未取得验收单。验收档计30%：29325.2×30%=8797.56，累计90%，其余10%留待运维期满。研发基数29325.2=(合同额90000−税费11700−差旅2500−硬件2487)×40%，取自立项成本效益分析表。",
+   "达成日期": "2026-12-31T00:00:00.000+08:00",
+   "适用规则": [],
+   "阶段记录": "醴陵东方电瓷WMS/WCS-项目结项（预估）"
+  },
+  {
+   "record_id": "reczz28qwlEczWqy",
+   "基数金额": 83165.308,
+   "已入账": true,
+   "开发组": [
+    {
+     "id": "recvuToYOQsdZq"
+    }
+   ],
+   "所属项目": [
+    {
+     "id": "recvgOSxLCTy1X"
+    }
+   ],
+   "本阶段比例": 0.284651,
+   "计入金额": 23673.11,
+   "计收方式": [
+    "分阶段"
+   ],
+   "计收阶段": [
+    "合同签订立项"
+   ],
+   "说明": "【2026-12-28 小虎队 Q4核对】富生科技9月立项，10月上线，11月起试运行，小虎队管理表里程碑为上线试运行，客户验收尚未完成。Q3未计过收入，本次确认累计计到试运行60%：83165.308×60%×(100145.86÷105545.86)=47346.21，按送审稿第十五条以7月建账以来技术部标准成本占比切分。7月前5400，Q3 76814.61，10–11月21981.25，12月估1350。拆为立项、试运行各30%，日期取本次确认日12月28日。回款表102万元为效益分析表计划数，不作为计收依据。",
+   "达成日期": "2026-12-28T00:00:00.000+08:00",
+   "适用规则": [],
+   "阶段记录": "富生科技-合同签订立项"
+  },
+  {
+   "record_id": "reczz28qwlEcy3Ld",
+   "基数金额": 83165.308,
+   "已入账": true,
+   "开发组": [
+    {
+     "id": "recvuToYOQsdZq"
+    }
+   ],
+   "所属项目": [
+    {
+     "id": "recvgOSxLCTy1X"
+    }
+   ],
+   "本阶段比例": 0.284651,
+   "计入金额": 23673.1,
+   "计收方式": [
+    "分阶段"
+   ],
+   "计收阶段": [
+    "项目试运行"
+   ],
+   "说明": "【2026-12-28 小虎队 Q4核对】富生科技9月立项，10月上线，11月起试运行，小虎队管理表里程碑为上线试运行，客户验收尚未完成。Q3未计过收入，本次确认累计计到试运行60%：83165.308×60%×(100145.86÷105545.86)=47346.21，按送审稿第十五条以7月建账以来技术部标准成本占比切分。7月前5400，Q3 76814.61，10–11月21981.25，12月估1350。拆为立项、试运行各30%，日期取本次确认日12月28日。回款表102万元为效益分析表计划数，不作为计收依据。",
+   "达成日期": "2026-12-28T00:00:00.000+08:00",
+   "适用规则": [],
+   "阶段记录": "富生科技-项目试运行"
   }
  ]
 }

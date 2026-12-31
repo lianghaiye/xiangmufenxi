@@ -102,13 +102,13 @@ const personRows = computed(() => {
 })
 
 const summaryRows = computed(() => [
-  { name: '一、专项收入（毛额，修正优先）', amount: incTotals.value.gross, note: '红框 4 项，有修正记修正、无修正记原记（已剔除华尊环保 28,200.00）', cls: 'num-pos' },
+  { name: '一、专项收入（毛额，修正优先）', amount: incTotals.value.gross, note: `红框 ${d.incomes.length} 项，有修正记修正、无修正记原记（已剔除华尊环保 28,200；长一 10,000 暂按人工修正口径保留）`, cls: 'num-pos' },
   { name: `减：外组系统产品分成（${incTotals.value.extCount} 项 × ${scenario.shareRate}%）`, amount: -incTotals.value.share,
-    note: incTotals.value.extCount ? '仅「外组系统（需分成）」项目计入；自有系统不分成' : '当前 4 项均为自有系统，暂无分成支出', cls: 'num-neg' },
+    note: incTotals.value.extCount ? '仅「外组系统（需分成）」项目计入；自有系统不分成' : `当前 ${d.incomes.length} 项均为自有系统，暂无分成支出`, cls: 'num-neg' },
   ...(incTotals.value.warranty > 0 ? [{ name: `减：质保金预留（${scenario.warrantyRate}%）`, amount: -incTotals.value.warranty, note: '制度第十二条，待审定生效', cls: 'num-neg' }] : []),
   { name: '二、专项净收入', amount: incTotals.value.net, note: `毛额 − 分成 − 质保金 = ${amt4(incTotals.value.net)}`, cls: 'num-pos' },
-  { name: '减：本组人力支出', amount: -s.hrCost, note: '10–11 月月表口径；12 月无记录', cls: 'num-neg' },
-  { name: '减：本组 AI 支出', amount: -s.aiCost, note: '10/11 月实付 + 12 月预提 1,341.92', cls: 'num-neg' },
+  { name: '减：本组人力支出', amount: -s.hrCost, note: '10–12 月月表口径（12 月为预估，待月度填报替换）', cls: 'num-neg' },
+  { name: '减：本组 AI 支出', amount: -s.aiCost, note: `10/11 月实付 + 12 月预提 ${money(d.aiItems.find(x => x.month === '12')?.amount || 0)}`, cls: 'num-neg' },
   { name: `减：跨组支援支出（按计入人天，${d.purchases.length} 笔）`, amount: -purchaseCost.value,
     note: adjustedCount.value
       ? `原 ${amt4(origPurchaseCost.value)} − 剔除 ${amt4(removedAmount.value)}（${adjustedCount.value} 笔 / ${removedDays.value} 人天）＝ 计入 ${amt4(purchaseCost.value)}`
@@ -176,7 +176,7 @@ function exportCsv() {
     <div class="page-head">
       <div>
         <div class="page-title">专项账本 · 泵小智 2026 Q4 <span v-if="notes.length" class="tag-soft tag-blue">{{ notes.length }} 条备注</span></div>
-        <div class="page-sub">仅计红框项目收入（修正优先，可按三套系统切换分成口径）＋ 本组人力与 AI ＋ 支出明细全部 17 笔跨组支援支出（可调整计入人天）</div>
+        <div class="page-sub">仅计红框项目收入（修正优先，可按三套系统切换分成口径）＋ 本组人力与 AI ＋ 支出明细全部 {{ d.purchases.length }} 笔跨组支援支出（可调整计入人天）｜数据同步 2026-12-31</div>
       </div>
       <div style="display:flex;gap:8px">
         <el-button type="primary" plain size="small" @click="state.activePage = 'breakeven'">→ 保本测算</el-button>
@@ -188,10 +188,11 @@ function exportCsv() {
       <KpiCard label="专项净收入（按系统口径）" :value="incTotals.net"
         :foot="`毛额 ${money(incTotals.gross)} − 分成 ${money(incTotals.share)} − 质保金 ${money(incTotals.warranty)}`"
         icon="▣" color="#10b981" bg="#e6f9f2" />
-      <KpiCard label="本组人力 + AI" :value="s.hrCost + s.aiCost" foot="人力 115,200 ＋ AI 2,416.26"
+      <KpiCard label="本组人力 + AI" :value="s.hrCost + s.aiCost"
+        :foot="`人力 ${money(s.hrCost)} ＋ AI ${money(s.aiCost)}`"
         icon="◉" color="#2563eb" bg="#eaf2ff" />
       <KpiCard label="跨组支援支出（计入）" :value="purchaseCost"
-        :foot="adjustedCount ? `17 笔 · 已调 ${adjustedCount} 笔 / 剔除 ${amt4(removedAmount)}` : '17 笔 · 与支出明细一致'"
+        :foot="adjustedCount ? `${d.purchases.length} 笔 · 已调 ${adjustedCount} 笔 / 剔除 ${amt4(removedAmount)}` : `${d.purchases.length} 笔 · 与支出明细一致`"
         icon="⇄" color="#8b5cf6" bg="#f2ecff" />
       <KpiCard label="专项账本结余（按系统口径）" :value="balance"
         :foot="(balance >= 0 ? '盈利' : '亏损') + ' · 精确值 ' + amt4(balance)"
@@ -218,10 +219,10 @@ function exportCsv() {
     <div class="notice info">
       <div>
         <span class="notice-icon">ⓘ</span>
-        口径：收入仅取红框 4 项（已剔除华尊环保 28,200.00），<b>计入金额＝有修正金额记修正金额，无修正记原记收入</b>（淄泵 28,200、长一 10,000，不叠加原记）；不含顶立农业/汇新/锦程隆达/乐鹏伟 4 项及对应五五分成。
-        支出为本组季度人力＋AI＋<b>「支出明细」全部 17 笔跨组支援支出</b>（精确合计 49,999.6875 元，支出明细页按两位小数显示 49,999.70 元）；不含其它支出 42,300.00（五五分成，含华尊环保 14,100.00）。
+        口径：收入仅取红框 {{ d.incomes.length }} 项（已剔除华尊环保 28,200.00），<b>计入金额＝有修正金额记修正金额，无修正记原记收入</b>（淄泵按 12/25 全额计收 28,200；长一 10,000 在 12/28 表内核对已置 0，现按您原人工修正口径保留，可随时剔除）。
+        支出为本组 Q4 人力（10–11 月实报＋12 月预估 {{ money(s.hrCost - s.hrDetailCost) }}）＋AI＋<b>「支出明细」全部 {{ d.purchases.length }} 笔跨组支援支出</b>（精确合计 {{ amt4(origPurchaseCost) }} 元）；衡阳 11/16 移交前的外援成本已按表内核对划回 F4.5。
         <b>计入人天调整：</b>在第五块「跨组支援支出明细」中可直接调整「计入人天」，系统按「计入人天 × 购买单价」自动重算计入金额、支出合计与结余，调整结果保存在本浏览器，可随时恢复。
-        <b>系统来源口径：</b>默认 4 项均按「自有系统 A」计（与原账本一致）；若某项使用外组系统，在收入明细中切换为「外组系统」即自动扣减产品分成，结余同步重算。
+        <b>系统来源口径：</b>默认 {{ d.incomes.length }} 项均按「自有系统 A」计；若某项使用外组系统，在收入明细中切换为「外组系统」即自动扣减产品分成，结余同步重算。
       </div>
     </div>
 
@@ -280,7 +281,7 @@ function exportCsv() {
           <el-table-column label="小计" align="right"><template #default="{ row }"><span class="num-neg">{{ money(row.total) }}</span></template></el-table-column>
         </el-table>
         <div style="margin-top:10px;font-size:11.5px;color:#64748b">
-          12 月人力无记录，AI 为预报预提 {{ money(d.aiItems.find(x => x.month === '12')?.amount || 0) }} 元待核。
+          12 月人力为预估 {{ money((d.hrMonthly.find(x => x.month === '12') || {}).amount || 0) }} 元（按月填报尚未提交，关账时替换）；AI 12 月预提 {{ money(d.aiItems.find(x => x.month === '12')?.amount || 0) }} 元。
         </div>
       </div>
       <div class="card">
@@ -297,7 +298,7 @@ function exportCsv() {
           <el-table-column label="合计" align="right"><template #default="{ row }"><span class="num">{{ money(row.total) }}</span></template></el-table-column>
         </el-table>
         <div style="margin-top:10px;font-size:11.5px;color:#ea580c">
-          ⚠ 11 月人员明细比月表多 {{ money(s.hrDiff) }} 元；若按明细口径，结余为 {{ money(balanceHrDetail) }} 元。
+          ⚠ 人员明细仅含 10–11 月（{{ money(s.hrDetailCost) }}），12 月预估 {{ money(s.hrDiff) }} 元无人员明细；若剔除 12 月预估人力，结余为 {{ money(balanceHrDetail) }} 元。
         </div>
       </div>
     </div>
@@ -378,7 +379,7 @@ function exportCsv() {
         </template>
       </el-table>
       <div style="margin-top:10px;font-size:11.5px;color:#64748b">
-        购买金额 = 底数收入 × 105%；此处 17 笔与「支出明细」页「跨组支援采购」逐笔一致，精确合计 {{ amt4(origPurchaseCost) }} 元（支出明细页按两位小数汇总为 49,999.70 元，差额 0.0125 为四舍五入）。
+        购买金额 = 底数收入 × 105%；此处 {{ d.purchases.length }} 笔与「支出明细」页「跨组支援采购」逐笔一致，精确合计 {{ amt4(origPurchaseCost) }} 元（支出明细页按两位小数汇总为 {{ money(origPurchaseCost) }} 元）。
       </div>
     </div>
 

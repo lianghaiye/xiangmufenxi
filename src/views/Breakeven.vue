@@ -143,7 +143,7 @@ function exportCsv() {
       <div class="param-grid">
         <label>本组人工月成本
           <el-input-number v-model="scenario.hrMonthly" :min="0" :step="1000" size="small" />
-          <span class="param-hint">实报均值 59,632 / 满编 65,250</span>
+          <span class="param-hint">Q4 月均 63,380（含12月预估）/ 满编 65,250</span>
         </label>
         <label>AI 月成本
           <el-input-number v-model="scenario.aiMonthly" :min="0" :step="100" size="small" />
@@ -288,7 +288,7 @@ function exportCsv() {
       <div>
         <span class="notice-icon">ⓘ</span>
         口径说明：项目按标准中小数转 10 万元/家、模拟收益 28,200（30%）计；自有系统不分成，外组系统按
-        <b>{{ scenario.shareRate }}%</b> 付对方。固定成本按本组在编全量人力＋AI 计（默认 10–11 月实报均值 59,632.10 ＋ 12 月 AI 1,341.92）。
+        <b>{{ scenario.shareRate }}%</b> 付对方。固定成本按本组在编全量人力＋AI 计（默认 Q4 月均 63,379.73，含 12 月预估 ＋ 12 月 AI 1,341.92）。
         外援按标准单价 ×{{ scenario.uplift }} 计，只有 <b>项目净收入 − 固定成本</b> 为正时才有外援预算。参数与专项账本的系统分配共用，保存在本浏览器。
       </div>
     </div>
