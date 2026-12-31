@@ -94,10 +94,15 @@ export function removeForecastRow(id) {
   if (i >= 0) forecast.rows.splice(i, 1)
 }
 
+/** 写回原始行：forecastRows 返回的是计算后的副本，直接改副本不会触发重算 */
+export function updateForecastRow(id, patch) {
+  const row = forecast.rows.find(r => r.id === id)
+  if (row) Object.assign(row, patch)
+}
+
 export function setTier(row, tier) {
-  row.tier = tier
   const t = TIERS.find(x => x.id === tier)
-  if (t && t.contract) row.contract = t.contract
+  updateForecastRow(row.id, t && t.contract ? { tier, contract: t.contract } : { tier })
 }
 
 const batchOf = (id) => raw.batches.find(b => b.id === id) || raw.batches[raw.batches.length - 1]

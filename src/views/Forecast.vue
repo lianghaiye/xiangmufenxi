@@ -7,7 +7,7 @@ import { scenario } from '../utils/scenario.js'
 import {
   forecast, FORECAST_SYSTEMS, TIERS, forecastRows, batchSummaries,
   monthSummaries, forecastTotals, janImpact, janBreakeven, fixedMonthly,
-  resetForecast, addForecastRow, removeForecastRow, setTier
+  resetForecast, addForecastRow, removeForecastRow, setTier, updateForecastRow
 } from '../utils/forecast.js'
 
 const fmt = (v, d = 2) => Number(v || 0).toLocaleString('zh-CN', { minimumFractionDigits: d, maximumFractionDigits: d })
@@ -200,8 +200,9 @@ function exportCsv() {
         </el-table-column>
         <el-table-column label="合同金额(元)" width="125" align="right">
           <template #default="{ row }">
-            <el-input-number v-if="row.tier === 'custom'" v-model="row.contract" :min="0" :step="10000"
-              :controls="false" size="small" class="money-input" />
+            <el-input-number v-if="row.tier === 'custom'" :model-value="row.contract" :min="0" :step="10000"
+              :controls="false" size="small" class="money-input"
+              @update:model-value="updateForecastRow(row.id, { contract: $event })" />
             <span v-else class="num">{{ fmt(row.contract, 0) }}</span>
           </template>
         </el-table-column>
@@ -210,7 +211,8 @@ function exportCsv() {
         </el-table-column>
         <el-table-column label="系统来源" width="165">
           <template #default="{ row }">
-            <el-select v-model="row.system" size="small" style="width:150px">
+            <el-select :model-value="row.system" size="small" style="width:150px"
+              @update:model-value="updateForecastRow(row.id, { system: $event })">
               <el-option v-for="s in FORECAST_SYSTEMS" :key="s.id" :label="s.label" :value="s.id" />
             </el-select>
           </template>
