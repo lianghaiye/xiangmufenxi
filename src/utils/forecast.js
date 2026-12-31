@@ -3,8 +3,8 @@ import raw from '../data/forecast.json'
 import { scenario, SYSTEMS } from './scenario.js'
 import { ledger } from './store.js'
 
-const STORAGE_KEY = 'yunzhi_forecast_v4'
-const LEGACY_KEYS = ['yunzhi_forecast_v3', 'yunzhi_forecast_v2', 'yunzhi_forecast_v1']
+const STORAGE_KEY = 'yunzhi_forecast_v5'
+const LEGACY_KEYS = ['yunzhi_forecast_v4', 'yunzhi_forecast_v3', 'yunzhi_forecast_v2', 'yunzhi_forecast_v1']
 const r2 = (v) => Math.round((Number(v) || 0) * 100) / 100
 
 export const FORECAST_SYSTEMS = [
@@ -42,8 +42,7 @@ function load() {
         rows: Array.isArray(saved.rows) && saved.rows.length
           ? saved.rows.map(r => ({ adaptDays: 0, ...r })) : d.rows }
     }
-    // 从旧版本迁移：保留质保金/模拟系数等参数及用户对旧项目的自定义合同额、档位、系统来源，
-    // 项目清单与批次以最新 forecast.json 为准
+    // 从旧版本迁移：保留参数、自定义合同额/档位/适配人天；系统来源以 12/31 截图确认的最新 forecast.json 为准
     let legacy = null
     for (const key of LEGACY_KEYS) {
       try { legacy = JSON.parse(localStorage.getItem(key) || 'null') } catch { legacy = null }
@@ -61,7 +60,7 @@ function load() {
           ...r,
           tier: o.tier && o.tier !== t.tier ? o.tier : r.tier,
           contract: o.contract !== undefined && Number(o.contract) !== Number(t.contract) ? o.contract : r.contract,
-          system: o.system && o.system !== t.system ? o.system : r.system,
+          system: o.system && o.system !== 'undecided' ? o.system : r.system,
           adaptDays: Number(o.adaptDays) || 0
         }
       })
