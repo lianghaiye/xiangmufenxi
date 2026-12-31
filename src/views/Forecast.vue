@@ -6,7 +6,7 @@ import { money, downloadCsv } from '../utils/format.js'
 import { scenario } from '../utils/scenario.js'
 import {
   forecast, FORECAST_SYSTEMS, TIERS, forecastRows, batchSummaries,
-  monthSummaries, forecastTotals, janImpact, janBreakeven, fixedMonthly,
+  monthSummaries, forecastTotals, janImpact, janBreakeven, fixedMonthly, adaptRisk,
   resetForecast, addForecastRow, removeForecastRow, setTier, updateForecastRow
 } from '../utils/forecast.js'
 
@@ -73,12 +73,13 @@ function exportCsv() {
   const rows = []
   rows.push(['泵小智 · 预测收入清单'])
   rows.push(['模拟收益系数(%)', forecast.simRate, '外组分成比例(%)', scenario.shareRate, '质保金预留(%)', forecast.warrantyRate,
-    '测算口径', '按每行系统来源测算，仅选双线时输出区间'])
+    '适配人天单价(元)', forecast.adaptRate, '测算口径', '按每行系统来源测算，仅选双线时输出区间'])
   rows.push([])
   rows.push(['【项目明细】'])
   rows.push(['序号', '批次', '项目全称', '简称', '城市', '预计验收月', '计收阶段', '计收比例',
     '金额档', '合同金额', '模拟收益基数', '系统来源', '毛额', '产品分成',
-    '质保金预留', '自有线净收入', '外组线净收入', '计入净收入', '依据/备注'])
+    '质保金预留', '自有线净收入', '外组线净收入', '计入净收入',
+    '预估适配人天', '适配开发成本', '扣适配后净贡献', '亏损预警', '依据/备注'])
   forecastRows.value.forEach(r => rows.push([
     r.seq, r.batchLabel, r.fullName, r.shortName, r.city, r.month || '待定', r.stage,
     (r.stageRate * 100) + '%', r.tier, r.contract, r.base, r.sysLabel, r.gross,
@@ -86,21 +87,33 @@ function exportCsv() {
     r.both ? `${fmt(r.warrantyExt, 2)} ~ ${fmt(r.warrantyOwn, 2)}` : fmt(r.warrantyCost, 2),
     r.netOwn, r.netExt,
     r.both ? `${fmt(r.netExt, 2)} ~ ${fmt(r.netOwn, 2)}` : (r.net ?? ''),
+    r.adaptDays, r.adaptCost,
+    r.both ? `${fmt(r.contribExt, 2)} ~ ${fmt(r.contribOwn, 2)}` : fmt(r.contrib, 2),
+    r.warn.text || '—',
     r.note
   ]))
   rows.push([])
   rows.push(['【按批次汇总】'])
-  rows.push(['批次', '家数', '毛额', '产品分成', '质保金预留', '自有线净收入', '外组线净收入', '计入净收入'])
+  rows.push(['批次', '家数', '毛额', '产品分成', '质保金预留', '自有线净收入', '外组线净收入', '计入净收入',
+    '预估适配人天', '适配开发成本', '扣适配后净贡献', '亏损家数', '预警家数'])
   batchSummaries.value.forEach(b => rows.push([
     b.label, b.count, b.gross, b.shareCost,
     b.hasBoth ? `${fmt(b.warrantyMin, 2)} ~ ${fmt(b.warrantyMax, 2)}` : fmt(b.warrantyChosen, 2),
     b.netOwn, b.netExt,
-    b.hasBoth ? `${fmt(b.netMin, 2)} ~ ${fmt(b.netMax, 2)}` : fmt(b.netChosen, 2)
+    b.hasBoth ? `${fmt(b.netMin, 2)} ~ ${fmt(b.netMax, 2)}` : fmt(b.netChosen, 2),
+    b.adaptDays, b.adaptCost,
+    b.hasBoth ? `${fmt(b.contribMin, 2)} ~ ${fmt(b.contribMax, 2)}` : fmt(b.contribChosen, 2),
+    b.lossCount, b.warnCount
   ]))
+  rows.push([])
+  rows.push(['【适配投入后保本判断】'])
+  rows.push(['月固定成本', adaptRisk.value.fixed, '扣适配后净贡献',
+    adaptRisk.value.hasBoth ? `${fmt(adaptRisk.value.contribMin, 2)} ~ ${fmt(adaptRisk.value.contribMax, 2)}` : fmt(adaptRisk.value.contribMin, 2),
+    '盈亏余量', adaptRisk.value.hasBoth ? `${fmt(adaptRisk.value.surplusMin, 2)} ~ ${fmt(adaptRisk.value.surplusMax, 2)}` : fmt(adaptRisk.value.surplusMin, 2)])
   rows.push([])
   rows.push(['【1 月预测叠加 Q4 结余】'])
   rows.push(['当前 Q4 结余', janImpact.value.base, '1月预测后(全自有线)', janImpact.value.own, '1月预测后(全外组线)', janImpact.value.ext])
-  downloadCsv('泵小智_预测收入清单.csv', Array.from({ length: 19 }, (_, i) => '列' + (i + 1)), rows)
+  downloadCsv('泵小智_预测收入清单.csv', Array.from({ length: 23 }, (_, i) => '列' + (i + 1)), rows)
 }
 </script>
 
@@ -145,6 +158,9 @@ function exportCsv() {
         <span>质保金预留比例</span>
         <el-input-number v-model="forecast.warrantyRate" :min="0" :max="100" :step="1" :precision="1" size="small" class="pct-input" />
         <span>%</span>
+        <span>适配人天单价</span>
+        <el-input-number v-model="forecast.adaptRate" :min="0" :max="5000" :step="50" :precision="0" size="small" class="money-input" />
+        <span>元/天</span>
         <span class="tag-soft tag-gray">外组分成 {{ scenario.shareRate }}%（联动专项账本）</span>
         <span class="tag-soft tag-gray">系统来源逐行选择，选「双线测算」才出区间</span>
       </div>
@@ -158,7 +174,9 @@ function exportCsv() {
         <b>系统来源逐行选择：</b>选自有系统 A/B 不分成、选外组系统按 <b>{{ scenario.shareRate }}%</b> 付 F4.5 产品分成（11/16 衡阳项目群移交口径，制度第十条第四款及第十六条），均按所选单一口径测算；<b>只有选「双线测算」</b>才同时列出自有线与外组线区间。
         <b>质保金预留：</b>按结算份额（毛额 − 产品分成）× <b>{{ forecast.warrantyRate }}%</b> 扣减，即自有线净收入 = 毛额 × (1 − {{ forecast.warrantyRate }}%)，外组线净收入 = 毛额 × (1 − {{ scenario.shareRate }}%) × (1 − {{ forecast.warrantyRate }}%)；
         10 万档自有线 {{ fmt(100000 * forecast.simRate / 100 * (1 - forecast.warrantyRate / 100), 0) }} 元、外组线 {{ fmt(100000 * forecast.simRate / 100 * (1 - scenario.shareRate / 100) * (1 - forecast.warrantyRate / 100), 0) }} 元，质保金待运维期满无重大遗留后按承接运维时长转回（制度第十二条）。
-        表中「合同金额」「金额档」「系统来源」均可逐项修改，结果实时重算并保存在本浏览器。
+        表中「合同金额」「金额档」「系统来源」「预估适配人天」均可逐项修改，结果实时重算并保存在本浏览器。
+        <b>适配投入与亏损预警：</b>预估适配开发/数据处理人天 × {{ fmt(forecast.adaptRate, 0) }} 元/天计入适配成本，从净收入中扣除得「扣适配后净贡献」；
+        10 万档外组线比自有线少拿 <b>{{ fmt(100000 * forecast.simRate / 100 * scenario.shareRate / 100 * (1 - forecast.warrantyRate / 100), 0) }}</b> 元，适配成本超过该差额时外组系统「不如用自有系统」；扣适配后净贡献小于 0 则触发「单项目亏损」预警。
       </div>
     </div>
 
@@ -168,7 +186,7 @@ function exportCsv() {
         <span class="card-extra">毛额 {{ fmt(counted.gross, 0) }} ｜ 计入净收入 {{ counted.netChosen === null ? rangeText(counted.netMin, counted.netMax) : fmt(counted.netChosen, 0) }}（2027-01 可验收 {{ counted.count }} 家）</span>
       </div>
       <el-table :data="forecastRows" style="width:100%" size="small"
-        :row-class-name="({ row }) => row.counted ? '' : 'muted-row'">
+        :row-class-name="({ row }) => !row.counted ? 'muted-row' : row.warn.level === 'loss' ? 'row-loss' : ''">
         <el-table-column type="index" label="序号" width="55" align="center" fixed="left" />
         <el-table-column label="批次" width="120" fixed="left">
           <template #default="{ row }">
@@ -245,6 +263,35 @@ function exportCsv() {
             <span v-else class="fc-range">{{ fmt(row.netExt, 0) }} ~ {{ fmt(row.netOwn, 0) }}</span>
           </template>
         </el-table-column>
+        <el-table-column label="预估适配人天" width="120" align="right">
+          <template #default="{ row }">
+            <el-input-number :model-value="row.adaptDays" :min="0" :max="999" :step="0.5" :precision="1"
+              :controls="false" size="small" class="day-input"
+              @update:model-value="updateForecastRow(row.id, { adaptDays: $event || 0 })" />
+          </template>
+        </el-table-column>
+        <el-table-column label="适配开发成本" width="115" align="right">
+          <template #default="{ row }">
+            <span :class="row.adaptCost ? 'num-neg' : 'empty-val'">{{ row.adaptCost ? '−' + fmt(row.adaptCost, 0) : '0' }}</span>
+          </template>
+        </el-table-column>
+        <el-table-column label="扣适配后净贡献" width="145" align="right">
+          <template #default="{ row }">
+            <span v-if="!row.gross" class="empty-val">—</span>
+            <span v-else-if="row.both" :class="row.contribExt < 0 ? 'num-neg' : 'fc-range'">
+              {{ fmt(row.contribExt, 0) }} ~ {{ fmt(row.contribOwn, 0) }}
+            </span>
+            <span v-else :class="row.contrib < 0 ? 'num-neg' : 'num-green'">{{ fmt(row.contrib, 0) }}</span>
+          </template>
+        </el-table-column>
+        <el-table-column label="亏损预警" width="135" align="center">
+          <template #default="{ row }">
+            <span v-if="row.warn.level !== 'none'" class="tag-soft" :class="row.warn.level === 'loss' ? 'tag-red' : row.warn.level === 'warn' ? 'tag-orange' : 'tag-green'">
+              {{ row.warn.text }}
+            </span>
+            <span v-else class="empty-val">—</span>
+          </template>
+        </el-table-column>
         <el-table-column label="依据 / 备注" min-width="220">
           <template #default="{ row }">
             <span class="cell-desc" :title="row.note">{{ row.note }}</span>
@@ -257,7 +304,7 @@ function exportCsv() {
         </el-table-column>
       </el-table>
       <div class="table-foot-total">
-        <span>1 月可验收 {{ counted.count }} 家合计：毛额 <b>{{ fmt(counted.gross, 0) }}</b> ｜ 质保金预留 <b>{{ counted.hasBoth ? `−${fmt(counted.warrantyMin, 0)} ~ −${fmt(counted.warrantyMax, 0)}` : `−${fmt(counted.warrantyChosen, 0)}` }}</b> ｜ 自有线净收入 <b>{{ fmt(counted.netOwn, 0) }}</b> ｜ 外组线净收入 <b>{{ fmt(counted.netExt, 0) }}</b> ｜ 计入净收入 <b>{{ counted.netChosen === null ? rangeText(counted.netMin, counted.netMax) : fmt(counted.netChosen, 0) }}</b></span>
+        <span>1 月可验收 {{ counted.count }} 家合计：毛额 <b>{{ fmt(counted.gross, 0) }}</b> ｜ 质保金预留 <b>{{ counted.hasBoth ? `−${fmt(counted.warrantyMin, 0)} ~ −${fmt(counted.warrantyMax, 0)}` : `−${fmt(counted.warrantyChosen, 0)}` }}</b> ｜ 计入净收入 <b>{{ counted.netChosen === null ? rangeText(counted.netMin, counted.netMax) : fmt(counted.netChosen, 0) }}</b> ｜ 预估适配 <b>{{ fmt(counted.adaptDays, 1) }} 人天 / −{{ fmt(counted.adaptCost, 0) }}</b> ｜ 扣适配后净贡献 <b :class="counted.contribMin < 0 ? 'num-neg' : ''">{{ counted.hasBoth ? rangeText(counted.contribMin, counted.contribMax) : fmt(counted.contribChosen, 0) }}</b> <b v-if="counted.lossCount || counted.warnCount" class="tag-soft tag-red" style="margin-left:6px">{{ counted.lossCount }} 家亏损 / {{ counted.warnCount }} 家预警</b></span>
         <span>储备 {{ reserve.count }} 家不计收入</span>
       </div>
     </div>
@@ -277,6 +324,8 @@ function exportCsv() {
           <el-table-column v-if="hasBothRow" label="自有线净额" align="right"><template #default="{ row }"><span class="num-green">{{ fmt(row.netOwn, 0) }}</span></template></el-table-column>
           <el-table-column v-if="hasBothRow" label="外组线净额" align="right"><template #default="{ row }"><span class="num">{{ fmt(row.netExt, 0) }}</span></template></el-table-column>
           <el-table-column :label="hasBothRow ? '净收入区间' : '计入净收入'" align="right"><template #default="{ row }"><span class="num-pos">{{ row.hasBoth ? `${fmt(row.netMin, 0)}~${fmt(row.netMax, 0)}` : fmt(row.netChosen, 0) }}</span></template></el-table-column>
+          <el-table-column label="适配成本" align="right"><template #default="{ row }"><span :class="row.adaptCost ? 'num-neg' : 'empty-val'">{{ row.adaptCost ? '−' + fmt(row.adaptCost, 0) : '0' }}</span></template></el-table-column>
+          <el-table-column label="扣适配后净贡献" align="right"><template #default="{ row }"><span :class="row.contribMin < 0 ? 'num-neg' : 'num-green'">{{ row.hasBoth ? `${fmt(row.contribMin, 0)}~${fmt(row.contribMax, 0)}` : fmt(row.contribChosen, 0) }}</span></template></el-table-column>
         </el-table>
         <div style="margin-top:10px;font-size:11.5px;color:#64748b">
           仅已到验收/计收阶段的项目计收入；「后续储备」按制度第七条计入「在途预期收益」单列展示，不进入当期收入。
@@ -305,8 +354,18 @@ function exportCsv() {
         </el-table>
         <div class="calc-bar" style="margin-top:10px">
           <div class="calc-result" :class="janBreakeven.ownSurplus >= 0 ? 'good' : 'bad'">
-            <div class="calc-big">1 月保本判断：全自有 {{ janBreakeven.ownSurplus >= 0 ? '达标' : '差 ' + fmt(-janBreakeven.ownSurplus, 0) }} ｜ 全外组 {{ janBreakeven.extSurplus >= 0 ? '达标' : '差 ' + fmt(-janBreakeven.extSurplus, 0) }}</div>
+            <div class="calc-big">1 月保本判断（未扣适配）：全自有 {{ janBreakeven.ownSurplus >= 0 ? '达标' : '差 ' + fmt(-janBreakeven.ownSurplus, 0) }} ｜ 全外组 {{ janBreakeven.extSurplus >= 0 ? '达标' : '差 ' + fmt(-janBreakeven.extSurplus, 0) }}</div>
             <div>保本单位数 {{ janBreakeven.minUnits }}；{{ janBreakeven.count }} 家全自有净额 {{ fmt(janBreakeven.ownNet, 0) }}，全外组净额 {{ fmt(janBreakeven.extNet, 0) }}</div>
+          </div>
+        </div>
+        <div class="calc-bar" style="margin-top:8px;border-color:#f6d5d5;background:#fff8f8"
+          :class="adaptRisk.surplusMin < 0 ? 'risk-bad' : 'risk-ok'">
+          <div class="calc-result" :class="adaptRisk.surplusMin < 0 ? 'bad' : 'good'">
+            <div class="calc-big">扣适配后保本判断：{{ adaptRisk.hasBoth ? `${fmt(adaptRisk.surplusMin, 0)} ~ ${fmt(adaptRisk.surplusMax, 0)}` : fmt(adaptRisk.surplusMin, 0) }} 元（{{ adaptRisk.surplusMin >= 0 ? '达标' : '整组亏损' }}）
+              <span v-if="adaptRisk.lossCount || adaptRisk.warnCount" class="tag-soft tag-red" style="margin-left:6px">{{ adaptRisk.lossCount }} 家亏损 · {{ adaptRisk.warnCount }} 家预警</span>
+            </div>
+            <div>已填适配 {{ fmt(adaptRisk.adaptDays, 1) }} 人天 / −{{ fmt(adaptRisk.adaptCost, 0) }} 元，扣适配后净贡献 {{ adaptRisk.hasBoth ? `${fmt(adaptRisk.contribMin, 0)} ~ ${fmt(adaptRisk.contribMax, 0)}` : fmt(adaptRisk.contribMin, 0) }}，月固定成本 {{ fmt(adaptRisk.fixed, 0) }}</div>
+            <div>全组可容适配上限：{{ adaptRisk.hasBoth ? `${fmt(adaptRisk.allowDaysMin, 1)} ~ ${fmt(adaptRisk.allowDaysMax, 1)}` : fmt(adaptRisk.allowDaysMin, 1) }} 人天（@{{ fmt(forecast.adaptRate, 0) }} 元/天，已填 {{ fmt(adaptRisk.adaptDays, 1) }} 人天）｜ 外组线相对自有线合计少拿 {{ fmt(adaptRisk.extGap, 0) }} 元</div>
           </div>
         </div>
         <div class="adjust-actions" style="margin-top:8px;flex-wrap:wrap">
