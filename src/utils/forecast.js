@@ -3,8 +3,8 @@ import raw from '../data/forecast.json'
 import { scenario, SYSTEMS } from './scenario.js'
 import { ledger } from './store.js'
 
-const STORAGE_KEY = 'yunzhi_forecast_v2'
-const LEGACY_KEY = 'yunzhi_forecast_v1'
+const STORAGE_KEY = 'yunzhi_forecast_v3'
+const LEGACY_KEYS = ['yunzhi_forecast_v2', 'yunzhi_forecast_v1']
 const r2 = (v) => Math.round((Number(v) || 0) * 100) / 100
 
 export const FORECAST_SYSTEMS = [
@@ -41,9 +41,13 @@ function load() {
       return { ...d, ...pickParams(saved, d),
         rows: Array.isArray(saved.rows) && saved.rows.length ? saved.rows : d.rows }
     }
-    // 从 v1 迁移：保留质保金/模拟系数等参数及用户对旧项目的自定义合同额、档位、系统来源，
+    // 从旧版本迁移：保留质保金/模拟系数等参数及用户对旧项目的自定义合同额、档位、系统来源，
     // 项目清单与批次以最新 forecast.json 为准
-    const legacy = JSON.parse(localStorage.getItem(LEGACY_KEY) || 'null')
+    let legacy = null
+    for (const key of LEGACY_KEYS) {
+      try { legacy = JSON.parse(localStorage.getItem(key) || 'null') } catch { legacy = null }
+      if (legacy) break
+    }
     if (legacy) {
       const oldRows = Array.isArray(legacy.rows) ? legacy.rows : []
       const template = new Map(d.rows.map(r => [r.id, r]))
@@ -99,7 +103,7 @@ export function setTier(row, tier) {
   if (t && t.contract) row.contract = t.contract
 }
 
-const batchOf = (id) => raw.batches.find(b => b.id === id) || raw.batches[2]
+const batchOf = (id) => raw.batches.find(b => b.id === id) || raw.batches[raw.batches.length - 1]
 
 export const forecastRows = computed(() => {
   const rate = Number(forecast.simRate) / 100
@@ -161,7 +165,7 @@ export const batchSummaries = computed(() => raw.batches.map(b => ({
 
 export const monthSummaries = computed(() => {
   const rows = forecastRows.value
-  const months = ['2026-12', '2027-01']
+  const months = ['2027-01']
   const out = months.map(m => ({ month: m, ...sumRows(rows.filter(r => r.month === m)) }))
   out.push({ month: '待定（储备）', ...sumRows(rows.filter(r => !r.counted)) })
   return out
@@ -177,25 +181,25 @@ export const forecastTotals = computed(() => {
   }
 })
 
-/** 12 月预测收入对 Q4 专项账本结余的影响 */
-export const q4Impact = computed(() => {
-  const dec = batchSummaries.value.find(b => b.id === 'dec') || { count: 0, netOwn: 0, netExt: 0, netMin: 0, netMax: 0 }
+/** 2027-01 预测收入叠加到 Q4 专项账本结余后的累计测算（1 月收入按制度第十一条计入 2027-01，不进 Q4） */
+export const janImpact = computed(() => {
+  const jan = batchSummaries.value.find(b => b.id === 'jan') || { count: 0, netOwn: 0, netExt: 0, netMin: 0, netMax: 0 }
   const base = Number(ledger.summary.balance) || 0
   return {
     base,
-    decCount: dec.count,
-    own: r2(base + dec.netOwn),
-    ext: r2(base + dec.netExt),
-    min: r2(base + dec.netMin),
-    max: r2(base + dec.netMax)
+    count: jan.count,
+    own: r2(base + jan.netOwn),
+    ext: r2(base + jan.netExt),
+    min: r2(base + jan.netMin),
+    max: r2(base + jan.netMax)
   }
 })
 
 export const fixedMonthly = computed(() => r2(Number(scenario.hrMonthly) + Number(scenario.aiMonthly)))
 
-/** 12 月预测是否满足保本条件（自有 A + 外组 B >= 保本单位） */
-export const decBreakeven = computed(() => {
-  const rows = forecastRows.value.filter(r => r.batch === 'dec')
+/** 2027-01 预测是否满足保本条件（自有 A + 外组 B >= 保本单位） */
+export const janBreakeven = computed(() => {
+  const rows = forecastRows.value.filter(r => r.batch === 'jan')
   const ownNet = r2(rows.reduce((a, b) => a + b.netOwn, 0))
   const extNet = r2(rows.reduce((a, b) => a + b.netExt, 0))
   const own = rows.filter(r => r.settled && r.system !== 'ext').length
@@ -203,6 +207,6 @@ export const decBreakeven = computed(() => {
   const undecided = rows.filter(r => !r.settled).length
   const unit = r2(Number(scenario.baseIncome) * (1 - Number(scenario.shareRate) / 100) * (1 - Number(forecast.warrantyRate) / 100)) || 1
   const minUnits = Math.ceil(fixedMonthly.value / unit)
-  return { ownCount: own, extCount: ext, undecided, ownNet, extNet, minUnits,
+  return { count: rows.length, ownCount: own, extCount: ext, undecided, ownNet, extNet, minUnits,
     ownSurplus: r2(ownNet - fixedMonthly.value), extSurplus: r2(extNet - fixedMonthly.value) }
 })
