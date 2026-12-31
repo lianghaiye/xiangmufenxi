@@ -17,7 +17,8 @@ const projectNav = [
 ]
 const ledgerNav = [
   { id: 'special-ledger', label: '专项账本', icon: 'M4 4h16v16H4zM8 8h8M8 12h8M8 16h5' },
-  { id: 'breakeven', label: '保本测算', icon: 'M3 17l6-6 4 4 8-8M3 3v18h18' }
+  { id: 'breakeven', label: '保本测算', icon: 'M3 17l6-6 4 4 8-8M3 3v18h18' },
+  { id: 'forecast', label: '预测收入', icon: 'M3 3v18h18M7 15l4-4 3 3 6-7' }
 ]
 const issueCount = computed(() => groupIssues.value.length || 5)
 </script>

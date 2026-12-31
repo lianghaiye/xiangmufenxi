@@ -1,0 +1,164 @@
+import { reactive, computed, watch } from 'vue'
+import raw from '../data/forecast.json'
+import { scenario, SYSTEMS } from './scenario.js'
+import { ledger } from './store.js'
+
+const STORAGE_KEY = 'yunzhi_forecast_v1'
+const r2 = (v) => Math.round((Number(v) || 0) * 100) / 100
+
+export const FORECAST_SYSTEMS = [
+  { id: 'undecided', label: '未定（双线测算）', short: '未定', color: 'tag-gray' },
+  ...SYSTEMS
+]
+
+export const TIERS = [
+  { id: '10万', label: '10万档', contract: 100000 },
+  { id: '5万', label: '5万档', contract: 50000 },
+  { id: 'custom', label: '自定义合同额', contract: 0 }
+]
+
+const defaults = () => ({
+  simRate: 28.2,        // 模拟收益基数 / 合同金额（%）：表内实际 28.2，制度第十条 30
+  undecidedAs: 'both',  // 未定系统的计入口径：both 区间 / own 自有线 / ext 外组线
+  rows: JSON.parse(JSON.stringify(raw.projects))
+})
+
+function load() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null')
+    if (!saved) return defaults()
+    return {
+      simRate: Number.isFinite(Number(saved.simRate)) ? Number(saved.simRate) : 28.2,
+      undecidedAs: ['both', 'own', 'ext'].includes(saved.undecidedAs) ? saved.undecidedAs : 'both',
+      rows: Array.isArray(saved.rows) && saved.rows.length ? saved.rows : defaults().rows
+    }
+  } catch { return defaults() }
+}
+
+export const forecast = reactive(load())
+watch(forecast, (v) => {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(v)) } catch {}
+}, { deep: true })
+
+export function resetForecast() {
+  const d = defaults()
+  forecast.simRate = d.simRate
+  forecast.undecidedAs = d.undecidedAs
+  forecast.rows = d.rows
+}
+
+export function addForecastRow() {
+  const id = 'f' + Date.now().toString(36)
+  forecast.rows.push({
+    id, batch: 'reserve', fullName: '新增预测项目', shortName: '新增项目', city: '衡阳',
+    recordId: '', tier: '10万', contract: 100000, system: 'undecided', note: '手工新增，待确认合同额与系统来源'
+  })
+  return id
+}
+
+export function removeForecastRow(id) {
+  const i = forecast.rows.findIndex(r => r.id === id)
+  if (i >= 0) forecast.rows.splice(i, 1)
+}
+
+export function setTier(row, tier) {
+  row.tier = tier
+  const t = TIERS.find(x => x.id === tier)
+  if (t && t.contract) row.contract = t.contract
+}
+
+const batchOf = (id) => raw.batches.find(b => b.id === id) || raw.batches[2]
+
+export const forecastRows = computed(() => {
+  const rate = Number(forecast.simRate) / 100
+  const share = Number(scenario.shareRate) / 100
+  const warranty = Number(scenario.warrantyRate) / 100
+  return forecast.rows.map((row, idx) => {
+    const b = batchOf(row.batch)
+    const contract = Math.max(0, Number(row.contract) || 0)
+    const base = r2(contract * rate)
+    const gross = r2(base * Number(b.stageRate))
+    const shareCost = row.system === 'ext' ? r2(gross * share) : 0
+    const netOwn = r2(gross * (1 - warranty))
+    const netExt = r2(gross * (1 - share) * (1 - warranty))
+    const settled = row.system !== 'undecided'
+    const net = settled ? (row.system === 'ext' ? netExt : netOwn)
+      : forecast.undecidedAs === 'own' ? netOwn
+      : forecast.undecidedAs === 'ext' ? netExt : null
+    return {
+      ...row, seq: idx + 1, batchLabel: b.label, month: b.month, stage: b.stage,
+      stageRate: Number(b.stageRate), counted: b.counted, contract, base, gross,
+      shareCost, netOwn, netExt, net, settled,
+      netMin: settled ? Math.min(netOwn, netExt) : netExt,
+      netMax: settled ? Math.max(netOwn, netExt) : netOwn,
+      sysLabel: (FORECAST_SYSTEMS.find(s => s.id === row.system) || FORECAST_SYSTEMS[0]).short,
+      sysColor: (FORECAST_SYSTEMS.find(s => s.id === row.system) || FORECAST_SYSTEMS[0]).color
+    }
+  })
+})
+
+function sumRows(rows) {
+  const count = rows.length
+  const gross = r2(rows.reduce((a, b) => a + b.gross, 0))
+  const shareRate = Number(scenario.shareRate) / 100
+  const shareCost = r2(rows.reduce((a, b) => a + (b.settled ? b.shareCost : r2(b.gross * shareRate)), 0))
+  const netOwn = r2(rows.reduce((a, b) => a + b.netOwn, 0))
+  const netExt = r2(rows.reduce((a, b) => a + b.netExt, 0))
+  const netChosen = rows.every(r => r.settled)
+    ? r2(rows.reduce((a, b) => a + b.net, 0))
+    : (forecast.undecidedAs === 'own' ? netOwn : forecast.undecidedAs === 'ext' ? netExt : null)
+  return { count, gross, shareCost, netOwn, netExt, netChosen,
+    netMin: Math.min(netOwn, netExt), netMax: Math.max(netOwn, netExt) }
+}
+
+export const batchSummaries = computed(() => raw.batches.map(b => ({
+  ...b, ...sumRows(forecastRows.value.filter(r => r.batch === b.id))
+})))
+
+export const monthSummaries = computed(() => {
+  const rows = forecastRows.value
+  const months = ['2026-12', '2027-01']
+  const out = months.map(m => ({ month: m, ...sumRows(rows.filter(r => r.month === m)) }))
+  out.push({ month: '待定（储备）', ...sumRows(rows.filter(r => !r.counted)) })
+  return out
+})
+
+export const forecastTotals = computed(() => {
+  const counted = forecastRows.value.filter(r => r.counted)
+  const reserve = forecastRows.value.filter(r => !r.counted)
+  return {
+    counted: sumRows(counted),
+    reserve: sumRows(reserve),
+    all: sumRows(forecastRows.value)
+  }
+})
+
+/** 12 月预测收入对 Q4 专项账本结余的影响 */
+export const q4Impact = computed(() => {
+  const dec = batchSummaries.value.find(b => b.id === 'dec') || { count: 0, netOwn: 0, netExt: 0, netMin: 0, netMax: 0 }
+  const base = Number(ledger.summary.balance) || 0
+  return {
+    base,
+    decCount: dec.count,
+    own: r2(base + dec.netOwn),
+    ext: r2(base + dec.netExt),
+    min: r2(base + dec.netMin),
+    max: r2(base + dec.netMax)
+  }
+})
+
+export const fixedMonthly = computed(() => r2(Number(scenario.hrMonthly) + Number(scenario.aiMonthly)))
+
+/** 12 月预测是否满足保本条件（自有 A + 外组 B >= 保本单位） */
+export const decBreakeven = computed(() => {
+  const rows = forecastRows.value.filter(r => r.batch === 'dec')
+  const ownNet = r2(rows.reduce((a, b) => a + b.netOwn, 0))
+  const extNet = r2(rows.reduce((a, b) => a + b.netExt, 0))
+  const own = rows.filter(r => r.settled && r.system !== 'ext').length
+  const ext = rows.filter(r => r.settled && r.system === 'ext').length
+  const undecided = rows.filter(r => !r.settled).length
+  const unit = r2(Number(scenario.baseIncome) * (1 - Number(scenario.shareRate) / 100) * (1 - Number(scenario.warrantyRate) / 100)) || 1
+  const minUnits = Math.ceil(fixedMonthly.value / unit)
+  return { ownCount: own, extCount: ext, undecided, ownNet, extNet, minUnits,
+    ownSurplus: r2(ownNet - fixedMonthly.value), extSurplus: r2(extNet - fixedMonthly.value) }
+})

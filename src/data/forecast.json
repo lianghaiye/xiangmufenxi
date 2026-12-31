@@ -1,0 +1,28 @@
+{
+  "meta": {
+    "title": "泵小智 · 预测收入清单",
+    "updated": "2026-12-31",
+    "basis": "按「小组经营核算制度」第十条（中小数转模拟收益基数）、第十一条（政府验收月份为收益确认月）、第十条第四款及第十六条（11/16移交后验收企业付原产品组F4.5 40%产品分成）、计收阶段规则（中小数转预验收50%/政府工信验收50%，小项目结项一次100%）",
+    "source": "项目总览 199 条记录核对，13 家项目合同金额与技术部模拟收入均未登记（为 0），金额与系统来源由用户逐项确认"
+  },
+  "batches": [
+    { "id": "dec", "label": "一、2026-12 可验收", "month": "2026-12", "stage": "结项一次计入", "stageRate": 1, "counted": true },
+    { "id": "jan", "label": "二、2027-01 下旬可报验收", "month": "2027-01", "stage": "结项一次计入", "stageRate": 1, "counted": true },
+    { "id": "reserve", "label": "三、后续储备 · 未到计收阶段", "month": "", "stage": "未到计收阶段", "stageRate": 0, "counted": false }
+  ],
+  "projects": [
+    { "id": "f01", "batch": "dec", "fullName": "常宁市宜庆科技有限公司", "shortName": "宜庆科技", "city": "衡阳", "recordId": "reczz28eXRdWDXyl", "tier": "10万", "contract": 100000, "system": "undecided", "note": "项目总览：中小数转，父记录=衡阳-中小数转，开发中；金额未登记" },
+    { "id": "f02", "batch": "dec", "fullName": "湖南润华新材料有限公司", "shortName": "润华新材料", "city": "衡阳", "recordId": "reczz28eXRbTFYJH", "tier": "10万", "contract": 100000, "system": "undecided", "note": "项目总览：中小数转，父记录=衡阳-中小数转，开发中；金额未登记" },
+    { "id": "f03", "batch": "dec", "fullName": "湖南天驰高分子新材料有限公司", "shortName": "天驰高分子新材料", "city": "衡阳", "recordId": "reczz28eXRbTGYso", "tier": "10万", "contract": 100000, "system": "undecided", "note": "项目总览：中小数转，父记录=衡阳-中小数转；金额未登记" },
+    { "id": "f04", "batch": "dec", "fullName": "湖南木林森机械有限公司", "shortName": "木林森机械", "city": "衡阳", "recordId": "reczz28eXRbTCieT", "tier": "10万", "contract": 100000, "system": "undecided", "note": "项目总览：中小数转，父记录=衡阳-中小数转；金额未登记" },
+    { "id": "f05", "batch": "dec", "fullName": "衡阳市美润达表面处理有限公司", "shortName": "美润达", "city": "衡阳", "recordId": "reczz28eXRbTFN8r", "tier": "10万", "contract": 100000, "system": "undecided", "note": "项目总览：中小数转，父记录=衡阳-中小数转；金额未登记" },
+    { "id": "f06", "batch": "jan", "fullName": "湖南鸿锂新能源科技有限公司", "shortName": "鸿锂新能源", "city": "衡阳", "recordId": "reczz28eXRbTFzJu", "tier": "10万", "contract": 100000, "system": "undecided", "note": "用户标注 1 月下旬能报验收；项目总览开发中，金额未登记" },
+    { "id": "f07", "batch": "jan", "fullName": "湖南荣晟昌新材料科技有限公司", "shortName": "荣晟昌", "city": "衡阳", "recordId": "reczz28eXRbTEOdb", "tier": "10万", "contract": 100000, "system": "undecided", "note": "用户标注 1 月下旬能报验收；项目总览金额未登记" },
+    { "id": "f08", "batch": "reserve", "fullName": "祁东县久红铜套机械有限公司", "shortName": "久红铜套机械", "city": "衡阳", "recordId": "reczz28eXRbTF9bg", "tier": "10万", "contract": 100000, "system": "undecided", "note": "后续项目，未到计收阶段；项目总览金额未登记" },
+    { "id": "f09", "batch": "reserve", "fullName": "双马新材料", "shortName": "柏屹双马新材料", "city": "湘潭", "recordId": "reczz28eXRbTEo2Q", "tier": "10万", "contract": 100000, "system": "undecided", "note": "项目总览归属湘潭项目群（父记录=reczz28eXQrGMSWA），非衡阳-中小数转；金额未登记" },
+    { "id": "f10", "batch": "reserve", "fullName": "尚鑫（尚鑫新材料）", "shortName": "尚鑫新材料", "city": "衡阳", "recordId": "reczz28eXRbTGW3r", "tier": "10万", "contract": 100000, "system": "undecided", "note": "后续项目，未到计收阶段；项目总览开发中，金额未登记" },
+    { "id": "f11", "batch": "reserve", "fullName": "顺隆（顺隆能源）", "shortName": "顺隆能源", "city": "衡阳", "recordId": "reczz28eXRbTEM0e", "tier": "10万", "contract": 100000, "system": "undecided", "note": "后续项目，未到计收阶段；项目总览金额未登记" },
+    { "id": "f12", "batch": "reserve", "fullName": "诚昱（铖昱新能源）", "shortName": "铖昱新能源", "city": "衡阳", "recordId": "reczz28eXRbTFsOW", "tier": "10万", "contract": 100000, "system": "undecided", "note": "后续项目；项目总览已投入 11 人天 / 2,350.86 元，金额未登记" },
+    { "id": "f13", "batch": "reserve", "fullName": "时光钻石", "shortName": "时光钻石", "city": "衡阳", "recordId": "reczz28eXRbTEcHK", "tier": "10万", "contract": 100000, "system": "undecided", "note": "后续项目；项目总览已投入 10 人天 / 2,137.14 元，金额未登记" }
+  ]
+}

@@ -1,0 +1,286 @@
+<script setup>
+import { computed } from 'vue'
+import KpiCard from '../components/KpiCard.vue'
+import { state, ledger } from '../utils/store.js'
+import { money, downloadCsv } from '../utils/format.js'
+import { scenario } from '../utils/scenario.js'
+import {
+  forecast, FORECAST_SYSTEMS, TIERS, forecastRows, batchSummaries,
+  monthSummaries, forecastTotals, q4Impact, decBreakeven, fixedMonthly,
+  resetForecast, addForecastRow, removeForecastRow, setTier
+} from '../utils/forecast.js'
+
+const fmt = (v, d = 2) => Number(v || 0).toLocaleString('zh-CN', { minimumFractionDigits: d, maximumFractionDigits: d })
+const rangeText = (min, max) => fmt(min, 0) + ' ~ ' + fmt(max, 0)
+
+const dec = computed(() => batchSummaries.value.find(b => b.id === 'dec'))
+const jan = computed(() => batchSummaries.value.find(b => b.id === 'jan'))
+const reserve = computed(() => batchSummaries.value.find(b => b.id === 'reserve'))
+const counted = computed(() => forecastTotals.value.counted)
+
+const kpiValue = (s) => {
+  if (!s || !s.count) return 0
+  return s.netChosen !== null ? s.netChosen : rangeText(s.netMin, s.netMax)
+}
+const kpiFoot = (s) => {
+  if (!s || !s.count) return '暂无项目'
+  const undecided = forecastRows.value.filter(r => r.batch === s.id && !r.settled).length
+  return `自有线 ${fmt(s.netOwn, 0)} ／ 外组线 ${fmt(s.netExt, 0)}` + (undecided ? ` · ${undecided} 家未定` : '')
+}
+
+function loadToBreakeven(mode) {
+  const rows = forecastRows.value.filter(r => r.batch === 'dec')
+  if (mode === 'own') {
+    scenario.planOwn = rows.length
+    scenario.planExt = 0
+  } else if (mode === 'ext') {
+    scenario.planOwn = 0
+    scenario.planExt = rows.length
+  } else {
+    scenario.planOwn = rows.filter(r => r.settled && r.system !== 'ext').length
+    scenario.planExt = rows.filter(r => r.settled && r.system === 'ext').length
+  }
+  scenario.planPurchase = 0
+  state.activePage = 'breakeven'
+}
+
+function exportCsv() {
+  const rows = []
+  rows.push(['泵小智 · 预测收入清单'])
+  rows.push(['模拟收益系数(%)', forecast.simRate, '外组分成比例(%)', scenario.shareRate, '质保金(%)', scenario.warrantyRate,
+    '未定归属', forecast.undecidedAs === 'both' ? '双线区间' : forecast.undecidedAs === 'own' ? '全自有线' : '全外组线'])
+  rows.push([])
+  rows.push(['【项目明细】'])
+  rows.push(['序号', '批次', '项目全称', '简称', '城市', '预计验收月', '计收阶段', '计收比例',
+    '金额档', '合同金额', '模拟收益基数', '系统来源', '毛额', '产品分成(外组线)', '自有线净收入', '外组线净收入', '计入净收入', '依据/备注'])
+  forecastRows.value.forEach(r => rows.push([
+    r.seq, r.batchLabel, r.fullName, r.shortName, r.city, r.month || '待定', r.stage,
+    (r.stageRate * 100) + '%', r.tier, r.contract, r.base, r.sysLabel, r.gross,
+    r.settled ? r.shareCost : fmt(r.gross * scenario.shareRate / 100, 2),
+    r.netOwn, r.netExt,
+    r.settled || forecast.undecidedAs !== 'both' ? (r.net ?? '') : `${fmt(r.netExt, 2)} ~ ${fmt(r.netOwn, 2)}`,
+    r.note
+  ]))
+  rows.push([])
+  rows.push(['【按批次汇总】'])
+  rows.push(['批次', '家数', '毛额', '外组线分成', '自有线净收入', '外组线净收入', '净收入区间'])
+  batchSummaries.value.forEach(b => rows.push([b.label, b.count, b.gross, b.shareCost, b.netOwn, b.netExt, `${fmt(b.netMin, 2)} ~ ${fmt(b.netMax, 2)}`]))
+  rows.push([])
+  rows.push(['【Q4 账本影响】'])
+  rows.push(['当前 Q4 结余', q4Impact.value.base, '12月预测后(全自有线)', q4Impact.value.own, '12月预测后(全外组线)', q4Impact.value.ext])
+  downloadCsv('泵小智_预测收入清单.csv',
+    ['列1','列2','列3','列4','列5','列6','列7','列8','列9','列10','列11','列12','列13','列14','列15','列16','列17','列18'], rows)
+}
+</script>
+
+<template>
+  <div>
+    <div class="page-head">
+      <div>
+        <div class="page-title">预测收入 · 待验收项目 <span class="tag-soft tag-blue">{{ forecast.rows.length }} 家</span></div>
+        <div class="page-sub">合同金额与系统来源未确认：默认 10 万档、系统「未定」并同时算自有/外组两条线；5 家按 12 月、2 家按 1 月下旬 100% 计收，6 家仅列储备</div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <el-button type="primary" plain size="small" @click="state.activePage = 'special-ledger'">← 专项账本</el-button>
+        <el-button type="primary" plain size="small" @click="state.activePage = 'breakeven'">保本测算 →</el-button>
+        <el-button size="small" @click="addForecastRow">＋ 新增项目</el-button>
+        <el-button size="small" @click="resetForecast">↺ 恢复默认</el-button>
+        <el-button type="primary" plain size="small" @click="exportCsv">↓ 导出 CSV</el-button>
+      </div>
+    </div>
+
+    <div class="kpi-grid">
+      <KpiCard label="2026-12 可报净收入" :value="kpiValue(dec)"
+        :foot="`${dec.count} 家 · ${kpiFoot(dec)}`" :unit="dec && dec.netChosen === null ? ' 元' : '元'"
+        icon="▣" color="#10b981" bg="#e6f9f2" />
+      <KpiCard label="2027-01 下旬可报净收入" :value="kpiValue(jan)"
+        :foot="`${jan.count} 家 · ${kpiFoot(jan)}`" :unit="jan && jan.netChosen === null ? ' 元' : '元'"
+        icon="◷" color="#2563eb" bg="#eaf2ff" />
+      <KpiCard label="两批合计可报净收入" :value="kpiValue(counted)"
+        :foot="`${counted.count} 家 · 毛额 ${fmt(counted.gross, 0)} − 外组线分成 ${fmt(counted.shareCost, 0)}`"
+        :unit="counted.netChosen === null ? ' 元' : '元'" icon="◆" color="#7c3aed" bg="#f2ecff" />
+      <KpiCard label="后续储备项目" :value="reserve.count" unit="家"
+        :foot="`未到计收阶段，不计入预测收入；已投入成本按实核算`" icon="◇" color="#ea580c" bg="#fff3e0" />
+    </div>
+
+    <div class="adjust-bar">
+      <div class="adjust-actions">
+        <span>模拟收益系数</span>
+        <el-radio-group v-model="forecast.simRate" size="small">
+          <el-radio-button :value="28.2">28.2%（表内实际）</el-radio-button>
+          <el-radio-button :value="30">30%（制度第十条）</el-radio-button>
+        </el-radio-group>
+        <el-input-number v-model="forecast.simRate" :min="0" :max="100" :step="0.1" :precision="1" size="small" class="pct-input" />
+        <span class="tag-soft tag-gray">外组分成 {{ scenario.shareRate }}%（联动专项账本）</span>
+        <span class="tag-soft tag-gray">质保金 {{ scenario.warrantyRate }}%</span>
+        <span>未定系统计入</span>
+        <el-radio-group v-model="forecast.undecidedAs" size="small">
+          <el-radio-button value="both">双线区间</el-radio-button>
+          <el-radio-button value="own">全按自有</el-radio-button>
+          <el-radio-button value="ext">全按外组</el-radio-button>
+        </el-radio-group>
+      </div>
+    </div>
+
+    <div class="notice info">
+      <div>
+        <span class="notice-icon">ⓘ</span>
+        <b>预测口径：</b>模拟收益基数 = 合同金额 × {{ forecast.simRate }}%（10 万档 → {{ fmt(100000 * forecast.simRate / 100, 0) }}，5 万档 → {{ fmt(50000 * forecast.simRate / 100, 0) }}）；
+        中小数转按「结项一次计入」100% 计收，政府/工信验收月份为收益确认月（制度第十一条）。
+        <b>系统来源未定</b>时同时算两条线：自有系统 A/B 不分成，外组系统按 <b>{{ scenario.shareRate }}%</b> 付 F4.5 产品分成（11/16 衡阳项目群移交口径，制度第十条第四款及第十六条）。
+        表中「合同金额」「金额档」「系统来源」均可逐项修改，结果实时重算并保存在本浏览器。
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">一、预测项目明细 <span class="tag-soft tag-green">{{ forecastRows.length }} 家</span></div>
+        <span class="card-extra">毛额 {{ fmt(counted.gross, 0) }} ｜ 计入净收入 {{ counted.netChosen === null ? rangeText(counted.netMin, counted.netMax) : fmt(counted.netChosen, 0) }}（含可验收 7 家）</span>
+      </div>
+      <el-table :data="forecastRows" style="width:100%" size="small"
+        :row-class-name="({ row }) => row.counted ? '' : 'muted-row'">
+        <el-table-column type="index" label="序号" width="55" align="center" fixed="left" />
+        <el-table-column label="批次" width="120" fixed="left">
+          <template #default="{ row }">
+            <span class="tag-soft" :class="row.batch === 'dec' ? 'tag-green' : row.batch === 'jan' ? 'tag-blue' : 'tag-gray'">
+              {{ row.batch === 'dec' ? '12月可验收' : row.batch === 'jan' ? '1月下旬' : '后续储备' }}
+            </span>
+          </template>
+        </el-table-column>
+        <el-table-column label="项目" min-width="220" fixed="left">
+          <template #default="{ row }">
+            <div class="fc-name">{{ row.fullName }}</div>
+            <div class="fc-sub">{{ row.shortName }} · {{ row.city }}</div>
+          </template>
+        </el-table-column>
+        <el-table-column label="预计验收月" width="100" align="center">
+          <template #default="{ row }"><span :class="row.month ? '' : 'empty-val'">{{ row.month || '待定' }}</span></template>
+        </el-table-column>
+        <el-table-column label="计收阶段" width="115">
+          <template #default="{ row }">
+            <span class="cell-desc">{{ row.stage }} {{ row.stageRate ? '100%' : '' }}</span>
+          </template>
+        </el-table-column>
+        <el-table-column label="金额档" width="120">
+          <template #default="{ row }">
+            <el-select :model-value="row.tier" size="small" @update:model-value="setTier(row, $event)" style="width:108px">
+              <el-option v-for="t in TIERS" :key="t.id" :label="t.label" :value="t.id" />
+            </el-select>
+          </template>
+        </el-table-column>
+        <el-table-column label="合同金额(元)" width="125" align="right">
+          <template #default="{ row }">
+            <el-input-number v-if="row.tier === 'custom'" v-model="row.contract" :min="0" :step="10000"
+              :controls="false" size="small" class="money-input" />
+            <span v-else class="num">{{ fmt(row.contract, 0) }}</span>
+          </template>
+        </el-table-column>
+        <el-table-column label="模拟收益基数" width="115" align="right">
+          <template #default="{ row }"><span class="num">{{ fmt(row.base, 0) }}</span></template>
+        </el-table-column>
+        <el-table-column label="系统来源" width="165">
+          <template #default="{ row }">
+            <el-select v-model="row.system" size="small" style="width:150px">
+              <el-option v-for="s in FORECAST_SYSTEMS" :key="s.id" :label="s.label" :value="s.id" />
+            </el-select>
+          </template>
+        </el-table-column>
+        <el-table-column label="毛额" width="105" align="right">
+          <template #default="{ row }"><span :class="row.gross ? 'num-pos' : 'empty-val'">{{ fmt(row.gross, 0) }}</span></template>
+        </el-table-column>
+        <el-table-column label="产品分成(外组线)" width="125" align="right">
+          <template #default="{ row }"><span :class="row.shareCost || !row.settled && row.gross ? 'num-neg' : 'empty-val'">−{{ fmt(row.settled ? row.shareCost : row.gross * scenario.shareRate / 100, 0) }}</span></template>
+        </el-table-column>
+        <el-table-column label="自有线净收入" width="115" align="right">
+          <template #default="{ row }"><span :class="row.netOwn ? 'num-green' : 'empty-val'">{{ fmt(row.netOwn, 0) }}</span></template>
+        </el-table-column>
+        <el-table-column label="外组线净收入" width="115" align="right">
+          <template #default="{ row }"><span :class="row.netExt ? 'num' : 'empty-val'">{{ fmt(row.netExt, 0) }}</span></template>
+        </el-table-column>
+        <el-table-column label="计入净收入" width="150" align="right">
+          <template #default="{ row }">
+            <span v-if="row.settled || forecast.undecidedAs !== 'both'" class="num-green">{{ fmt(row.net ?? 0, 0) }}</span>
+            <span v-else class="fc-range">{{ fmt(row.netExt, 0) }} ~ {{ fmt(row.netOwn, 0) }}</span>
+          </template>
+        </el-table-column>
+        <el-table-column label="依据 / 备注" min-width="220">
+          <template #default="{ row }">
+            <span class="cell-desc" :title="row.note">{{ row.note }}</span>
+          </template>
+        </el-table-column>
+        <el-table-column label="操作" width="70" align="center" fixed="right">
+          <template #default="{ row }">
+            <el-button text type="danger" size="small" @click="removeForecastRow(row.id)">删除</el-button>
+          </template>
+        </el-table-column>
+      </el-table>
+      <div class="table-foot-total">
+        <span>可验收 7 家合计：毛额 <b>{{ fmt(counted.gross, 0) }}</b> ｜ 自有线净收入 <b>{{ fmt(counted.netOwn, 0) }}</b> ｜ 外组线净收入 <b>{{ fmt(counted.netExt, 0) }}</b> ｜ 计入净收入 <b>{{ counted.netChosen === null ? rangeText(counted.netMin, counted.netMax) : fmt(counted.netChosen, 0) }}</b></span>
+        <span>储备 6 家不计收入</span>
+      </div>
+    </div>
+
+    <div class="two-col">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">二、按验收月汇总</div>
+          <span class="card-extra">区间 = 全外组线 ~ 全自有线</span>
+        </div>
+        <el-table :data="monthSummaries" style="width:100%">
+          <el-table-column type="index" label="序号" width="55" align="center" />
+          <el-table-column prop="month" label="预计确认月" width="110" />
+          <el-table-column label="家数" width="65" align="center" prop="count" />
+          <el-table-column label="毛额" align="right"><template #default="{ row }"><span class="num">{{ fmt(row.gross, 0) }}</span></template></el-table-column>
+          <el-table-column label="自有线净额" align="right"><template #default="{ row }"><span class="num-green">{{ fmt(row.netOwn, 0) }}</span></template></el-table-column>
+          <el-table-column label="外组线净额" align="right"><template #default="{ row }"><span class="num">{{ fmt(row.netExt, 0) }}</span></template></el-table-column>
+          <el-table-column label="净收入区间" align="right"><template #default="{ row }"><span class="num-pos">{{ fmt(row.netMin, 0) }}~{{ fmt(row.netMax, 0) }}</span></template></el-table-column>
+        </el-table>
+        <div style="margin-top:10px;font-size:11.5px;color:#64748b">
+          仅已到验收/计收阶段的项目计收入；「后续储备」按制度第七条计入「在途预期收益」单列展示，不进入当期收入。
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">三、对 Q4 账本与保本线的影响</div>
+          <span class="card-extra">月固定成本 {{ fmt(fixedMonthly, 0) }}</span>
+        </div>
+        <el-table :data="[
+          { name: '当前 Q4 专项账本结余', val: q4Impact.base, note: '12/31 同步口径，含 12 月预估人力 70,875' },
+          { name: '＋ 12 月 5 家（全自有线）', val: q4Impact.own - q4Impact.base, note: `${q4Impact.decCount} 家 × 28,200，不付分成` },
+          { name: '12 月预测后结余（全自有线）', val: q4Impact.own, note: q4Impact.own >= 0 ? '可转正' : '仍为亏损', cls: 'total-row' },
+          { name: '＋ 12 月 5 家（全外组线）', val: q4Impact.ext - q4Impact.base, note: `${q4Impact.decCount} 家 × 16,920（已扣 40% 分成）` },
+          { name: '12 月预测后结余（全外组线）', val: q4Impact.ext, note: q4Impact.ext >= 0 ? '可转正' : '仍为亏损', cls: 'total-row' }
+        ]" style="width:100%">
+          <el-table-column type="index" label="序号" width="55" align="center" />
+          <el-table-column prop="name" label="项目" min-width="200" />
+          <el-table-column label="金额（元）" width="120" align="right">
+            <template #default="{ row }"><span :class="row.val >= 0 ? 'num-green' : 'num-neg'">{{ row.val >= 0 ? '+' : '' }}{{ fmt(row.val, 0) }}</span></template>
+          </el-table-column>
+          <el-table-column prop="note" label="说明" min-width="200" />
+        </el-table>
+        <div class="calc-bar" style="margin-top:10px">
+          <div class="calc-result" :class="decBreakeven.ownSurplus >= 0 ? 'good' : 'bad'">
+            <div class="calc-big">12 月保本判断：全自有 {{ decBreakeven.ownSurplus >= 0 ? '达标' : '差 ' + fmt(-decBreakeven.ownSurplus, 0) }} ｜ 全外组 {{ decBreakeven.extSurplus >= 0 ? '达标' : '差 ' + fmt(-decBreakeven.extSurplus, 0) }}</div>
+            <div>保本单位数 {{ decBreakeven.minUnits }}；5 家全自有净额 {{ fmt(decBreakeven.ownNet, 0) }}，全外组净额 {{ fmt(decBreakeven.extNet, 0) }}</div>
+          </div>
+        </div>
+        <div class="adjust-actions" style="margin-top:8px;flex-wrap:wrap">
+          <span style="font-size:11.5px;color:#64748b">带入保本测算：</span>
+          <el-button size="small" text type="primary" @click="loadToBreakeven('own')">12 月全按自有</el-button>
+          <el-button size="small" text type="primary" @click="loadToBreakeven('ext')">12 月全按外组</el-button>
+          <el-button size="small" text @click="loadToBreakeven('settled')">仅已定系统</el-button>
+        </div>
+      </div>
+    </div>
+
+    <div class="notice info">
+      <div>
+        <span class="notice-icon">ⓘ</span>
+        <b>制度依据：</b>第十条中小数转研发收益按模拟收益基数计（表内实际 28.2%，制度正文 30%）；第十条第四款区域中小数转交接，交接月起新验收企业按跨组产品分成切分，未另定分成参考原产品组 40%、接手维护组 60%（与第十六条默认产品分成 40% 一致）；
+        第十一条政府验收月份作为收益确认月，反虚报与冲回；计收阶段规则：中小数转预验收通过 50%、政府工信验收 50%，小项目结项一次计入 100%。
+        <b>风险提示：</b>合同额、系统来源、验收月份均为预测假设，实际确认以销售合同、政府验收月份与账本登记为准；制度第十二条质保金 10% 若生效，净收入需再打 9 折（可在上方调质保金比例）。
+      </div>
+    </div>
+    <div class="foot-note"><span>🔗 联动：分成/质保金参数与专项账本、保本测算共用</span><span>数据源：项目总览 13 家项目核对（2026-12-31）</span></div>
+  </div>
+</template>

@@ -13,6 +13,7 @@ import ManDayAnalysis from './views/ManDayAnalysis.vue'
 import ProjectDetail from './views/ProjectDetail.vue'
 import SpecialLedger from './views/SpecialLedger.vue'
 import Breakeven from './views/Breakeven.vue'
+import Forecast from './views/Forecast.vue'
 import { state, init } from './utils/store.js'
 
 const views = {
@@ -26,7 +27,8 @@ const views = {
   'man-day': ManDayAnalysis,
   'project-detail': ProjectDetail,
   'special-ledger': SpecialLedger,
-  'breakeven': Breakeven
+  'breakeven': Breakeven,
+  'forecast': Forecast
 }
 onMounted(init)
 </script>
