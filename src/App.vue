@@ -1,5 +1,5 @@
 <script setup>
-import { onMounted } from 'vue'
+import { onMounted, watch } from 'vue'
 import AppHeader from './components/AppHeader.vue'
 import AppSidebar from './components/AppSidebar.vue'
 import QuarterOverview from './views/QuarterOverview.vue'
@@ -30,7 +30,18 @@ const views = {
   'breakeven': Breakeven,
   'forecast': Forecast
 }
-onMounted(init)
+const readHash = () => window.location.hash.replace(/^#/, '')
+onMounted(() => {
+  init()
+  if (Object.prototype.hasOwnProperty.call(views, readHash())) state.activePage = readHash()
+  window.addEventListener('hashchange', () => {
+    const p = readHash()
+    if (Object.prototype.hasOwnProperty.call(views, p)) state.activePage = p
+  })
+})
+watch(() => state.activePage, (p) => {
+  if (readHash() !== p) window.location.hash = p
+})
 </script>
 <template>
   <div class="app-shell">
