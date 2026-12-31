@@ -275,3 +275,100 @@ export const janBreakeven = computed(() => {
   return { count: rows.length, ownCount: own, extCount: ext, undecided, ownNet, extNet, minUnits,
     ownSurplus: r2(ownNet - fixedMonthly.value), extSurplus: r2(extNet - fixedMonthly.value) }
 })
+
+/* ============ 跨季滚动测算：正利润季末清零，净亏损滚存下季先填平 ============ */
+const ROLL_KEY = 'yunzhi_rollover_v1'
+const rollDefaults = () => ({
+  q4BeginCarry: 0,      // Q4 期初待弥补亏损：Q3 摸底基线不滚亏，制度第二十四条按 0 起算
+  systemMode: 'band',   // band 按行所选/双线区间｜own 全自有｜ext 全外组
+  mergeIntoQ4: false,   // 是否假设把 7 家预计收入提前并入 Q4
+  q1ExtraIncome: 0,     // Q1 其他预计收入
+  q1Months: 3,          // Q1 固定成本月数
+  q1AdaptExtra: 0,      // Q1 其他适配投入
+  q2Income: 0,          // Q2 预计收入
+  q2Months: 3,          // Q2 固定成本月数
+  q2AdaptCost: 0        // Q2 适配投入
+})
+
+function loadRoll() {
+  try {
+    const s = JSON.parse(localStorage.getItem(ROLL_KEY) || 'null')
+    if (s) return { ...rollDefaults(), ...s }
+  } catch {}
+  return rollDefaults()
+}
+
+export const rollover = reactive(loadRoll())
+watch(rollover, (v) => {
+  try { localStorage.setItem(ROLL_KEY, JSON.stringify(v)) } catch {}
+}, { deep: true })
+
+export function resetRollover() {
+  Object.assign(rollover, rollDefaults())
+}
+
+export const ROLL_SYSTEM_MODES = [
+  { id: 'band', label: '按行所选（双线出区间）' },
+  { id: 'own', label: '7 家全自有线' },
+  { id: 'ext', label: '7 家全外组线' }
+]
+
+/** 按制度规则逐季滚动：本季净额先填平期初待弥补亏损，余数为正即本季经营利润（季末清零），为负全额滚存 */
+export const rolloverPlan = computed(() => {
+  const t = forecastTotals.value.counted
+  const monthFixed = fixedMonthly.value
+  const incomeLo = rollover.systemMode === 'own' ? t.netOwn : t.netMin
+  const incomeHi = rollover.systemMode === 'ext' ? t.netExt : t.netMax
+  const adapt = t.adaptCost
+  const merge = !!rollover.mergeIntoQ4
+  const q4Base = Number(ledger.summary.balance) || 0
+  const extra1 = Math.max(0, Number(rollover.q1ExtraIncome) || 0)
+  const extraAdapt1 = Math.max(0, Number(rollover.q1AdaptExtra) || 0)
+  const q1Months = Math.max(0, Number(rollover.q1Months) || 0)
+  const q2Months = Math.max(0, Number(rollover.q2Months) || 0)
+  const q2Income = Math.max(0, Number(rollover.q2Income) || 0)
+  const q2Adapt = Math.max(0, Number(rollover.q2AdaptCost) || 0)
+  const specs = [
+    { key: 'q4', label: '2026 Q4',
+      incomeLo: r2(q4Base + (merge ? incomeLo : 0)), incomeHi: r2(q4Base + (merge ? incomeHi : 0)),
+      fixed: 0, adapt: merge ? adapt : 0,
+      note: merge ? '专项账本结余 ＋ 7 家预计收入（假设提前并入，适配投入同步计入）'
+        : '专项账本结余（已含全季人力／AI／分成／跨组支援）' },
+    { key: 'q1', label: '2027 Q1',
+      incomeLo: r2((merge ? 0 : incomeLo) + extra1), incomeHi: r2((merge ? 0 : incomeHi) + extra1),
+      fixed: r2(monthFixed * q1Months), adapt: r2((merge ? 0 : adapt) + extraAdapt1),
+      note: merge ? '7 家收入已并入 Q4，本季仅列其他预计收入'
+        : `7 家预计收入${rollover.systemMode === 'band' ? '（双线出区间）' : ''} ＋ 其他收入` },
+    { key: 'q2', label: '2027 Q2',
+      incomeLo: q2Income, incomeHi: q2Income,
+      fixed: r2(monthFixed * q2Months), adapt: q2Adapt,
+      note: '待验收储备／新增项目收入，可逐项填入' }
+  ]
+  let carryLo = Math.max(0, Number(rollover.q4BeginCarry) || 0)
+  let carryHi = carryLo
+  const step = (income, fixed, adaptCost, carry) => {
+    const net = r2(income - fixed - adaptCost)
+    const after = r2(net - carry)
+    return { net, fill: r2(Math.min(carry, Math.max(0, net))),
+      profit: r2(Math.max(0, after)), endCarry: r2(Math.max(0, -after)) }
+  }
+  const b = (lo, hi) => ({ lo: r2(lo), hi: r2(hi), same: Math.abs(lo - hi) < 0.005 })
+  const quarters = specs.map(s => {
+    const prevLo = carryLo, prevHi = carryHi
+    const lo = step(s.incomeLo, s.fixed, s.adapt, prevLo)
+    const hi = step(s.incomeHi, s.fixed, s.adapt, prevHi)
+    carryLo = lo.endCarry
+    carryHi = hi.endCarry
+    return {
+      key: s.key, label: s.label, note: s.note,
+      beginCarry: b(prevLo, prevHi),
+      income: b(s.incomeLo, s.incomeHi),
+      fixed: { lo: s.fixed, hi: s.fixed, same: true },
+      adapt: { lo: s.adapt, hi: s.adapt, same: true },
+      fill: b(lo.fill, hi.fill),
+      profit: b(lo.profit, hi.profit),
+      endCarry: b(lo.endCarry, hi.endCarry)
+    }
+  })
+  return quarters
+})

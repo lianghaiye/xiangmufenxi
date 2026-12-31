@@ -7,11 +7,13 @@ import { scenario } from '../utils/scenario.js'
 import {
   forecast, FORECAST_SYSTEMS, TIERS, forecastRows, batchSummaries,
   monthSummaries, forecastTotals, janImpact, janBreakeven, fixedMonthly, adaptRisk,
+  rollover, rolloverPlan, ROLL_SYSTEM_MODES, resetRollover,
   resetForecast, addForecastRow, removeForecastRow, setTier, updateForecastRow
 } from '../utils/forecast.js'
 
 const fmt = (v, d = 2) => Number(v || 0).toLocaleString('zh-CN', { minimumFractionDigits: d, maximumFractionDigits: d })
 const rangeText = (min, max) => fmt(min, 0) + ' ~ ' + fmt(max, 0)
+const bandText = (v) => v.same ? fmt(v.lo, 0) : rangeText(v.lo, v.hi)
 const kpiSum = (rows) => {
   const bothRows = rows.filter(r => r.both)
   const fixedWarranty = rows.filter(r => !r.both).reduce((a, b) => a + (b.warrantyCost || 0), 0)
@@ -114,6 +116,21 @@ function exportCsv() {
   rows.push(['【1 月预测叠加 Q4 结余】'])
   rows.push(['当前 Q4 结余', janImpact.value.base, '1月预测后(全自有线)', janImpact.value.own, '1月预测后(全外组线)', janImpact.value.ext])
   downloadCsv('泵小智_预测收入清单.csv', Array.from({ length: 23 }, (_, i) => '列' + (i + 1)), rows)
+}
+
+function exportRolloverCsv() {
+  const rows = []
+  rows.push(['泵小智 · 跨季滚动测算（正利润季末清零，净亏损滚存下季先填平）'])
+  rows.push(['7 家系统口径', ROLL_SYSTEM_MODES.find(m => m.id === rollover.systemMode)?.label,
+    '预计收入是否并入 Q4', rollover.mergeIntoQ4 ? '是（假设口径）' : '否（按制度第十一条归 2027-01）',
+    'Q4 期初待弥补亏损', rollover.q4BeginCarry, '月固定成本', fixedMonthly.value])
+  rows.push([])
+  rows.push(['季度', '期初待弥补亏损', '本季收入', '固定成本', '适配投入', '填平亏损', '本季经营利润(季末清零)', '期末滚存亏损', '说明'])
+  rolloverPlan.value.forEach(q => rows.push([
+    q.label, bandText(q.beginCarry), bandText(q.income), bandText(q.fixed),
+    bandText(q.adapt), bandText(q.fill), bandText(q.profit), bandText(q.endCarry), q.note
+  ]))
+  downloadCsv('泵小智_跨季滚动测算.csv', Array.from({ length: 9 }, (_, i) => '列' + (i + 1)), rows)
 }
 </script>
 
@@ -373,6 +390,82 @@ function exportCsv() {
           <el-button size="small" text type="primary" @click="loadToBreakeven('own')">1 月全按自有</el-button>
           <el-button size="small" text type="primary" @click="loadToBreakeven('ext')">1 月全按外组</el-button>
           <el-button size="small" text @click="loadToBreakeven('settled')">仅已定系统</el-button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">四、跨季滚动测算 <span class="tag-soft tag-purple">Q4 → Q1 → Q2</span></div>
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+          <span class="card-extra">正利润季末清零 ｜ 净亏损滚存下季先填平 ｜ Q4 期初待弥补按 0 起算</span>
+          <el-button size="small" @click="exportRolloverCsv">↓ 导出 CSV</el-button>
+          <el-button size="small" text @click="resetRollover">↺ 恢复默认</el-button>
+        </div>
+      </div>
+      <div class="adjust-bar">
+        <div class="adjust-actions">
+          <span>7 家系统口径</span>
+          <el-radio-group v-model="rollover.systemMode" size="small">
+            <el-radio-button v-for="m in ROLL_SYSTEM_MODES" :key="m.id" :value="m.id">{{ m.label }}</el-radio-button>
+          </el-radio-group>
+          <el-switch v-model="rollover.mergeIntoQ4" size="small" active-text="并入 Q4" inactive-text="归 Q1" />
+          <span>Q4 期初待弥补</span>
+          <el-input-number v-model="rollover.q4BeginCarry" :min="0" :step="10000" :controls="false" size="small" class="money-input" />
+        </div>
+      </div>
+      <div class="adjust-bar" style="margin-top:-6px">
+        <div class="adjust-actions">
+          <span>Q1 其他收入</span>
+          <el-input-number v-model="rollover.q1ExtraIncome" :min="0" :step="10000" :controls="false" size="small" class="money-input" />
+          <span>Q1 月数</span>
+          <el-input-number v-model="rollover.q1Months" :min="0" :max="12" :step="1" size="small" class="small-num" />
+          <span>Q1 其他适配</span>
+          <el-input-number v-model="rollover.q1AdaptExtra" :min="0" :step="10000" :controls="false" size="small" class="money-input" />
+          <span>Q2 预计收入</span>
+          <el-input-number v-model="rollover.q2Income" :min="0" :step="10000" :controls="false" size="small" class="money-input" />
+          <span>Q2 月数</span>
+          <el-input-number v-model="rollover.q2Months" :min="0" :max="12" :step="1" size="small" class="small-num" />
+          <span>Q2 适配投入</span>
+          <el-input-number v-model="rollover.q2AdaptCost" :min="0" :step="10000" :controls="false" size="small" class="money-input" />
+        </div>
+      </div>
+      <el-table :data="rolloverPlan" style="width:100%" size="small">
+        <el-table-column type="index" label="序号" width="55" align="center" />
+        <el-table-column prop="label" label="季度" width="95" />
+        <el-table-column label="期初待弥补亏损" align="right">
+          <template #default="{ row }"><span :class="row.beginCarry.lo ? 'num-neg' : 'empty-val'">{{ bandText(row.beginCarry) }}</span></template>
+        </el-table-column>
+        <el-table-column label="本季收入" align="right">
+          <template #default="{ row }"><span :class="!row.income.lo && !row.income.hi ? 'empty-val' : row.income.lo < 0 ? 'num-neg' : 'num-pos'">{{ bandText(row.income) }}</span></template>
+        </el-table-column>
+        <el-table-column label="固定成本" align="right">
+          <template #default="{ row }"><span :class="row.fixed.lo ? 'num-neg' : 'empty-val'">{{ bandText(row.fixed) }}</span></template>
+        </el-table-column>
+        <el-table-column label="适配投入" align="right">
+          <template #default="{ row }"><span :class="row.adapt.lo ? 'num-neg' : 'empty-val'">{{ bandText(row.adapt) }}</span></template>
+        </el-table-column>
+        <el-table-column label="填平亏损" align="right">
+          <template #default="{ row }"><span :class="row.fill.lo ? 'num-neg' : 'empty-val'">{{ bandText(row.fill) }}</span></template>
+        </el-table-column>
+        <el-table-column label="本季经营利润(季末清零)" min-width="155" align="right">
+          <template #default="{ row }"><span :class="row.profit.lo ? 'num-green' : 'empty-val'">{{ bandText(row.profit) }}</span></template>
+        </el-table-column>
+        <el-table-column label="期末滚存亏损" align="right">
+          <template #default="{ row }"><span :class="row.endCarry.lo ? 'num-neg' : 'empty-val'">{{ bandText(row.endCarry) }}</span></template>
+        </el-table-column>
+        <el-table-column prop="note" label="口径说明" min-width="220">
+          <template #default="{ row }"><span class="cell-desc" :title="row.note">{{ row.note }}</span></template>
+        </el-table-column>
+      </el-table>
+      <div class="notice info" style="margin-top:10px">
+        <div>
+          <span class="notice-icon">ⓘ</span>
+          <b>滚动规则：</b>本季净额 = 本季收入 − 固定成本 − 适配投入；先扣「期初待弥补亏损」，<b>有剩余记为本季经营利润、季末清零</b>（不带入下季），<b>不足则差额全额滚存为下季期初待弥补亏损</b>。
+          制度第二十四／细则第二十五条：Q3 摸底基线不滚亏，Q4 期初待弥补按 0 起算，自 Q4 起净亏严格滚入下季。
+          当前路径：<b>{{ rollover.mergeIntoQ4 ? '假设把 7 家并入 Q4（Q4 转正后季末清零，Q1 不再有这 7 家收入）' : '按制度 7 家收入归 2027-01（Q4 亏损滚入 Q1 先填平）' }}</b>；
+          Q4 期末滚存 <b>{{ bandText(rolloverPlan[0].endCarry) }}</b>，滚入 Q1 待弥补 <b>{{ bandText(rolloverPlan[1].beginCarry) }}</b>。
+          上方逐行「系统来源／质保金／预估适配人天」改动会实时联动本表；月固定成本 {{ fmt(fixedMonthly, 0) }} 随专项账本、保本测算参数同步。
         </div>
       </div>
     </div>
