@@ -1,7 +1,7 @@
 import { reactive, computed, watch } from 'vue'
 import { ledger } from './store.js'
 
-const STORAGE_KEY = 'yunzhi_ledger_system_scenario_v1'
+const STORAGE_KEY = 'yunzhi_ledger_system_scenario_v2'
 
 export const SYSTEMS = [
   { id: 'own1', label: '自有系统 A', short: '自有A', color: 'tag-green' },
@@ -10,9 +10,9 @@ export const SYSTEMS = [
 ]
 
 const defaults = () => ({
-  shareRate: 50,          // 使用外组系统时付给对方的比例(%)
+  shareRate: 40,          // 使用外组系统时付给对方的比例(%)，与 12/31 表内核对口径一致
   warrantyRate: 0,        // 质保金预留比例(%)，制度第十二条待审定
-  incomeMap: {},          // 项目 -> 系统ID，默认全部自有系统A（保持原账本口径）
+  incomeMap: {},          // 项目 -> 系统ID；为空则按表内实际分成计，仅显式切换后走模拟口径
   hrMonthly: 63379.73,    // 本组人工月成本：2026Q4 月均（10–11 实报 + 12 月预估）
   aiMonthly: 1341.92,     // AI 月成本：12月升级后水平
   baseIncome: 28200,      // 10万标准中小数转项目技术部模拟收入
@@ -51,15 +51,22 @@ export function resetScenario() {
   for (const k of Object.keys(d)) scenario[k] = d[k]
 }
 
-export const systemOf = (project) => scenario.incomeMap[project] || 'own1'
+/** 默认按表内实际分成推断系统来源；用户显式切换后按 incomeMap 模拟 */
+export const systemOf = (project) => {
+  if (Object.prototype.hasOwnProperty.call(scenario.incomeMap, project)) return scenario.incomeMap[project]
+  const row = ledger.incomes.find(r => r.project === project)
+  return row && Number(row.actualShare) > 0 ? 'ext' : 'own1'
+}
 
 export function setSystemOf(project, id) {
   scenario.incomeMap[project] = id
 }
 
+export const isSimulated = (project) => Object.prototype.hasOwnProperty.call(scenario.incomeMap, project)
+
 const r2 = (v) => Math.round((Number(v) || 0) * 100) / 100
 
-/** 专项账本收入按系统来源拆分：毛收入、分成支出、质保金、净收入 */
+/** 专项账本收入按系统来源拆分：默认表内实际分成，显式切换后走模拟比例 */
 export const scenarioIncomes = computed(() => {
   const share = Number(scenario.shareRate) / 100
   const warranty = Number(scenario.warrantyRate) / 100
@@ -67,7 +74,9 @@ export const scenarioIncomes = computed(() => {
     const sysId = systemOf(row.project)
     const sys = SYSTEMS.find(s => s.id === sysId) || SYSTEMS[0]
     const gross = Number(row.amount) || 0
-    const shareCost = sysId === 'ext' ? r2(gross * share) : 0
+    const shareCost = isSimulated(row.project)
+      ? (sysId === 'ext' ? r2(gross * share) : 0)
+      : r2(row.actualShare || 0)
     const afterShare = r2(gross - shareCost)
     const warrantyCost = r2(afterShare * warranty)
     const net = r2(afterShare - warrantyCost)
@@ -82,8 +91,9 @@ export const scenarioIncomeTotals = computed(() => {
     share: r2(rows.reduce((a, b) => a + b.shareCost, 0)),
     warranty: r2(rows.reduce((a, b) => a + b.warrantyCost, 0)),
     net: r2(rows.reduce((a, b) => a + b.net, 0)),
-    extCount: rows.filter(r => r.sysId === 'ext').length,
-    ownCount: rows.filter(r => r.sysId !== 'ext').length
+    extCount: rows.filter(r => r.sysId === 'ext' && r.gross > 0).length,
+    ownCount: rows.filter(r => r.sysId !== 'ext' && r.gross > 0).length,
+    shareCount: rows.filter(r => r.shareCost > 0).length
   }
 })
 

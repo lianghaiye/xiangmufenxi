@@ -102,19 +102,19 @@ const personRows = computed(() => {
 })
 
 const summaryRows = computed(() => [
-  { name: '一、专项收入（毛额，修正优先）', amount: incTotals.value.gross, note: `红框 ${d.incomes.length} 项，有修正记修正、无修正记原记（已剔除华尊环保 28,200；长一 10,000 暂按人工修正口径保留）`, cls: 'num-pos' },
-  { name: `减：外组系统产品分成（${incTotals.value.extCount} 项 × ${scenario.shareRate}%）`, amount: -incTotals.value.share,
-    note: incTotals.value.extCount ? '仅「外组系统（需分成）」项目计入；自有系统不分成' : `当前 ${d.incomes.length} 项均为自有系统，暂无分成支出`, cls: 'num-neg' },
+  { name: '一、项目收入（毛额）', amount: incTotals.value.gross, note: `泵小智 Q4 全部项目收入 ${d.incomes.length} 笔（含 12/31 补记翊德博；华尊环保、顶立农业按移交前归属记 0）`, cls: 'num-pos' },
+  { name: `减：产品分成支出（${incTotals.value.shareCount} 笔）`, amount: -incTotals.value.share,
+    note: incTotals.value.shareCount ? '移交后验收项目按原产品组 40% 付 F4.5：汇新/锦程隆达/乐鹏伟各 5,640，长城/翊德博各 11,280；切换系统来源可做假设测算' : '当前无产品分成支出', cls: 'num-neg' },
   ...(incTotals.value.warranty > 0 ? [{ name: `减：质保金预留（${scenario.warrantyRate}%）`, amount: -incTotals.value.warranty, note: '制度第十二条，待审定生效', cls: 'num-neg' }] : []),
-  { name: '二、专项净收入', amount: incTotals.value.net, note: `毛额 − 分成 − 质保金 = ${amt4(incTotals.value.net)}`, cls: 'num-pos' },
+  { name: '二、专项净收入', amount: incTotals.value.net, note: `毛额 − 产品分成 − 质保金 = ${amt4(incTotals.value.net)}`, cls: 'num-pos' },
   { name: '减：本组人力支出', amount: -s.hrCost, note: '10–12 月月表口径（12 月为预估，待月度填报替换）', cls: 'num-neg' },
   { name: '减：本组 AI 支出', amount: -s.aiCost, note: `10/11 月实付 + 12 月预提 ${money(d.aiItems.find(x => x.month === '12')?.amount || 0)}`, cls: 'num-neg' },
   { name: `减：跨组支援支出（按计入人天，${d.purchases.length} 笔）`, amount: -purchaseCost.value,
     note: adjustedCount.value
       ? `原 ${amt4(origPurchaseCost.value)} − 剔除 ${amt4(removedAmount.value)}（${adjustedCount.value} 笔 / ${removedDays.value} 人天）＝ 计入 ${amt4(purchaseCost.value)}`
       : '与「支出明细」逐笔一致；购买金额含 5% 上浮', cls: 'num-neg' },
-  { name: '三、专项支出合计', amount: -expense.value, note: `精确值 ${amt4(expense.value)}`, cls: '' },
-  { name: '四、账本结余（按系统口径）', amount: balance.value, note: `精确值 ${amt4(balance.value)}；正数为盈利`, cls: balance.value >= 0 ? 'num-green' : 'num-neg' }
+  { name: '三、专项支出合计', amount: -round4(incTotals.value.share + incTotals.value.warranty + expense.value), note: `含分成与质保金，精确值 ${amt4(round4(incTotals.value.share + incTotals.value.warranty + expense.value))}`, cls: '' },
+  { name: '四、账本结余', amount: balance.value, note: `精确值 ${amt4(balance.value)}；与「季度结算」泵小智 Q4 利润一致（正数为盈利）`, cls: balance.value >= 0 ? 'num-green' : 'num-neg' }
 ])
 
 function setDays(row, val) {
@@ -156,6 +156,11 @@ function exportCsv() {
   rows.push(['日期', '金额', '说明'])
   for (const r of d.aiItems) rows.push([r.date, r.amount, r.note])
   rows.push([])
+  rows.push([`【产品分成支出明细（${d.shareCosts.length} 笔，付 F4.5）】`])
+  rows.push(['日期', '对应项目', '分成比例', '金额', '说明'])
+  for (const r of d.shareCosts) rows.push([r.date, r.project, r.rate * 100 + '%', r.amount, r.note])
+  rows.push(['合计', '', '', s.shareCost, ''])
+  rows.push([])
   rows.push([`【跨组支援支出（${d.purchases.length} 笔，按计入人天）】`])
   rows.push(['月份', '人员', '售出组', '原人天', '计入人天', '购买单价', '底数收入', '原购买金额', '计入金额', '剔除金额', '调整原因', '备注'])
   for (const r of purchaseRows.value) rows.push([r.month, r.person, r.sellerGroup, r.origDays, r.days, r.buyUnitPrice, r.base, r.origAmount, r.amount, r.removedAmount, r.reason, r.note])
@@ -176,7 +181,7 @@ function exportCsv() {
     <div class="page-head">
       <div>
         <div class="page-title">专项账本 · 泵小智 2026 Q4 <span v-if="notes.length" class="tag-soft tag-blue">{{ notes.length }} 条备注</span></div>
-        <div class="page-sub">仅计红框项目收入（修正优先，可按三套系统切换分成口径）＋ 本组人力与 AI ＋ 支出明细全部 {{ d.purchases.length }} 笔跨组支援支出（可调整计入人天）｜数据同步 2026-12-31</div>
+        <div class="page-sub">按飞书表全量同步：Q4 全部 {{ d.incomes.length }} 笔项目收入 ＋ 产品分成、本组人力、AI 与 {{ d.purchases.length }} 笔跨组支援支出（可调整计入人天）｜数据同步 2026-12-31 17:18</div>
       </div>
       <div style="display:flex;gap:8px">
         <el-button type="primary" plain size="small" @click="state.activePage = 'breakeven'">→ 保本测算</el-button>
@@ -185,16 +190,16 @@ function exportCsv() {
     </div>
 
     <div class="kpi-grid">
-      <KpiCard label="专项净收入（按系统口径）" :value="incTotals.net"
+      <KpiCard label="专项净收入（扣分成后）" :value="incTotals.net"
         :foot="`毛额 ${money(incTotals.gross)} − 分成 ${money(incTotals.share)} − 质保金 ${money(incTotals.warranty)}`"
         icon="▣" color="#10b981" bg="#e6f9f2" />
       <KpiCard label="本组人力 + AI" :value="s.hrCost + s.aiCost"
         :foot="`人力 ${money(s.hrCost)} ＋ AI ${money(s.aiCost)}`"
         icon="◉" color="#2563eb" bg="#eaf2ff" />
-      <KpiCard label="跨组支援支出（计入）" :value="purchaseCost"
-        :foot="adjustedCount ? `${d.purchases.length} 笔 · 已调 ${adjustedCount} 笔 / 剔除 ${amt4(removedAmount)}` : `${d.purchases.length} 笔 · 与支出明细一致`"
+      <KpiCard label="产品分成 + 跨组支援（计入）" :value="round4(incTotals.share + purchaseCost)"
+        :foot="`分成 ${money(incTotals.share)} ＋ 外援 ${money(purchaseCost)}${adjustedCount ? `（已调 ${adjustedCount} 笔）` : ''}`"
         icon="⇄" color="#8b5cf6" bg="#f2ecff" />
-      <KpiCard label="专项账本结余（按系统口径）" :value="balance"
+      <KpiCard label="专项账本结余" :value="balance"
         :foot="(balance >= 0 ? '盈利' : '亏损') + ' · 精确值 ' + amt4(balance)"
         :icon="balance >= 0 ? '✓' : '!'" :color="balance >= 0 ? '#0d9488' : '#dc2626'"
         :bg="balance >= 0 ? '#e6f7f5' : '#fef2f2'" />
@@ -203,32 +208,31 @@ function exportCsv() {
     <div class="adjust-bar">
       <div>
         <span class="notice-icon">◈</span>
-        <b>三套系统口径：</b>两套自有系统（A/B）不分成，一套外组系统需按
+        <b>分成口径：</b>默认按 12/31 飞书表实际分成计（{{ d.shareCosts.length }} 笔共 {{ money(s.shareCost) }}，移交后项目付 F4.5 40%）。若要假设测算三套系统，可调整
         <el-input-number v-model="scenario.shareRate" :min="0" :max="100" :step="5" size="small" class="pct-input" />%
-        付对方分成。在下方「收入明细」逐项切换系统来源，分成与结余实时重算。
+        并在「收入明细」逐项切换系统来源。
       </div>
       <div class="adjust-actions">
         <span class="tag-soft tag-orange">外组 {{ incTotals.extCount }} 项 / 分成 {{ money(incTotals.share) }}</span>
         <span class="tag-soft tag-gray">质保金 <el-input-number v-model="scenario.warrantyRate" :min="0" :max="30" :step="5" size="small" class="pct-input" />%</span>
         <el-button size="small" text type="primary" @click="d.incomes.forEach(r => setSystemOf(r.project, 'own1'))">全部自有</el-button>
         <el-button size="small" text type="primary" @click="d.incomes.forEach(r => setSystemOf(r.project, 'ext'))">全部外组</el-button>
-        <el-button size="small" text @click="resetScenario">↺ 恢复默认</el-button>
+        <el-button size="small" text @click="resetScenario">↺ 恢复表内实际分成</el-button>
       </div>
     </div>
 
     <div class="notice info">
       <div>
         <span class="notice-icon">ⓘ</span>
-        口径：收入仅取红框 {{ d.incomes.length }} 项（已剔除华尊环保 28,200.00），<b>计入金额＝有修正金额记修正金额，无修正记原记收入</b>（淄泵按 12/25 全额计收 28,200；长一 10,000 在 12/28 表内核对已置 0，现按您原人工修正口径保留，可随时剔除）。
-        支出为本组 Q4 人力（10–11 月实报＋12 月预估 {{ money(s.hrCost - s.hrDetailCost) }}）＋AI＋<b>「支出明细」全部 {{ d.purchases.length }} 笔跨组支援支出</b>（精确合计 {{ amt4(origPurchaseCost) }} 元）；衡阳 11/16 移交前的外援成本已按表内核对划回 F4.5。
-        <b>计入人天调整：</b>在第五块「跨组支援支出明细」中可直接调整「计入人天」，系统按「计入人天 × 购买单价」自动重算计入金额、支出合计与结余，调整结果保存在本浏览器，可随时恢复。
-        <b>系统来源口径：</b>默认 {{ d.incomes.length }} 项均按「自有系统 A」计；若某项使用外组系统，在收入明细中切换为「外组系统」即自动扣减产品分成，结余同步重算。
+        口径：按 12/31 飞书表全量同步，收入为泵小智 Q4 全部 {{ d.incomes.length }} 笔项目收入 <b>{{ money(incTotals.gross) }}</b> 元（华尊环保、顶立农业按 11/16 移交前归属记 0；长一表内已置 0 剔除；含 12/31 补记翊德博 28,200）。
+        支出为本组 Q4 人力 {{ money(s.hrCost) }}（10–11 月实报＋12 月预估 {{ money(s.hrDiff) }}）＋ AI {{ money(s.aiCost) }} ＋ <b>产品分成 {{ money(s.shareCost) }}</b>（{{ d.shareCosts.length }} 笔，40% 付 F4.5）＋ <b>跨组支援 {{ d.purchases.length }} 笔</b>（原合计 {{ amt4(origPurchaseCost) }} 元，含 5% 上浮）。
+        <b>计入人天调整：</b>在第六块「跨组支援支出明细」中可直接调整「计入人天」，按「计入人天 × 购买单价」自动重算；结果保存在本浏览器，可随时恢复。结余与「季度结算」泵小智 Q4 利润一致。
       </div>
     </div>
 
     <div class="card">
       <div class="card-header">
-        <div class="card-title">一、专项收入明细 <span class="tag-soft tag-green">{{ d.incomes.length }} 项</span></div>
+        <div class="card-title">一、项目收入明细 <span class="tag-soft tag-green">{{ d.incomes.length }} 笔</span></div>
         <span class="card-extra">毛额 {{ money(incTotals.gross) }} − 分成 {{ money(incTotals.share) }} − 质保金 {{ money(incTotals.warranty) }} ＝ 净收入 {{ money(incTotals.net) }} 元</span>
       </div>
       <el-table :data="scenarioIncomes" style="width:100%">
@@ -319,7 +323,25 @@ function exportCsv() {
 
     <div class="card">
       <div class="card-header">
-        <div class="card-title">五、跨组支援支出明细 · 计入人天调整 <span class="tag-soft tag-purple">{{ d.purchases.length }} 笔</span></div>
+        <div class="card-title">五、产品分成支出明细 <span class="tag-soft tag-orange">{{ d.shareCosts.length }} 笔</span></div>
+        <span class="card-extra">合计 {{ money(s.shareCost) }} 元 · 移交后验收项目按 40% 付 F4.5</span>
+      </div>
+      <el-table :data="d.shareCosts" style="width:100%">
+        <el-table-column type="index" label="序号" width="60" align="center" />
+        <el-table-column prop="date" label="日期" width="110" />
+        <el-table-column prop="project" label="对应项目" width="130" />
+        <el-table-column label="分成比例" width="100" align="right"><template #default="{ row }">{{ row.rate * 100 }}%</template></el-table-column>
+        <el-table-column label="金额" width="110" align="right"><template #default="{ row }"><span class="num-neg">{{ money(row.amount) }}</span></template></el-table-column>
+        <el-table-column label="说明" min-width="360"><template #default="{ row }"><span class="cell-desc">{{ row.note }}</span></template></el-table-column>
+        <template #append>
+          <div class="table-foot-total">产品分成合计 <b>{{ money(s.shareCost) }} 元</b>（收入明细已按项目扣除，此处仅作明细核对）</div>
+        </template>
+      </el-table>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">六、跨组支援支出明细 · 计入人天调整 <span class="tag-soft tag-purple">{{ d.purchases.length }} 笔</span></div>
         <div class="card-extra">
           原购买金额 {{ amt4(origPurchaseCost) }} 元
           <template v-if="adjustedCount"> → <b>计入 {{ amt4(purchaseCost) }} 元</b> · 剔除 {{ amt4(removedAmount) }} 元</template>
@@ -385,7 +407,7 @@ function exportCsv() {
 
     <div class="card">
       <div class="card-header">
-        <div class="card-title">六、专项账本汇总</div>
+        <div class="card-title">七、专项账本汇总</div>
         <span class="card-extra">单位 / 元</span>
       </div>
       <el-table :data="summaryRows" style="width:100%">
@@ -400,7 +422,7 @@ function exportCsv() {
 
     <div class="card">
       <div class="card-header">
-        <div class="card-title">七、我的备注 <span class="tag-soft tag-blue">{{ notes.length }} 条</span></div>
+        <div class="card-title">八、我的备注 <span class="tag-soft tag-blue">{{ notes.length }} 条</span></div>
         <span class="card-extra">记录核算口径、争议说明等，保存在本浏览器，可随时删除</span>
       </div>
       <div class="note-editor">
