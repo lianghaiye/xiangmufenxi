@@ -19,6 +19,7 @@ export const TIERS = [
 
 const defaults = () => ({
   simRate: 28.2,        // 模拟收益基数 / 合同金额（%）：表内实际 28.2，制度第十条 30
+  warrantyRate: 10,     // 质保金预留比例（%）：制度第十二条，预测默认按 10% 扣减
   undecidedAs: 'both',  // 未定系统的计入口径：both 区间 / own 自有线 / ext 外组线
   rows: JSON.parse(JSON.stringify(raw.projects))
 })
@@ -29,6 +30,7 @@ function load() {
     if (!saved) return defaults()
     return {
       simRate: Number.isFinite(Number(saved.simRate)) ? Number(saved.simRate) : 28.2,
+      warrantyRate: Number.isFinite(Number(saved.warrantyRate)) ? Number(saved.warrantyRate) : 10,
       undecidedAs: ['both', 'own', 'ext'].includes(saved.undecidedAs) ? saved.undecidedAs : 'both',
       rows: Array.isArray(saved.rows) && saved.rows.length ? saved.rows : defaults().rows
     }
@@ -43,6 +45,7 @@ watch(forecast, (v) => {
 export function resetForecast() {
   const d = defaults()
   forecast.simRate = d.simRate
+  forecast.warrantyRate = d.warrantyRate
   forecast.undecidedAs = d.undecidedAs
   forecast.rows = d.rows
 }
@@ -72,23 +75,29 @@ const batchOf = (id) => raw.batches.find(b => b.id === id) || raw.batches[2]
 export const forecastRows = computed(() => {
   const rate = Number(forecast.simRate) / 100
   const share = Number(scenario.shareRate) / 100
-  const warranty = Number(scenario.warrantyRate) / 100
+  const warranty = Number(forecast.warrantyRate) / 100
   return forecast.rows.map((row, idx) => {
     const b = batchOf(row.batch)
     const contract = Math.max(0, Number(row.contract) || 0)
     const base = r2(contract * rate)
     const gross = r2(base * Number(b.stageRate))
     const shareCost = row.system === 'ext' ? r2(gross * share) : 0
-    const netOwn = r2(gross * (1 - warranty))
-    const netExt = r2(gross * (1 - share) * (1 - warranty))
+    const afterShareExt = r2(gross - shareCost)
+    const warrantyOwn = r2(gross * warranty)
+    const warrantyExt = r2(afterShareExt * warranty)
+    const netOwn = r2(gross - warrantyOwn)
+    const netExt = r2(afterShareExt - warrantyExt)
     const settled = row.system !== 'undecided'
     const net = settled ? (row.system === 'ext' ? netExt : netOwn)
       : forecast.undecidedAs === 'own' ? netOwn
       : forecast.undecidedAs === 'ext' ? netExt : null
+    const warrantyCost = settled ? (row.system === 'ext' ? warrantyExt : warrantyOwn)
+      : forecast.undecidedAs === 'ext' ? warrantyExt : warrantyOwn
     return {
       ...row, seq: idx + 1, batchLabel: b.label, month: b.month, stage: b.stage,
       stageRate: Number(b.stageRate), counted: b.counted, contract, base, gross,
-      shareCost, netOwn, netExt, net, settled,
+      shareCost, afterShareExt, warrantyOwn, warrantyExt, warrantyCost,
+      netOwn, netExt, net, settled,
       netMin: settled ? Math.min(netOwn, netExt) : netExt,
       netMax: settled ? Math.max(netOwn, netExt) : netOwn,
       sysLabel: (FORECAST_SYSTEMS.find(s => s.id === row.system) || FORECAST_SYSTEMS[0]).short,
@@ -102,12 +111,18 @@ function sumRows(rows) {
   const gross = r2(rows.reduce((a, b) => a + b.gross, 0))
   const shareRate = Number(scenario.shareRate) / 100
   const shareCost = r2(rows.reduce((a, b) => a + (b.settled ? b.shareCost : r2(b.gross * shareRate)), 0))
+  const warrantyOwn = r2(rows.reduce((a, b) => a + b.warrantyOwn, 0))
+  const warrantyExt = r2(rows.reduce((a, b) => a + b.warrantyExt, 0))
+  const warrantyCost = rows.every(r => r.settled)
+    ? r2(rows.reduce((a, b) => a + b.warrantyCost, 0))
+    : (forecast.undecidedAs === 'ext' ? warrantyExt : warrantyOwn)
   const netOwn = r2(rows.reduce((a, b) => a + b.netOwn, 0))
   const netExt = r2(rows.reduce((a, b) => a + b.netExt, 0))
   const netChosen = rows.every(r => r.settled)
     ? r2(rows.reduce((a, b) => a + b.net, 0))
     : (forecast.undecidedAs === 'own' ? netOwn : forecast.undecidedAs === 'ext' ? netExt : null)
-  return { count, gross, shareCost, netOwn, netExt, netChosen,
+  return { count, gross, shareCost, warrantyOwn, warrantyExt, warrantyCost,
+    netOwn, netExt, netChosen,
     netMin: Math.min(netOwn, netExt), netMax: Math.max(netOwn, netExt) }
 }
 
@@ -157,7 +172,7 @@ export const decBreakeven = computed(() => {
   const own = rows.filter(r => r.settled && r.system !== 'ext').length
   const ext = rows.filter(r => r.settled && r.system === 'ext').length
   const undecided = rows.filter(r => !r.settled).length
-  const unit = r2(Number(scenario.baseIncome) * (1 - Number(scenario.shareRate) / 100) * (1 - Number(scenario.warrantyRate) / 100)) || 1
+  const unit = r2(Number(scenario.baseIncome) * (1 - Number(scenario.shareRate) / 100) * (1 - Number(forecast.warrantyRate) / 100)) || 1
   const minUnits = Math.ceil(fixedMonthly.value / unit)
   return { ownCount: own, extCount: ext, undecided, ownNet, extNet, minUnits,
     ownSurplus: r2(ownNet - fixedMonthly.value), extSurplus: r2(extNet - fixedMonthly.value) }

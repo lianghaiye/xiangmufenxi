@@ -25,7 +25,7 @@ const kpiValue = (s) => {
 const kpiFoot = (s) => {
   if (!s || !s.count) return '暂无项目'
   const undecided = forecastRows.value.filter(r => r.batch === s.id && !r.settled).length
-  return `自有线 ${fmt(s.netOwn, 0)} ／ 外组线 ${fmt(s.netExt, 0)}` + (undecided ? ` · ${undecided} 家未定` : '')
+  return `自有线 ${fmt(s.netOwn, 0)} ／ 外组线 ${fmt(s.netExt, 0)} · 扣质保金 ${fmt(s.warrantyExt, 0)}~${fmt(s.warrantyOwn, 0)}` + (undecided ? ` · ${undecided} 家未定` : '')
 }
 
 function loadToBreakeven(mode) {
@@ -47,29 +47,30 @@ function loadToBreakeven(mode) {
 function exportCsv() {
   const rows = []
   rows.push(['泵小智 · 预测收入清单'])
-  rows.push(['模拟收益系数(%)', forecast.simRate, '外组分成比例(%)', scenario.shareRate, '质保金(%)', scenario.warrantyRate,
+  rows.push(['模拟收益系数(%)', forecast.simRate, '外组分成比例(%)', scenario.shareRate, '质保金预留(%)', forecast.warrantyRate,
     '未定归属', forecast.undecidedAs === 'both' ? '双线区间' : forecast.undecidedAs === 'own' ? '全自有线' : '全外组线'])
   rows.push([])
   rows.push(['【项目明细】'])
   rows.push(['序号', '批次', '项目全称', '简称', '城市', '预计验收月', '计收阶段', '计收比例',
-    '金额档', '合同金额', '模拟收益基数', '系统来源', '毛额', '产品分成(外组线)', '自有线净收入', '外组线净收入', '计入净收入', '依据/备注'])
+    '金额档', '合同金额', '模拟收益基数', '系统来源', '毛额', '产品分成(外组线)',
+    '质保金预留(自有线)', '质保金预留(外组线)', '自有线净收入(已扣质保金)', '外组线净收入(已扣质保金)', '计入净收入', '依据/备注'])
   forecastRows.value.forEach(r => rows.push([
     r.seq, r.batchLabel, r.fullName, r.shortName, r.city, r.month || '待定', r.stage,
     (r.stageRate * 100) + '%', r.tier, r.contract, r.base, r.sysLabel, r.gross,
     r.settled ? r.shareCost : fmt(r.gross * scenario.shareRate / 100, 2),
+    r.warrantyOwn, r.warrantyExt,
     r.netOwn, r.netExt,
     r.settled || forecast.undecidedAs !== 'both' ? (r.net ?? '') : `${fmt(r.netExt, 2)} ~ ${fmt(r.netOwn, 2)}`,
     r.note
   ]))
   rows.push([])
   rows.push(['【按批次汇总】'])
-  rows.push(['批次', '家数', '毛额', '外组线分成', '自有线净收入', '外组线净收入', '净收入区间'])
-  batchSummaries.value.forEach(b => rows.push([b.label, b.count, b.gross, b.shareCost, b.netOwn, b.netExt, `${fmt(b.netMin, 2)} ~ ${fmt(b.netMax, 2)}`]))
+  rows.push(['批次', '家数', '毛额', '外组线分成', '质保金预留(自有线)', '质保金预留(外组线)', '自有线净收入', '外组线净收入', '净收入区间'])
+  batchSummaries.value.forEach(b => rows.push([b.label, b.count, b.gross, b.shareCost, b.warrantyOwn, b.warrantyExt, b.netOwn, b.netExt, `${fmt(b.netMin, 2)} ~ ${fmt(b.netMax, 2)}`]))
   rows.push([])
   rows.push(['【Q4 账本影响】'])
   rows.push(['当前 Q4 结余', q4Impact.value.base, '12月预测后(全自有线)', q4Impact.value.own, '12月预测后(全外组线)', q4Impact.value.ext])
-  downloadCsv('泵小智_预测收入清单.csv',
-    ['列1','列2','列3','列4','列5','列6','列7','列8','列9','列10','列11','列12','列13','列14','列15','列16','列17','列18'], rows)
+  downloadCsv('泵小智_预测收入清单.csv', Array.from({ length: 20 }, (_, i) => '列' + (i + 1)), rows)
 }
 </script>
 
@@ -78,7 +79,7 @@ function exportCsv() {
     <div class="page-head">
       <div>
         <div class="page-title">预测收入 · 待验收项目 <span class="tag-soft tag-blue">{{ forecast.rows.length }} 家</span></div>
-        <div class="page-sub">合同金额与系统来源未确认：默认 10 万档、系统「未定」并同时算自有/外组两条线；5 家按 12 月、2 家按 1 月下旬 100% 计收，6 家仅列储备</div>
+        <div class="page-sub">合同金额与系统来源未确认：默认 10 万档、系统「未定」并同时算自有/外组两条线；净收入按制度第十二条预留 {{ forecast.warrantyRate }}% 质保金后计；5 家按 12 月、2 家按 1 月下旬 100% 计收，6 家仅列储备</div>
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap">
         <el-button type="primary" plain size="small" @click="state.activePage = 'special-ledger'">← 专项账本</el-button>
@@ -97,7 +98,7 @@ function exportCsv() {
         :foot="`${jan.count} 家 · ${kpiFoot(jan)}`" :unit="jan && jan.netChosen === null ? ' 元' : '元'"
         icon="◷" color="#2563eb" bg="#eaf2ff" />
       <KpiCard label="两批合计可报净收入" :value="kpiValue(counted)"
-        :foot="`${counted.count} 家 · 毛额 ${fmt(counted.gross, 0)} − 外组线分成 ${fmt(counted.shareCost, 0)}`"
+        :foot="`${counted.count} 家 · 毛额 ${fmt(counted.gross, 0)} − 外组线分成 ${fmt(counted.shareCost, 0)} − 质保金 ${fmt(counted.warrantyExt, 0)}~${fmt(counted.warrantyOwn, 0)}`"
         :unit="counted.netChosen === null ? ' 元' : '元'" icon="◆" color="#7c3aed" bg="#f2ecff" />
       <KpiCard label="后续储备项目" :value="reserve.count" unit="家"
         :foot="`未到计收阶段，不计入预测收入；已投入成本按实核算`" icon="◇" color="#ea580c" bg="#fff3e0" />
@@ -111,8 +112,13 @@ function exportCsv() {
           <el-radio-button :value="30">30%（制度第十条）</el-radio-button>
         </el-radio-group>
         <el-input-number v-model="forecast.simRate" :min="0" :max="100" :step="0.1" :precision="1" size="small" class="pct-input" />
+        <span>质保金预留</span>
+        <el-radio-group v-model="forecast.warrantyRate" size="small">
+          <el-radio-button :value="10">10%（制度第十二条）</el-radio-button>
+          <el-radio-button :value="0">0%（暂不预留）</el-radio-button>
+        </el-radio-group>
+        <el-input-number v-model="forecast.warrantyRate" :min="0" :max="30" :step="5" :precision="1" size="small" class="pct-input" />
         <span class="tag-soft tag-gray">外组分成 {{ scenario.shareRate }}%（联动专项账本）</span>
-        <span class="tag-soft tag-gray">质保金 {{ scenario.warrantyRate }}%</span>
         <span>未定系统计入</span>
         <el-radio-group v-model="forecast.undecidedAs" size="small">
           <el-radio-button value="both">双线区间</el-radio-button>
@@ -128,6 +134,8 @@ function exportCsv() {
         <b>预测口径：</b>模拟收益基数 = 合同金额 × {{ forecast.simRate }}%（10 万档 → {{ fmt(100000 * forecast.simRate / 100, 0) }}，5 万档 → {{ fmt(50000 * forecast.simRate / 100, 0) }}）；
         中小数转按「结项一次计入」100% 计收，政府/工信验收月份为收益确认月（制度第十一条）。
         <b>系统来源未定</b>时同时算两条线：自有系统 A/B 不分成，外组系统按 <b>{{ scenario.shareRate }}%</b> 付 F4.5 产品分成（11/16 衡阳项目群移交口径，制度第十条第四款及第十六条）。
+        <b>质保金预留：</b>按结算份额（毛额 − 产品分成）× <b>{{ forecast.warrantyRate }}%</b> 扣减，即自有线净收入 = 毛额 × (1 − {{ forecast.warrantyRate }}%)，外组线净收入 = 毛额 × (1 − {{ scenario.shareRate }}%) × (1 − {{ forecast.warrantyRate }}%)；
+        10 万档自有线 {{ fmt(100000 * forecast.simRate / 100 * (1 - forecast.warrantyRate / 100), 0) }} 元、外组线 {{ fmt(100000 * forecast.simRate / 100 * (1 - scenario.shareRate / 100) * (1 - forecast.warrantyRate / 100), 0) }} 元，质保金待运维期满无重大遗留后按承接运维时长转回（制度第十二条）。
         表中「合同金额」「金额档」「系统来源」均可逐项修改，结果实时重算并保存在本浏览器。
       </div>
     </div>
@@ -191,10 +199,17 @@ function exportCsv() {
         <el-table-column label="产品分成(外组线)" width="125" align="right">
           <template #default="{ row }"><span :class="row.shareCost || !row.settled && row.gross ? 'num-neg' : 'empty-val'">−{{ fmt(row.settled ? row.shareCost : row.gross * scenario.shareRate / 100, 0) }}</span></template>
         </el-table-column>
-        <el-table-column label="自有线净收入" width="115" align="right">
+        <el-table-column label="质保金预留" width="135" align="right">
+          <template #default="{ row }">
+            <span v-if="!row.gross" class="empty-val">—</span>
+            <span v-else-if="!row.settled && forecast.undecidedAs === 'both'" class="num-neg">−{{ fmt(row.warrantyExt, 0) }} ~ −{{ fmt(row.warrantyOwn, 0) }}</span>
+            <span v-else class="num-neg">−{{ fmt(row.warrantyCost, 0) }}</span>
+          </template>
+        </el-table-column>
+        <el-table-column label="自有线净收入(已扣)" width="125" align="right">
           <template #default="{ row }"><span :class="row.netOwn ? 'num-green' : 'empty-val'">{{ fmt(row.netOwn, 0) }}</span></template>
         </el-table-column>
-        <el-table-column label="外组线净收入" width="115" align="right">
+        <el-table-column label="外组线净收入(已扣)" width="125" align="right">
           <template #default="{ row }"><span :class="row.netExt ? 'num' : 'empty-val'">{{ fmt(row.netExt, 0) }}</span></template>
         </el-table-column>
         <el-table-column label="计入净收入" width="150" align="right">
@@ -215,7 +230,7 @@ function exportCsv() {
         </el-table-column>
       </el-table>
       <div class="table-foot-total">
-        <span>可验收 7 家合计：毛额 <b>{{ fmt(counted.gross, 0) }}</b> ｜ 自有线净收入 <b>{{ fmt(counted.netOwn, 0) }}</b> ｜ 外组线净收入 <b>{{ fmt(counted.netExt, 0) }}</b> ｜ 计入净收入 <b>{{ counted.netChosen === null ? rangeText(counted.netMin, counted.netMax) : fmt(counted.netChosen, 0) }}</b></span>
+        <span>可验收 7 家合计：毛额 <b>{{ fmt(counted.gross, 0) }}</b> ｜ 质保金预留 <b>−{{ fmt(counted.warrantyExt, 0) }} ~ −{{ fmt(counted.warrantyOwn, 0) }}</b> ｜ 自有线净收入 <b>{{ fmt(counted.netOwn, 0) }}</b> ｜ 外组线净收入 <b>{{ fmt(counted.netExt, 0) }}</b> ｜ 计入净收入 <b>{{ counted.netChosen === null ? rangeText(counted.netMin, counted.netMax) : fmt(counted.netChosen, 0) }}</b></span>
         <span>储备 6 家不计收入</span>
       </div>
     </div>
@@ -231,6 +246,7 @@ function exportCsv() {
           <el-table-column prop="month" label="预计确认月" width="110" />
           <el-table-column label="家数" width="65" align="center" prop="count" />
           <el-table-column label="毛额" align="right"><template #default="{ row }"><span class="num">{{ fmt(row.gross, 0) }}</span></template></el-table-column>
+          <el-table-column label="质保金预留" align="right"><template #default="{ row }"><span class="num-neg">−{{ fmt(row.warrantyExt, 0) }}~−{{ fmt(row.warrantyOwn, 0) }}</span></template></el-table-column>
           <el-table-column label="自有线净额" align="right"><template #default="{ row }"><span class="num-green">{{ fmt(row.netOwn, 0) }}</span></template></el-table-column>
           <el-table-column label="外组线净额" align="right"><template #default="{ row }"><span class="num">{{ fmt(row.netExt, 0) }}</span></template></el-table-column>
           <el-table-column label="净收入区间" align="right"><template #default="{ row }"><span class="num-pos">{{ fmt(row.netMin, 0) }}~{{ fmt(row.netMax, 0) }}</span></template></el-table-column>
@@ -246,9 +262,11 @@ function exportCsv() {
         </div>
         <el-table :data="[
           { name: '当前 Q4 专项账本结余', val: q4Impact.base, note: '12/31 同步口径，含 12 月预估人力 70,875' },
-          { name: '＋ 12 月 5 家（全自有线）', val: q4Impact.own - q4Impact.base, note: `${q4Impact.decCount} 家 × 28,200，不付分成` },
+          { name: '＋ 12 月 5 家（全自有线）', val: q4Impact.own - q4Impact.base,
+            note: `${q4Impact.decCount} 家 × ${fmt(100000 * forecast.simRate / 100 * (1 - forecast.warrantyRate / 100), 0)}（不付分成，已扣 ${forecast.warrantyRate}% 质保金）` },
           { name: '12 月预测后结余（全自有线）', val: q4Impact.own, note: q4Impact.own >= 0 ? '可转正' : '仍为亏损', cls: 'total-row' },
-          { name: '＋ 12 月 5 家（全外组线）', val: q4Impact.ext - q4Impact.base, note: `${q4Impact.decCount} 家 × 16,920（已扣 40% 分成）` },
+          { name: '＋ 12 月 5 家（全外组线）', val: q4Impact.ext - q4Impact.base,
+            note: `${q4Impact.decCount} 家 × ${fmt(100000 * forecast.simRate / 100 * (1 - scenario.shareRate / 100) * (1 - forecast.warrantyRate / 100), 0)}（已扣 ${scenario.shareRate}% 分成与 ${forecast.warrantyRate}% 质保金）` },
           { name: '12 月预测后结余（全外组线）', val: q4Impact.ext, note: q4Impact.ext >= 0 ? '可转正' : '仍为亏损', cls: 'total-row' }
         ]" style="width:100%">
           <el-table-column type="index" label="序号" width="55" align="center" />
@@ -278,9 +296,10 @@ function exportCsv() {
         <span class="notice-icon">ⓘ</span>
         <b>制度依据：</b>第十条中小数转研发收益按模拟收益基数计（表内实际 28.2%，制度正文 30%）；第十条第四款区域中小数转交接，交接月起新验收企业按跨组产品分成切分，未另定分成参考原产品组 40%、接手维护组 60%（与第十六条默认产品分成 40% 一致）；
         第十一条政府验收月份作为收益确认月，反虚报与冲回；计收阶段规则：中小数转预验收通过 50%、政府工信验收 50%，小项目结项一次计入 100%。
-        <b>风险提示：</b>合同额、系统来源、验收月份均为预测假设，实际确认以销售合同、政府验收月份与账本登记为准；制度第十二条质保金 10% 若生效，净收入需再打 9 折（可在上方调质保金比例）。
+        <b>质保金依据：</b>第十二条自审定生效月起对新确认交付项目预留对应结算份额 10%，运维期满且无未了结重大遗留后按实际承接运维时长占比转回；本页默认按 10% 扣除做保守预测，制度仍待审定，可将上方质保金改为 0% 对比。
+        <b>风险提示：</b>合同额、系统来源、验收月份均为预测假设，实际确认以销售合同、政府验收月份与账本登记为准；专项账本与保本测算按现行口径质保金默认 0%（分成比例三页联动，质保金本页独立可调）。
       </div>
     </div>
-    <div class="foot-note"><span>🔗 联动：分成/质保金参数与专项账本、保本测算共用</span><span>数据源：项目总览 13 家项目核对（2026-12-31）</span></div>
+    <div class="foot-note"><span>🔗 联动：分成比例与专项账本、保本测算共用；质保金本页默认按制度第十二条预留 {{ forecast.warrantyRate }}%</span><span>数据源：项目总览 13 家项目核对（2026-12-31）</span></div>
   </div>
 </template>
