@@ -79,7 +79,7 @@ function exportCsv() {
     <div class="page-head">
       <div>
         <div class="page-title">预测收入 · 待验收项目 <span class="tag-soft tag-blue">{{ forecast.rows.length }} 家</span></div>
-        <div class="page-sub">合同金额与系统来源未确认：默认 10 万档、系统「未定」并同时算自有/外组两条线；净收入按制度第十二条预留 {{ forecast.warrantyRate }}% 质保金后计；5 家按 12 月、2 家按 1 月下旬 100% 计收，6 家仅列储备</div>
+        <div class="page-sub">合同金额与系统来源未确认：默认 10 万档、系统「未定」并同时算自有/外组两条线；净收入按制度第十二条预留 {{ forecast.warrantyRate }}% 质保金后计；{{ dec?.count || 0 }} 家按 12 月、{{ jan?.count || 0 }} 家按 1 月下旬 100% 计收，{{ reserve?.count || 0 }} 家仅列储备</div>
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap">
         <el-button type="primary" plain size="small" @click="state.activePage = 'special-ledger'">← 专项账本</el-button>
@@ -297,6 +297,6 @@ function exportCsv() {
         <b>风险提示：</b>合同额、系统来源、验收月份均为预测假设，实际确认以销售合同、政府验收月份与账本登记为准；专项账本与保本测算按现行口径质保金默认 0%（分成比例三页联动，质保金本页独立可调）。
       </div>
     </div>
-    <div class="foot-note"><span>🔗 联动：分成比例与专项账本、保本测算共用；质保金本页默认按制度第十二条预留 {{ forecast.warrantyRate }}%</span><span>数据源：项目总览 13 家项目核对（2026-12-31）</span></div>
+    <div class="foot-note"><span>🔗 联动：分成比例与专项账本、保本测算共用；质保金本页默认按制度第十二条预留 {{ forecast.warrantyRate }}%</span><span>数据源：项目总览 15 家项目核对（2026-12-31 调整批次）</span></div>
   </div>
 </template>

@@ -3,7 +3,8 @@ import raw from '../data/forecast.json'
 import { scenario, SYSTEMS } from './scenario.js'
 import { ledger } from './store.js'
 
-const STORAGE_KEY = 'yunzhi_forecast_v1'
+const STORAGE_KEY = 'yunzhi_forecast_v2'
+const LEGACY_KEY = 'yunzhi_forecast_v1'
 const r2 = (v) => Math.round((Number(v) || 0) * 100) / 100
 
 export const FORECAST_SYSTEMS = [
@@ -24,17 +25,45 @@ const defaults = () => ({
   rows: JSON.parse(JSON.stringify(raw.projects))
 })
 
+function pickParams(saved, d) {
+  return {
+    simRate: Number.isFinite(Number(saved.simRate)) ? Number(saved.simRate) : d.simRate,
+    warrantyRate: Number.isFinite(Number(saved.warrantyRate)) ? Number(saved.warrantyRate) : d.warrantyRate,
+    undecidedAs: ['both', 'own', 'ext'].includes(saved.undecidedAs) ? saved.undecidedAs : d.undecidedAs
+  }
+}
+
 function load() {
+  const d = defaults()
   try {
     const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null')
-    if (!saved) return defaults()
-    return {
-      simRate: Number.isFinite(Number(saved.simRate)) ? Number(saved.simRate) : 28.2,
-      warrantyRate: Number.isFinite(Number(saved.warrantyRate)) ? Number(saved.warrantyRate) : 10,
-      undecidedAs: ['both', 'own', 'ext'].includes(saved.undecidedAs) ? saved.undecidedAs : 'both',
-      rows: Array.isArray(saved.rows) && saved.rows.length ? saved.rows : defaults().rows
+    if (saved) {
+      return { ...d, ...pickParams(saved, d),
+        rows: Array.isArray(saved.rows) && saved.rows.length ? saved.rows : d.rows }
     }
-  } catch { return defaults() }
+    // 从 v1 迁移：保留质保金/模拟系数等参数及用户对旧项目的自定义合同额、档位、系统来源，
+    // 项目清单与批次以最新 forecast.json 为准
+    const legacy = JSON.parse(localStorage.getItem(LEGACY_KEY) || 'null')
+    if (legacy) {
+      const oldRows = Array.isArray(legacy.rows) ? legacy.rows : []
+      const template = new Map(d.rows.map(r => [r.id, r]))
+      const oldById = new Map(oldRows.map(r => [r.id, r]))
+      const rows = d.rows.map(r => {
+        const o = oldById.get(r.id)
+        if (!o) return r
+        const t = template.get(r.id)
+        return {
+          ...r,
+          tier: o.tier && o.tier !== t.tier ? o.tier : r.tier,
+          contract: o.contract !== undefined && Number(o.contract) !== Number(t.contract) ? o.contract : r.contract,
+          system: o.system && o.system !== t.system ? o.system : r.system
+        }
+      })
+      const extra = oldRows.filter(o => !template.has(o.id))
+      return { ...d, ...pickParams(legacy, d), rows: rows.concat(extra) }
+    }
+  } catch {}
+  return d
 }
 
 export const forecast = reactive(load())
