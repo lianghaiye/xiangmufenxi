@@ -106,7 +106,12 @@ export const forecastRows = computed(() => {
   const rate = Number(forecast.simRate) / 100
   const share = Number(scenario.shareRate) / 100
   const warranty = Number(forecast.warrantyRate) / 100
-  return forecast.rows.map((row, idx) => {
+  const batchOrder = Object.fromEntries(raw.batches.map((b, i) => [b.id, i]))
+  // 按批次定义顺序排列（可验收在前，后续储备在后），同批次保持原有录入顺序
+  const ordered = forecast.rows
+    .map((row, idx) => ({ row, idx }))
+    .sort((a, b) => (batchOrder[a.row.batch] ?? 99) - (batchOrder[b.row.batch] ?? 99) || a.idx - b.idx)
+  return ordered.map(({ row }, idx) => {
     const b = batchOf(row.batch)
     const contract = Math.max(0, Number(row.contract) || 0)
     const base = r2(contract * rate)
