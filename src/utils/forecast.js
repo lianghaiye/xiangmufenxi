@@ -8,7 +8,7 @@ const LEGACY_KEYS = ['yunzhi_forecast_v2', 'yunzhi_forecast_v1']
 const r2 = (v) => Math.round((Number(v) || 0) * 100) / 100
 
 export const FORECAST_SYSTEMS = [
-  { id: 'undecided', label: '未定（双线测算）', short: '未定', color: 'tag-gray' },
+  { id: 'undecided', label: '双线测算（未定）', short: '双线', color: 'tag-gray' },
   ...SYSTEMS
 ]
 
@@ -21,15 +21,13 @@ export const TIERS = [
 const defaults = () => ({
   simRate: 28.2,        // 模拟收益基数 / 合同金额（%）：表内实际 28.2，制度第十条 30
   warrantyRate: 10,     // 质保金预留比例（%）：制度第十二条，预测默认按 10% 扣减
-  undecidedAs: 'both',  // 未定系统的计入口径：both 区间 / own 自有线 / ext 外组线
   rows: JSON.parse(JSON.stringify(raw.projects))
 })
 
 function pickParams(saved, d) {
   return {
     simRate: Number.isFinite(Number(saved.simRate)) ? Number(saved.simRate) : d.simRate,
-    warrantyRate: Number.isFinite(Number(saved.warrantyRate)) ? Number(saved.warrantyRate) : d.warrantyRate,
-    undecidedAs: ['both', 'own', 'ext'].includes(saved.undecidedAs) ? saved.undecidedAs : d.undecidedAs
+    warrantyRate: Number.isFinite(Number(saved.warrantyRate)) ? Number(saved.warrantyRate) : d.warrantyRate
   }
 }
 
@@ -79,7 +77,6 @@ export function resetForecast() {
   const d = defaults()
   forecast.simRate = d.simRate
   forecast.warrantyRate = d.warrantyRate
-  forecast.undecidedAs = d.undecidedAs
   forecast.rows = d.rows
 }
 
@@ -114,25 +111,26 @@ export const forecastRows = computed(() => {
     const contract = Math.max(0, Number(row.contract) || 0)
     const base = r2(contract * rate)
     const gross = r2(base * Number(b.stageRate))
-    const shareCost = row.system === 'ext' ? r2(gross * share) : 0
+    // 两条线始终按同一口径计算：外组线先扣产品分成，再按结算份额预留质保金
+    const shareCost = r2(gross * share)
     const afterShareExt = r2(gross - shareCost)
     const warrantyOwn = r2(gross * warranty)
     const warrantyExt = r2(afterShareExt * warranty)
     const netOwn = r2(gross - warrantyOwn)
     const netExt = r2(afterShareExt - warrantyExt)
-    const settled = row.system !== 'undecided'
-    const net = settled ? (row.system === 'ext' ? netExt : netOwn)
-      : forecast.undecidedAs === 'own' ? netOwn
-      : forecast.undecidedAs === 'ext' ? netExt : null
-    const warrantyCost = settled ? (row.system === 'ext' ? warrantyExt : warrantyOwn)
-      : forecast.undecidedAs === 'ext' ? warrantyExt : warrantyOwn
+    const both = row.system === 'undecided'
+    const isExt = row.system === 'ext'
+    const settled = !both
+    // 选定系统后按该系统单一口径测算；只有「双线测算」才输出区间
+    const net = both ? null : (isExt ? netExt : netOwn)
+    const warrantyCost = both ? null : (isExt ? warrantyExt : warrantyOwn)
+    const shareCostChosen = both || isExt ? shareCost : 0
     return {
       ...row, seq: idx + 1, batchLabel: b.label, month: b.month, stage: b.stage,
       stageRate: Number(b.stageRate), counted: b.counted, contract, base, gross,
-      shareCost, afterShareExt, warrantyOwn, warrantyExt, warrantyCost,
-      netOwn, netExt, net, settled,
-      netMin: settled ? Math.min(netOwn, netExt) : netExt,
-      netMax: settled ? Math.max(netOwn, netExt) : netOwn,
+      shareCost, shareCostChosen, afterShareExt, warrantyOwn, warrantyExt, warrantyCost,
+      netOwn, netExt, net, settled, both,
+      netMin: netExt, netMax: netOwn,
       sysLabel: (FORECAST_SYSTEMS.find(s => s.id === row.system) || FORECAST_SYSTEMS[0]).short,
       sysColor: (FORECAST_SYSTEMS.find(s => s.id === row.system) || FORECAST_SYSTEMS[0]).color
     }
@@ -142,19 +140,22 @@ export const forecastRows = computed(() => {
 function sumRows(rows) {
   const count = rows.length
   const gross = r2(rows.reduce((a, b) => a + b.gross, 0))
-  const shareRate = Number(scenario.shareRate) / 100
-  const shareCost = r2(rows.reduce((a, b) => a + (b.settled ? b.shareCost : r2(b.gross * shareRate)), 0))
+  const hasBoth = rows.some(r => r.both)
+  const shareCost = r2(rows.reduce((a, b) => a + b.shareCostChosen, 0))
   const warrantyOwn = r2(rows.reduce((a, b) => a + b.warrantyOwn, 0))
   const warrantyExt = r2(rows.reduce((a, b) => a + b.warrantyExt, 0))
-  const warrantyCost = rows.every(r => r.settled)
-    ? r2(rows.reduce((a, b) => a + b.warrantyCost, 0))
-    : (forecast.undecidedAs === 'ext' ? warrantyExt : warrantyOwn)
-  const netOwn = r2(rows.reduce((a, b) => a + b.netOwn, 0))
-  const netExt = r2(rows.reduce((a, b) => a + b.netExt, 0))
-  const netChosen = rows.every(r => r.settled)
-    ? r2(rows.reduce((a, b) => a + b.net, 0))
-    : (forecast.undecidedAs === 'own' ? netOwn : forecast.undecidedAs === 'ext' ? netExt : null)
-  return { count, gross, shareCost, warrantyOwn, warrantyExt, warrantyCost,
+  const fixedWarranty = r2(rows.filter(r => !r.both).reduce((a, b) => a + (b.warrantyCost || 0), 0))
+  const bothRows = rows.filter(r => r.both)
+  const warrantyChosen = hasBoth ? null : fixedWarranty
+  const warrantyMin = hasBoth
+    ? r2(fixedWarranty + bothRows.reduce((a, b) => a + b.warrantyExt, 0)) : fixedWarranty
+  const warrantyMax = hasBoth
+    ? r2(fixedWarranty + bothRows.reduce((a, b) => a + b.warrantyOwn, 0)) : fixedWarranty
+  const netOwn = r2(rows.reduce((a, b) => a + (b.both ? b.netOwn : b.net), 0))
+  const netExt = r2(rows.reduce((a, b) => a + (b.both ? b.netExt : b.net), 0))
+  const netChosen = hasBoth ? null : netOwn
+  return { count, gross, shareCost, warrantyOwn, warrantyExt, warrantyCost: warrantyChosen,
+    warrantyChosen, warrantyMin, warrantyMax, hasBoth, undecided: bothRows.length,
     netOwn, netExt, netChosen,
     netMin: Math.min(netOwn, netExt), netMax: Math.max(netOwn, netExt) }
 }
